@@ -45,8 +45,8 @@ def ep_page(ep):
     rows = ''.join(f'<div class="r{" ctl" if m == ep["control"] else ""}"><span class="n">{e(n)}</span><span class="m">{e(nm(m))}</span>'
                    f'<span class="b"><i style="width:{s / ep["full"] * 100:.1f}%"></i></span><span class="s">{s}点</span>'
                    f'<span class="t">{mn:.1f}分</span></div>' for n, m, s, mn, tok in ep['rank'])
-    cards = ''.join(f'''<figure class="card"><model-viewer src="models/{e(m)}.glb" poster="poster/{e(m)}.webp" alt="{e(nm(m))} が作った3D"
- camera-controls auto-rotate rotation-per-second="20deg" loading="lazy" reveal="auto" shadow-intensity="0.6" tone-mapping="neutral" exposure="0.75" interaction-prompt="none"></model-viewer>
+    cards = ''.join(f'''<figure class="card"><div class="stage"><button class="view" type="button" data-src="models/{e(m)}.glb" data-name="{e(nm(m))}" aria-label="{e(nm(m))} の3Dを回して見る">
+<img src="poster/{e(m)}.webp" alt="{e(nm(m))} が作った3D" loading="lazy" width="640" height="640"><span class="hint">タップで3D</span></button></div>
 <figcaption class="cap"><b>{e(n)}　{e(nm(m))}</b><span>{s}/{ep["full"]}点・{mn:.1f}分・{tok:.2f}M</span></figcaption></figure>''' for n, m, s, mn, tok in ep['rank'])
     kit = ''.join(f'<dt>{e(a)}</dt><dd>{e(b)}</dd>' for a, b in ep['kit'])
     notes = ''.join(f'<li>{e(x)}</li>' for x in ep['notes'])
@@ -64,7 +64,7 @@ def ep_page(ep):
 <div class="rank">{rows}</div>
 <p class="note">右端は制作時間。点の色の棒は満点に対する割合です。</p>
 <h2>15体を回して見る</h2>
-<p class="note">ドラッグで回転、ピンチやホイールで拡大できます。下の数字は 点・制作時間・使ったトークン（M＝100万）。</p>
+<p class="note">画像をタップすると、その1体だけが3Dになります。ドラッグで回転、ピンチやホイールで拡大できます。下の数字は 点・制作時間・使ったトークン（M＝100万）。</p>
 <div class="grid">{cards}</div>
 <h2>条件（全モデル同じ）</h2>
 <dl class="kit">{kit}</dl>
@@ -72,7 +72,21 @@ def ep_page(ep):
 <ul>{notes}</ul>
 <h2>記録</h2>
 <ul class="links">{rec}</ul>
-<script type="module" src="{MV}"></script>
+<script type="module">
+// 3D は 1 体ずつ：タップした物だけ model-viewer にし、前の物は画像に戻す（スマホで重くしないため）
+let loaded = null, open = null;
+const restore = b => {{ b.parentElement.querySelector('model-viewer')?.remove(); b.hidden = false; }};
+for (const b of document.querySelectorAll('button.view')) b.addEventListener('click', async () => {{
+  loaded ??= import('{MV}');
+  await loaded;
+  if (open && open !== b) restore(open);
+  open = b;
+  const mv = document.createElement('model-viewer');
+  for (const [k, v] of Object.entries({{src: b.dataset.src, alt: b.dataset.name + ' が作った3D', poster: b.querySelector('img').src,
+      'camera-controls': '', 'auto-rotate': '', 'rotation-per-second': '20deg', 'shadow-intensity': '0.6', 'tone-mapping': 'neutral', exposure: '0.75', 'interaction-prompt': 'none'}})) mv.setAttribute(k, v);
+  b.hidden = true; b.parentElement.append(mv); mv.focus();
+}});
+</script>
 '''
     return page(f'第{ep["no"]}回 {ep["title"]}｜ベス子、AIですけど', body, 1)
 def index():
