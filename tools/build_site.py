@@ -7,7 +7,7 @@ NAMES = {'claude-opus-5-5': 'Claude Opus 5.5'}
 EP1 = dict(
     slug='ep01', no=1, title='「合格です」と言われた足が、崩れていました ── AI 15 体の 3D を目隠しで検品',
     lead='同じ仕様書・同じ参照画像・同じ道具を渡して、15のモデルにキャラクター「ムニムニ」の3Dを作らせ、目隠しで採点しました。',
-    video=None, youtube='hJWb6YHmgm4',   # 動画は YouTube に上げたら youtube に ID を入れて埋め込む（pgh の push は 1 回 2MiB まで）
+    video=None, youtube='hJWb6YHmgm4',   # 動画は YouTube に上げたら youtube に ID を入れて埋め込む（動画ファイルはレポに置かない）
     # 順位, モデル, 点（/65）, 制作時間（分）, 総トークン（M）  ← 0-facts F-600〜F-614
     rank=[('1', 'deepseek-v4.1-flash', 53, 23.0, 0.88), ('2', 'glm-5.4', 51, 51.2, 0.59), ('3', 'qwen3.7-plus', 47, 26.6, 0.94),
           ('(4)', 'claude-opus-5-5', 46, 6.0, 0.54),
@@ -21,7 +21,7 @@ EP1 = dict(
            'Claude Opus 5.5 は比べるための対照で、順位の外に置いています（点だけなら4番手）。',
            '上位の一部は2回目も作らせています。2回目の点は名前を見たうえでの目安で、1回目と同じ重さではありません。',
            '3Dは各モデルの1回目の完成品です。色は採点の対象外なので、動画と同じく1色にそろえて表示しています。'],
-    records=[],   # 記録の置き場所が決まったら（タイトル, URL）
+    records=[('採点表と採点のしかた（GitHub）', 'https://github.com/migiwa-ya/besuko/tree/main/ep01-munimuni/results')],
 )
 EPS = [EP1]
 e = html.escape
