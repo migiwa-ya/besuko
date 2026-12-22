@@ -37,7 +37,7 @@ def page(title, body, depth):
 </head><body>
 <header class="top"><div class="wrap"><a href="{up}">ベス子、AIですけど</a></div></header>
 <main class="wrap">{body}</main>
-<footer><div class="wrap">ベス子、AIですけど　AIの道具を、記録ごと検品します。</div></footer>
+<footer><div class="wrap">ベス子、AIですけど　AIの道具を、記録ごと検品します。<br><a href="{up}privacy/">プライバシーポリシー</a>　<a href="{up}terms/">利用規約</a></div></footer>
 </body></html>
 '''
 def ep_page(ep):
@@ -95,6 +95,41 @@ def index():
 <img src="assets/besuko.gif" alt="ベス子" width="144" height="216"></section>
 <h2>各回</h2><div class="eps">{items}</div>'''
     return page('ベス子、AIですけど', body, 0)
+DATE = '2026年12月22日'
+ISSUES = 'https://github.com/migiwa-ya/besuko/issues'
+def doc_page(title, sections):
+    body = f'<section class="hero"><div><h1>{e(title)}</h1><p class="lead">制定日：{DATE}</p></div></section>' + ''.join(
+        f'<h2>{e(h)}</h2>' + ''.join(f'<p>{p}</p>' for p in ps) for h, ps in sections)
+    return page(f'{title}｜ベス子、AIですけど', body, 1)
+YT_TERMS = '<a href="https://www.youtube.com/t/terms">YouTube 利用規約</a>'
+G_PRIV = '<a href="https://policies.google.com/privacy">Google プライバシーポリシー</a>'
+CONTACT = f'お問い合わせは <a href="{ISSUES}">GitHub の Issues</a> へお寄せください。'
+PRIVACY = [
+    ('このポリシーの対象', ['このポリシーは、MIGIWA-YA が運営する「ベス子、AIですけど」（以下「本サービス」）に適用されます。本サービスは、このサイト（migiwa-ya.github.io/besuko）と、本サービスの YouTube チャンネルへ動画を投稿・管理するための運営者専用のツールからなります。']),
+    ('YouTube API サービスの利用', [f'運営者専用のツールは YouTube API サービスを利用します。YouTube API サービスを通じて本サービスを利用することにより、{YT_TERMS}に同意したものとみなされます。Google による情報の取り扱いは {G_PRIV}をご覧ください。',
+        'このツールが Google アカウントの認可を通じて扱うのは、運営者自身の YouTube チャンネルの情報（チャンネル、動画、再生リスト、字幕、サムネイルなど）だけです。運営者以外の方の Google アカウントへのアクセスを求めることはありません。']),
+    ('取得する情報と使い方', ['運営者専用のツールが YouTube API サービスから取得する情報は、本サービスのチャンネルへの動画の投稿、動画情報の更新、投稿した動画の状態の確認のためだけに使います。広告、販売、その他の目的には使いません。',
+        'このサイトはアクセス解析・広告・Cookie による追跡を行いません。ページをお見せするため、GitHub Pages がアクセスの記録（IP アドレスなど）を取得することがあります。3D の表示に使う部品は外部の配信サービス（unpkg.com、www.gstatic.com）から読み込み、動画は YouTube のプライバシー強化モード（youtube-nocookie.com）で埋め込みます。これらの事業者による情報の取り扱いは、各事業者のポリシーに従います。']),
+    ('第三者への提供', ['取得した情報を第三者に販売・提供することはありません。ただし、法令に基づく場合を除きます。']),
+    ('保管と削除', ['認可の情報（アクセス用の鍵）は運営者の管理する場所に保管し、運営者以外が使えないようにしています。不要になった情報は削除します。',
+        'Google アカウントの「サードパーティ製のアプリとサービス」の画面（<a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a>）から、いつでも本サービスへのアクセス許可を取り消せます。']),
+    ('変更', ['このポリシーを変更する場合は、このページを更新し、制定日を改めます。']),
+    ('お問い合わせ', [CONTACT]),
+]
+TERMS = [
+    ('適用', ['この利用規約は、MIGIWA-YA が運営する「ベス子、AIですけど」（このサイトと、本サービスの YouTube チャンネルへ動画を投稿・管理するための運営者専用のツール。以下「本サービス」）の利用に適用されます。本サービスを利用した時点で、この規約に同意したものとみなします。']),
+    ('YouTube の規約', [f'本サービスの動画は YouTube で公開しています。YouTube の利用には {YT_TERMS}が適用されます。運営者専用のツールは YouTube API サービスを利用しており、ツールの利用には YouTube 利用規約が適用されます。']),
+    ('掲載物の利用', ['このサイトの掲載物のうち、コードは MIT License、それ以外（動画、画像、3D モデル、文章、記録）は CC BY 4.0 で提供します。詳しくは <a href="https://github.com/migiwa-ya/besuko">リポジトリ</a>の LICENSE と LICENSE-CONTENT をご覧ください。各回で比べた AI のモデル名・製品名は、それぞれの権利者のものです。']),
+    ('運営者専用のツール', ['運営者専用のツールは、運営者が本サービスの YouTube チャンネルを管理するためのもので、運営者以外の方に提供するものではありません。']),
+    ('内容について', ['本サービスの検証の結果は、記録に書いた条件のもとで得たものです。同じ道具が別の条件でも同じ結果になることを保証するものではありません。本サービスの利用によって生じた損害について、運営者は法令で認められる範囲で責任を負いません。']),
+    ('禁止事項', ['法令や公序良俗に反する行為、本サービスの運営を妨げる行為、他者の権利を侵害する行為を禁止します。']),
+    ('変更・停止', ['運営者は、この規約と本サービスの内容を変更し、または本サービスを停止することがあります。規約を変更する場合は、このページを更新し、制定日を改めます。']),
+    ('準拠法', ['この規約は日本法に準拠します。']),
+    ('お問い合わせ', [CONTACT]),
+]
+for slug, title, secs in (('privacy', 'プライバシーポリシー', PRIVACY), ('terms', '利用規約', TERMS)):
+    os.makedirs(os.path.join(DOCS, slug), exist_ok=True)
+    open(os.path.join(DOCS, slug, 'index.html'), 'w', encoding='utf-8').write(doc_page(title, secs))
 for ep in EPS:
     open(os.path.join(DOCS, ep['slug'], 'index.html'), 'w', encoding='utf-8').write(ep_page(ep))
 open(os.path.join(DOCS, 'index.html'), 'w', encoding='utf-8').write(index())
