@@ -16,7 +16,8 @@ EP1 = dict(
           ('11', 'deepseek-v4.1-flash-fast', 39, 8.2, 0.86), ('12', 'deepseek-v4-pro', 38, 35.6, 0.94), ('12', 'qwen4-max', 38, 40.0, 0.60),
           ('14', 'glm-5.3', 37, 20.9, 0.92), ('15', 'qwen3.8-flash', 34, 34.8, 0.72)],
     control='claude-opus-5-5', full=65,
-    kit=[('作業規則', 'AGENTS.md'), ('仕様', 'IMPL-SPEC.md・spec.json'), ('参照画像', '4枚'), ('スキルの抜粋', '6本'), ('AIを動かす道具', 'Blender 5.3.1・Pi 0.85.1')],
+    kit=[('作業規則', 'AGENTS.md'), ('指示文', '造形 1 本・自己点検 1 本（3 回）'), ('仕様', '部品表・寸法（撮影時の版が残っていないため非公開）'), ('参照画像', '4枚'), ('スキルの抜粋', '6本'), ('AIを動かす道具', 'Blender 5.3.1・Pi 0.85.1')],
+    kit_url='https://github.com/migiwa-ya/besuko/tree/main/ep01-munimuni/kit',
     notes=['採点は7観点の重み付きで65点満点。モデル名を伏せ、順番を入れ替えた目隠しの採点です。',
            'Claude Opus 5.5 は比べるための対照で、順位の外に置いています（点だけなら4番手）。',
            '上位の一部は2回目も作らせています。2回目の点は名前を見たうえでの目安で、1回目と同じ重さではありません。',
@@ -68,6 +69,7 @@ def ep_page(ep):
 <div class="grid">{cards}</div>
 <h2>条件（全モデル同じ）</h2>
 <dl class="kit">{kit}</dl>
+<p class="note"><a href="{e(ep['kit_url'])}">AIに渡したもの（GitHub）</a>　ムニムニのデザインと参照画像は CC BY の対象外です。</p>
 <h2>採点について</h2>
 <ul>{notes}</ul>
 <h2>記録</h2>
