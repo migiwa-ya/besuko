@@ -4,3 +4,14 @@ Copyright (c) 2026 MIGIWA-YA
 
 This work is licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
 To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/
+
+ただし、次のものは CC BY 4.0 の対象外です。
+
+- キャラクター「ムニムニ」のデザイン（姿・色・意匠）と、その参照画像（ep01-munimuni/kit/refs/ など）。
+  著作権は MIGIWA-YA に帰属し、無断での転載・利用はできません。
+- 3D モデル（docs/ep01/models/）のうち、ムニムニのデザインに由来する部分。
+  モデルのファイルを閲覧・検証の目的で見ることはできますが、ムニムニのデザインを使う許諾は含みません。
+
+Exceptions: The design of the character "Munimuni" (its appearance, colors and motifs) and its reference
+images are not licensed under CC BY 4.0. All rights reserved by MIGIWA-YA. The 3D models in docs/ep01/models/
+may be viewed and examined, but no license to use the Munimuni character design is granted.
