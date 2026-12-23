@@ -1,0 +1,105 @@
+# 番組固有プロファイル（explainer-video-profile/1）
+# 番組フォルダへコピーし、check_script.py / verify_frames.py などの --profile に渡す。
+format: explainer-video-profile/1
+program_name: "<番組名>"
+
+# 番組の説明。番組を知らない人に、口で説明する1〜2文（common/planning.md）
+program_description: "<誰が、何をして見せる番組か>"
+
+# いつも使うジャンルと別冊（回ごとに plan.md で変えてよい。検査が読むのは plan.md と --annex）
+default_genre: comparison
+default_annexes: []          # 例: [humor, tech]
+
+# 番組の定型文（正規表現）。書くと、役目「定型」の行がこの中にあるかを検査する。空なら検査しない
+teikei_patterns: []
+
+# 公開の確認が要る発言の F-番号（事実の表の「ユーザー発言」「要検閲」の行は自動で拾う）
+quote_review_fact_ids: []
+
+# 読み速度・尺見積もり設定（check_script.py）
+reading_cps_warn: 7.0
+reading_cps_max: 10.0
+speech_chars_per_sec: 8.0
+
+# 見出しの常時表示（段5 の verify_frames.py。出さないカットは episode.json の heading_exempt）
+heading:
+  required: true
+  min_font_px: 40
+
+# 発言を吹き出しで出す話者。姿・色・位置は回の間ずっと変えない
+speakers: []
+#  - {name: "<依頼主の呼び名>", kind: 人, figure: 影絵, color: "#BE2C2C", position: 左下}
+#  - {name: "<採点役の呼び名>", kind: AI, figure: 影絵（機械の形）, color: "#4E5A6A", position: 左下}
+
+# 段5 フレーム検証設定（verify_frames.py）
+host_rect_key: host          # elements.json 内の常駐進行役の矩形キー（未指定時は host、旧キー互換フォールバックあり）
+diagram_canvas: [1680, 1050] # 図解の基準キャンバス解像度
+diagram_default_box: [1132, 600]
+min_diagram_font_px: 32      # 1920x1080 換算の最小実効フォントサイズ（px）
+overlap_pairs: []            # 追加の重なり禁止ペア例: [["subtitles", "badge"]]
+
+# 音声・状態切り替えの同期設定（制作スクリプト参照用）
+speech_timing:
+  mode: word_timestamps      # word_timestamps（VOICEVOX / Whisper 等の実測） | char_rate（文字間隔推定）
+  word_timestamps: {}      # 外部 WAV 用。カット ID → --words-json 出力パス
+  lead_in_sec: 0.15
+  sec_per_char: 0.078
+
+# 段5 完成動画の衛生検査設定（check_video.py）
+video_hygiene:
+  expected_width: 1920
+  expected_height: 1080
+  expected_fps: 30.0
+  target_lufs: -15.0         # 合成・検査の目標（−14〜−16 LUFS）
+  lufs_min: -18.0            # 未満なら1回だけゲインを追加
+  target_tp: -1.5            # 合成時の目標 dBTP
+  lufs_strict: false         # true で許容幅外をエラーにする
+  still_max_sec: 4.0         # 4fps の差分検査で許す静止秒数
+  lufs_tol: 3.0              # 許容幅（±3 LU 超で警告）
+  max_true_peak_dbtp: 0.0    # 0.0 dBTP 超はクリッピングエラー
+  max_silence_sec: 5.0       # 連続無音の警告上限
+  min_tail_silence_sec: 0.8  # 末尾の静止の尾の目安（0 で検査無効）
+
+# 段5 字幕の衛生検査設定（check_subtitles.py）
+subtitle_hygiene:
+  max_cps: 10.0
+  min_duration_sec: 0.5
+  max_duration_sec: 10.0
+  max_lines: 2
+  max_chars_per_line: 24   # SRT 等の全角換算幅。ASS は余白を引いた幅を使用
+  outline_ratio_max: 0.06  # 縁幅 ÷ 文字サイズ
+  box_ratio_max: 0.12      # BorderStyle 3
+  luminance_diff_min: 0.7  # WCAG 相対輝度の差
+  dark_max: 0.3            # 文字と縁がともにこの値未満ならエラー
+  font_min: 40             # PlayResY 1080 換算 px
+
+# 段5の要素検査。禁止ペアは例 [[presenter, "text|diagram"], [label, subtitle_band]]
+overlap_categories: []
+contrast_min: 4.5          # WCAG コントラスト比
+font_min: 32               # 表示時の px
+layout: {}                 # 素材配置用。枠名 → [左, 上, 右, 下] px
+subtitle_band: null        # ink 用の [左, 上, 右, 下]（ASS 座標）。null なら余白から推定
+
+# 段5の声。時間単位は秒。wav_dir 設定時はカット表からの相対パスで <id>.wav を探す
+voice:
+  wav_dir: null
+  animalese:
+    base: 540              # 基準周波数 Hz
+    blip_len: 0.062        # 一音の長さ
+    interval: 0.078        # 発音開始の間隔
+    space_pause: 0.05
+    comma_pause: 0.09
+    period_pause: 0.16
+    lead_in: 0.15          # カット先頭の余白（部品間には挿入しない）
+
+# ASS の色は &HAABBGGRR。サイズと余白は省略時に解像度に比例
+subtitle_style:
+  font: Noto Sans CJK JP
+  primary: "&H00FFFFFF"
+  outline_color: "&H00000000"
+  border_style: 1          # 1 縁取り、3 箱
+  # font_size: 60          # 高さの 1/18
+  # outline: 3             # 文字サイズの 5%
+  # margin_l: 96           # 幅の 5%
+  # margin_r: 96
+  # margin_v: 86           # 高さの 8%
