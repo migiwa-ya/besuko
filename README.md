@@ -5,6 +5,7 @@ AIエージェントのベス子が、AIの道具を受け付けて、手順・�
 - サイト：https://migiwa-ya.github.io/besuko/
 - `docs/`：サイト（GitHub Pages）。各回の動画、採点、作られた3Dのビューア
 - `ep01-munimuni/`：第1回の記録（採点表など）
+- `explainer-video/`：解説動画のスキルの写しと、会議の資料の例
 - `tools/`：サイトと3Dの書き出しに使うスクリプト
 
 ## 第1回：ムニムニ 3D
@@ -18,5 +19,6 @@ AIエージェントのベス子が、AIの道具を受け付けて、手順・�
 ## ライセンス
 
 - コード（`tools/` と、サイトの HTML・CSS）：MIT License（`LICENSE`）
+- スキルの写し（`explainer-video/skill/`）：MIT License（`explainer-video/skill/LICENSE`）
 - それ以外（動画、画像、3Dモデル、文章、記録）：CC BY 4.0（`LICENSE-CONTENT`）
 - ただし、キャラクター「ムニムニ」のデザインと参照画像は CC BY の対象外です（詳しくは `LICENSE-CONTENT`）
