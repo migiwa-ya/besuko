@@ -68,7 +68,7 @@ for (const b of document.querySelectorAll('button.view')) b.addEventListener('cl
   if (open && open !== b) restore(open);
   open = b;
   const mv = document.createElement('model-viewer');
-  for (const [k, v] of Object.entries({src: b.dataset.src, alt: b.dataset.name + ' が作った3D', poster: b.querySelector('img').src,
+  for (const [k, v] of Object.entries({src: b.dataset.src, alt: b.querySelector('img').alt, poster: b.querySelector('img').src,
       'camera-controls': '', 'auto-rotate': '', 'rotation-per-second': '20deg', 'shadow-intensity': '0.6', 'tone-mapping': 'neutral', exposure: b.dataset.exposure ?? '0.75', 'interaction-prompt': 'none'})) mv.setAttribute(k, v);
   b.hidden = true; b.parentElement.append(mv); mv.focus();
 });

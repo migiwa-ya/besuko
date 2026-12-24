@@ -1,4 +1,4 @@
-# ムニムニ 3D の直し方：コード
+# 制作編「AIに『何か違う』と言っても、直らない」：コード
 
 説明は https://migiwa-ya.github.io/besuko/munimuni-making/ にあります。
 

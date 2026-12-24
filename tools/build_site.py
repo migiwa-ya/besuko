@@ -2,6 +2,7 @@
 # ベス子の成果物サイト（GitHub Pages、docs/ を公開）を作る。回ごとのデータはこのファイルの EP に書く。
 import json, os, html, re
 import munimuni_making as MM
+import munimuni_compare as MC
 HERE = os.path.dirname(os.path.abspath(__file__)); DOCS = os.path.join(HERE, '..', 'docs')
 MV = 'https://unpkg.com/@google/model-viewer@4.0.0/dist/model-viewer.min.js'
 NAMES = {'claude-opus-5-5': 'Claude Opus 5.5'}
@@ -58,7 +59,7 @@ for (const b of document.querySelectorAll('button.view')) b.addEventListener('cl
   if (open && open !== b) restore(open);
   open = b;
   const mv = document.createElement('model-viewer');
-  for (const [k, v] of Object.entries({{src: b.dataset.src, alt: b.dataset.name + ' が作った3D', poster: b.querySelector('img').src,
+  for (const [k, v] of Object.entries({{src: b.dataset.src, alt: b.querySelector('img').alt, poster: b.querySelector('img').src,
       'camera-controls': '', 'auto-rotate': '', 'rotation-per-second': '20deg', 'shadow-intensity': '0.6', 'tone-mapping': 'neutral', exposure: b.dataset.exposure ?? '0.75', 'interaction-prompt': 'none'}})) mv.setAttribute(k, v);
   b.hidden = true; b.parentElement.append(mv); mv.focus();
 }});
@@ -116,10 +117,10 @@ def explainer_page():
                    video('pU99numyI24', title), secs, ('AIに直しを頼む前に、何の話かを2文で書かせて確かめる方法。頼み方の文、会議の資料で試した全文、解説動画の作り方のスキルの写し。', 'AIに直しを頼む前に、何の話かを2文で書かせて確かめる方法と、試した例の全文'), '<script>' + script.strip())
 # 一覧。(公開日時, 更新日, リンク先, 画像, 題名, 説明)。並びは公開の新しい順
 LIST = [
-    ('2026-12-24T12:14', '2026-12-24', 'munimuni-making/#making', 'munimuni-making/thumb-making.jpg', 'AIに「何か違う」と言っても、直らない。3Dの人形を20本作らせて分かった、頼み方',
+    ('2026-12-24T12:14', '2026-12-24', 'munimuni-making/', 'munimuni-making/thumb.jpg', MM.TITLE,
      '絵と何か違う3Dを、AIが直せるように、見比べ方を渡しました。動画と、直しの手順・道具・コードを置いています。'),
-    ('2026-12-24T12:13', '2026-12-24', 'munimuni-making/#compare', 'munimuni-making/thumb-compare.jpg', '新しいAIに、乗り換える？ Astra 6.3とOpus 5.6に、同じ3Dの人形を頼んだ',
-     '1枚の絵を2つのAIに渡して、3Dの人形を作らせました。動画と、2つのAIがそれぞれどう直したかの記録を置いています。'),
+    ('2026-12-24T12:13', '2026-12-24', 'munimuni-compare/', 'munimuni-compare/thumb.jpg', MC.TITLE,
+     '1枚の絵を2つのAIに渡して、3Dの人形を作らせました。動画と、出来た2体の3D、時間・費用・点数を置いています。'),
     ('2026-12-24T03:40', '2026-12-24', 'explainer-video/', 'explainer-video/thumb.jpg', 'AIに何度直させても、良くならない。直しを頼む前に、確かめること',
      'AIに解説動画を作らせたら、何の話か分からない動画ができました。直しを頼む前に確かめることと、試した例の全文を置いています。'),
 ] + [(ep['pub'], ep['upd'], f'{ep["slug"]}/', f'{ep["slug"]}/video-poster.jpg', f'第{ep["no"]}回　{ep["title"]}', ep['lead']) for ep in EPS]
@@ -168,8 +169,11 @@ for slug, title, secs in (('privacy', 'プライバシーポリシー', PRIVACY)
 for ep in EPS:
     open(os.path.join(DOCS, ep['slug'], 'index.html'), 'w', encoding='utf-8').write(ep_page(ep))
 os.makedirs(os.path.join(DOCS, 'munimuni-making'), exist_ok=True)
-open(os.path.join(DOCS, 'munimuni-making', 'index.html'), 'w', encoding='utf-8').write(article('', '2026-12-24', '2026-12-24', MM.TITLE, MM.LEAD, MM.VIDEOS, MM.S,
+open(os.path.join(DOCS, 'munimuni-making', 'index.html'), 'w', encoding='utf-8').write(article('', '2026-12-24', '2026-12-24', MM.TITLE, MM.LEAD, MM.NOTE + video(MM.VIDEO, MM.TITLE), MM.S,
     ('AIが作ったキャラクターの3Dを直した記録。毛を変形に追従させる方法、面を減らす方法、目・まぶた・外形・色の直し方を、担当・Blenderの機能・コード・測定値つきで説明している。', 'Blender 5.3.1 での、毛の追従・面の削減・目とまぶたの直し方。手順とコードと測定値'), VIEWER))
+os.makedirs(os.path.join(DOCS, 'munimuni-compare'), exist_ok=True)
+open(os.path.join(DOCS, 'munimuni-compare', 'index.html'), 'w', encoding='utf-8').write(article('', '2026-12-24', '2026-12-24', MC.TITLE, MC.LEAD, video(MC.VIDEO, MC.TITLE), MC.S,
+    ('Astra 6.3 と Opus 5.6 に同じキャラクターの3Dを作らせた比較。2体の3Dビューア、時間・費用・面の数、AI 4体の採点、直し方の違い、同じ条件ではない点を載せている。', 'Astra 6.3 と Opus 5.6 に同じ3Dの人形を頼んだ比較。2体の3D、時間・費用・点数、同じ条件ではない点'), VIEWER))
 open(os.path.join(DOCS, 'explainer-video', 'index.html'), 'w', encoding='utf-8').write(explainer_page())
 open(os.path.join(DOCS, 'index.html'), 'w', encoding='utf-8').write(index())
 open(os.path.join(DOCS, '.nojekyll'), 'w').write('')

@@ -1,9 +1,9 @@
-# 技術ページ「ムニムニ 3D の直し方」の中身。build_site.py が読み込んで docs/munimuni-making/index.html を作る。
+# 制作編のページの中身（比較編は munimuni_compare.py）。build_site.py が読み込んで docs/munimuni-making/index.html を作る。
 import html, os
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.join(HERE, '..', 'munimuni-making')
 GH = 'https://github.com/migiwa-ya/besuko/blob/main/munimuni-making/'
-TITLE = 'ムニムニ 3D の直し方：誰が、何を使って、どう直したか'
-LEAD = '動画で「見比べ方を渡して直した」と紹介した直しの、手順・道具・コード・確かめ方です。Blender 5.3.1 での記録で、毛の追従と面の削減は、手元で動かせる最小例も置いています。'
+TITLE = 'AIに「何か違う」と言っても、直らない。3Dの人形を20本作らせて分かった、頼み方'
+LEAD = '誰が、何を使って、どう直したか。動画で「見比べ方を渡して直した」と紹介した直しの、手順・道具・コード・確かめ方です。Blender 5.3.1 での記録で、毛の追従と面の削減は、手元で動かせる最小例も置いています。'
 e = html.escape
 def code(s): return f'<pre tabindex="0"><code>{e(s.strip(chr(10)))}</code></pre>'
 def fig(n, alt, cap, wide=False): return f'<figure class="shot{" wide" if wide else ""}"><div tabindex="0"><img src="img/{n}.webp" alt="{e(alt)}" loading="lazy"></div><figcaption>{cap}</figcaption></figure>'
@@ -16,15 +16,13 @@ S = []
 ORDER = ['view3d', 'map', 'who', 'color', 'layers', 'seat', 'faces', 'follow', 'blink', 'instr', 'shape', 'eyesize', 'tips', 'limits', 'files']   # 動画の章の順
 def sec(i, t, *b): S.append((i, t, ''.join(b)))
 
-def card3d(n, name, cap): return (f'<figure class="card"><div class="stage"><button class="view" type="button" data-src="models/{n}.glb" data-name="{name}" data-exposure="1" aria-label="{name} の3Dを回して見る">'
-    f'<img src="poster/{n}.webp" alt="{name} が作ったムニムニの3D" loading="lazy" width="640" height="640"><span class="hint">タップで3D</span></button></div><figcaption class="cap"><b>{name}</b><span>{cap}</span></figcaption></figure>')
-sec('view3d', '4体を回して見る',
+def card3d(n, name, cap, alt): return (f'<figure class="card"><div class="stage"><button class="view" type="button" data-src="models/{n}.glb" data-name="{name}" data-exposure="1" aria-label="{name} の3Dを回して見る">'
+    f'<img src="poster/{n}.webp" alt="{alt}" loading="lazy" width="640" height="640"><span class="hint">タップで3D</span></button></div><figcaption class="cap"><b>{name}</b><span>{cap}</span></figcaption></figure>')
+sec('view3d', '1本目と20本目を回して見る',
  '<p class="note">画像をタップすると、その1体だけが3Dになります（1体 約2MB）。ドラッグで回転、ピンチやホイールで拡大できます。</p>',
- '<h3>制作編：1本目と20本目</h3><p>Astra 6.3 が作った順の、最初と最後です。色と、目の形を見比べてください。</p>',
- '<div class="grid two">', card3d('no-1', '1本目', 'Astra 6.3・毛 約44万本のうち 約8万本を表示'), card3d('no-20', '20本目', 'Astra 6.3・毛 約47万本のうち 約8万本を表示'), '</div>',
- '<h3>比較編：最後の1回の2体</h3><p>同じ絵と同じ指示を1回だけ渡して、それぞれの前の版から仕上げさせた物です。出発点は違います（<a href="#limits">まだ分からないこと</a>）。</p>',
- '<div class="grid two">', card3d('astra-6-3', 'Astra 6.3', '毛 約47万本のうち 約8万本を表示'), card3d('opus-5-6', 'Opus 5.6', '毛 約51万本のうち 約8万本を表示'), '</div>',
- '<p class="note">スマホでも回せるように、毛を間引いて太くし、色と陰を先に塗り込んだ軽い版です。1本目と20本目は、毛の下の面や目の面も減らしています。動画や採点で使った画とは見え方が違うので、出来の比較には動画のほうを見てください。ムニムニのデザインは CC BY の対象外です。</p>')
+ '<p>Astra 6.3 が作った順の、最初と最後です。色と、目の形を見比べてください。</p>',
+ '<div class="grid two">', card3d('no-1', '1本目', 'Astra 6.3・毛 約44万本のうち 約8万本を表示', '1本目のムニムニの3D'), card3d('no-20', '20本目', 'Astra 6.3・毛 約47万本のうち 約8万本を表示', '20本目のムニムニの3D'), '</div>',
+ '<p class="note">スマホでも回せるように、毛を間引いて太くし、色と陰を先に塗り込んだ軽い版です。毛の下の面や目の面も減らしています。動画や採点で使った画とは見え方が違います。ムニムニのデザインは CC BY の対象外です。</p>')
 
 sec('map', '動画の章と、このページの対応',
  table(('動画の章', 'このページ', '渡した物'),
@@ -34,7 +32,7 @@ sec('map', '動画の章と、このページの対応',
   ('4　動かして見る', '<a href="#follow">毛を耳に追従させる</a>・<a href="#blink">まぶたを動かす</a>', '曲げる試験、全コマの検査'),
   ('5　指示の間違い', '<a href="#instr">指示の間違いを、どう直したか</a>', '（人が、元の絵に戻る）'),
   ('動画に入れていない直し', '<a href="#shape">外形のずれ</a>・<a href="#eyesize">目の大きさと卵形</a>', '—')),
- '<p>Astra 6.3 と Opus 5.6 を比べた回の「目の向きを変えた」「四角い網に張り直した」は、<a href="#seat">目を収める</a>と<a href="#faces">面を減らす</a>の中にあります。</p>',
+ '<p><a href="../munimuni-compare/">Astra 6.3 と Opus 5.6 を比べた動画</a>の「目の向きを変えた」「四角い網に張り直した」は、<a href="#seat">目を収める</a>と<a href="#faces">面を減らす</a>の中にあります。</p>',
  '<p>「何本目」は作った順の番号で、全部で20本あります。</p>')
 
 sec('who', '誰が、何を使ったか',
@@ -285,18 +283,10 @@ sec('files', '置いてあるファイル',
 
 sec('limits', 'まだ分からないこと',
  ul('どの渡し方がどれだけ効いたかは、分けて確かめていません。',
-    'Astra 6.3 と Opus 5.6 の比較は、ぴったり同じ条件ではありません。Astra 6.3 は20本作った続きで、Opus 5.6 はその記録を読んでから始めています。面の数の条件は、Opus 5.6 に有利でした。',
-    '最後の比較は1本ずつです。もう一度作らせて同じ結果になるかは、確かめていません。'))
+    'Astra 6.3 と Opus 5.6 の比較で分からないことは、<a href="../munimuni-compare/#limits">比較のページ</a>に書いています。'))
 
 S.sort(key=lambda x: ORDER.index(x[0]))
-def _video(key, vid, name, title):
-    t = e(title)
-    return (f'<div id="{key}"><p><b>{name}</b> <a href="https://youtu.be/{vid}">{t}</a></p>'
-            f'<iframe class="video" src="https://www.youtube-nocookie.com/embed/{vid}" title="{t}" '
-            'allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy" style="border:0"></iframe></div>')
-
-
-VIDEOS = ('<div class="videos">'
-          + _video('compare', 'uBjDPYdfY84', '比較編', '新しいAIに、乗り換える？ Astra 6.3とOpus 5.6に、同じ3Dの人形を頼んだ')
-          + _video('making', '6cGZKhiSsHo', '制作編', 'AIに「何か違う」と言っても、直らない。3Dの人形を20本作らせて分かった、頼み方')
-          + '</div>')
+VIDEO = '6cGZKhiSsHo'
+# #compare は、2ページに分ける前のアドレスで来た人のために残す
+NOTE = ('<p class="note" id="compare">Astra 6.3 と Opus 5.6 を比べた動画と結果は、別のページにあります：'
+        '<a href="../munimuni-compare/">新しいAIに、乗り換える？ Astra 6.3とOpus 5.6に、同じ3Dの人形を頼んだ</a></p>')
