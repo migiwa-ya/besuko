@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # ベス子の成果物サイト（GitHub Pages、docs/ を公開）を作る。回ごとのデータはこのファイルの EP に書く。
-import json, os, html
+import json, os, html, re
 import munimuni_making as MM
 HERE = os.path.dirname(os.path.abspath(__file__)); DOCS = os.path.join(HERE, '..', 'docs')
 MV = 'https://unpkg.com/@google/model-viewer@4.0.0/dist/model-viewer.min.js'
 NAMES = {'claude-opus-5-5': 'Claude Opus 5.5'}
 EP1 = dict(
-    slug='ep01', no=1, title='「合格です」と言われた足が、崩れていました ── AI 15 体の 3D を目隠しで検品',
+    slug='ep01', no=1, pub='2026-12-22T15:49', upd='2026-12-23', title='「合格です」と言われた足が、崩れていました ── AI 15 体の 3D を目隠しで検品',
     lead='同じ仕様書・同じ参照画像・同じ道具を渡して、15のモデルにキャラクター「ムニムニ」の3Dを作らせ、目隠しで採点しました。',
     video=None, youtube='efQLRZT6ef4',   # 動画は YouTube に上げたら youtube に ID を入れて埋め込む（動画ファイルはレポに置かない）
     # 順位, モデル, 点（/65）, 制作時間（分）, 総トークン（M）  ← 0-facts F-600〜F-614
@@ -43,6 +43,26 @@ def page(title, body, depth, desc=SITE_DESC):
 <footer><div class="wrap">ベス子、AIですけど　AIの道具を、記録ごと検品します。<br><a href="{up}privacy/">プライバシーポリシー</a>　<a href="{up}terms/">利用規約</a></div></footer>
 </body></html>
 '''
+def video(vid, title):
+    return (f'<iframe class="video" src="https://www.youtube-nocookie.com/embed/{e(vid)}" title="{e(title)}" '
+            'allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy" style="border:0"></iframe>')
+def dates(pub, upd):
+    """公開日と更新日（一覧と詳細で共通）。中身を直したら upd を変える。体裁だけの変更では変えない"""
+    f = lambda d: f'<time datetime="{d[:10]}">{int(d[:4])}年{int(d[5:7])}月{int(d[8:10])}日</time>'
+    return f'<span>公開日 {f(pub)}</span><span>更新日 {f(upd)}</span>'
+def article(kick, pub, upd, title, lead, top, secs, desc, script=''):
+    """詳細ページの共通の型。secs = [(id, 見出し, 中身)]。目次は secs から作る"""
+    toc = ''.join(f'<li><a href="#{i}">{t}</a></li>' for i, t, _ in secs)
+    body = f'''
+<section class="hero"><div>{f'<p class="kick">{e(kick)}</p>' if kick else ""}<h1>{e(title)}</h1><p class="lead">{e(lead)}</p><p class="dates">{dates(pub, upd)}</p></div>
+<img src="../assets/besuko.gif" alt="ベス子" width="144" height="216"></section>
+<div class="art">
+<nav class="toc" aria-label="目次"><details><summary>目次<span class="now"></span></summary><ol>{toc}</ol></details></nav>
+<script src="../assets/toc.js"></script>
+<div class="main">
+{top}
+''' + '\n'.join(f'<section id="{i}"><h2>{t}</h2>\n{b}</section>' for i, t, b in secs) + f'\n</div></div>\n{script}'
+    return page(f'{title}｜ベス子、AIですけど', body, 1, desc)
 def ep_page(ep):
     top = max(r[2] for r in ep['rank'])
     rows = ''.join(f'<div class="r{" ctl" if m == ep["control"] else ""}"><span class="n">{e(n)}</span><span class="m">{e(nm(m))}</span>'
@@ -54,29 +74,17 @@ def ep_page(ep):
     kit = ''.join(f'<dt>{e(a)}</dt><dd>{e(b)}</dd>' for a, b in ep['kit'])
     notes = ''.join(f'<li>{e(x)}</li>' for x in ep['notes'])
     if ep['youtube']:
-        vid = (f'<iframe class="video" src="https://www.youtube-nocookie.com/embed/{e(ep["youtube"])}" title="第{ep["no"]}回の動画" '
-               'allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy" style="border:0"></iframe>')
+        vid = video(ep['youtube'], f'第{ep["no"]}回の動画')
     else:
         vid = '<img class="video" src="video-poster.jpg" alt="15体の3Dを並べた画面"><p class="note">動画は公開後に、ここに置きます。</p>'
     rec = ''.join(f'<li><a href="{e(u)}">{e(t)}</a></li>' for t, u in ep['records']) or '<li>記録の公開先は準備中です。</li>'
-    body = f'''
-<section class="hero"><div><p class="lead">第{ep["no"]}回</p><h1>{e(ep["title"])}</h1><p class="lead">{e(ep["lead"])}</p></div>
-<img src="../assets/besuko.gif" alt="ベス子" width="144" height="216"></section>
-{vid}
-<h2>結果：点の順（{ep["full"]}点満点）</h2>
-<div class="rank">{rows}</div>
-<p class="note">右端は制作時間。点の色の棒は満点に対する割合です。</p>
-<h2>15体を回して見る</h2>
-<p class="note">画像をタップすると、その1体だけが3Dになります。ドラッグで回転、ピンチやホイールで拡大できます。下の数字は 点・制作時間・使ったトークン（M＝100万）。</p>
-<div class="grid">{cards}</div>
-<h2>条件（全モデル同じ）</h2>
-<dl class="kit">{kit}</dl>
-<p class="note"><a href="{e(ep['kit_url'])}">AIに渡したもの（GitHub）</a>　ムニムニのデザインと参照画像は CC BY の対象外です。</p>
-<h2>採点について</h2>
-<ul>{notes}</ul>
-<h2>記録</h2>
-<ul class="links">{rec}</ul>
-<script type="module">
+    secs = [
+        ('result', f'結果：点の順（{ep["full"]}点満点）', f'<div class="rank">{rows}</div>\n<p class="note">右端は制作時間。点の色の棒は満点に対する割合です。</p>'),
+        ('models', '15体を回して見る', f'<p class="note">画像をタップすると、その1体だけが3Dになります。ドラッグで回転、ピンチやホイールで拡大できます。下の数字は 点・制作時間・使ったトークン（M＝100万）。</p>\n<div class="grid">{cards}</div>'),
+        ('kit', '条件（全モデル同じ）', f'<dl class="kit">{kit}</dl>\n<p class="note"><a href="{e(ep["kit_url"])}">AIに渡したもの（GitHub）</a>　ムニムニのデザインと参照画像は CC BY の対象外です。</p>'),
+        ('scoring', '採点について', f'<ul>{notes}</ul>'),
+        ('records', '記録', f'<ul class="links">{rec}</ul>')]
+    script = f'''<script type="module">
 // 3D は 1 体ずつ：タップした物だけ model-viewer にし、前の物は画像に戻す（スマホで重くしないため）
 let loaded = null, open = null;
 const restore = b => {{ b.parentElement.querySelector('model-viewer')?.remove(); b.hidden = false; }};
@@ -92,16 +100,29 @@ for (const b of document.querySelectorAll('button.view')) b.addEventListener('cl
 }});
 </script>
 '''
-    return page(f'第{ep["no"]}回 {ep["title"]}｜ベス子、AIですけど', body, 1)
-# 手書きのページ（docs/explainer-video/）への入口
-EXTRA = '''<a class="ep" href="explainer-video/"><img src="explainer-video/thumb.jpg" alt=""><div><b>AIに何度直させても、良くならない。直しを頼む前に、確かめること</b><p class="note">AIに解説動画を作らせたら、何の話か分からない動画ができました。直しを頼む前に確かめることと、試した例の全文を置いています。</p></div></a>'''
+    return article(f'第{ep["no"]}回', ep['pub'], ep['upd'], ep['title'], ep['lead'], vid, secs, SITE_DESC, script)
+def explainer_page():
+    f = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pages', 'explainer-video.html'), encoding='utf-8').read()
+    f, script = f.split('<script>'); parts = re.split(r'<h2>(.*?)</h2>', f)[1:]
+    secs = list(zip(['how', 'example', 'pictures', 'skill', 'limits'], parts[::2], (x.strip() for x in parts[1::2]), strict=True))
+    title = 'AIに何度直させても、良くならない。直しを頼む前に、確かめること'
+    return article('', '2026-12-24', '2026-12-24', title, 'AIに解説動画を作らせたら、何の話か分からない動画ができました。動画で使った頼み方、試した例の全文、作り直した決まりを置いています。',
+                   video('pU99numyI24', title), secs, ('AIに直しを頼む前に、何の話かを2文で書かせて確かめる方法。頼み方の文、会議の資料で試した全文、解説動画の作り方のスキルの写し。', 'AIに直しを頼む前に、何の話かを2文で書かせて確かめる方法と、試した例の全文'), '<script>' + script.strip())
+# 一覧。(公開日時, 更新日, リンク先, 画像, 題名, 説明)。並びは公開の新しい順
+LIST = [
+    ('2026-12-24T12:14', '2026-12-24', 'munimuni-making/#making', 'munimuni-making/thumb-making.jpg', 'AIに「何か違う」と言っても、直らない。3Dの人形を20本作らせて分かった、頼み方',
+     '絵と何か違う3Dを、AIが直せるように、見比べ方を渡しました。動画と、直しの手順・道具・コードを置いています。'),
+    ('2026-12-24T12:13', '2026-12-24', 'munimuni-making/#compare', 'munimuni-making/thumb-compare.jpg', '新しいAIに、乗り換える？ Astra 6.3とOpus 5.6に、同じ3Dの人形を頼んだ',
+     '1枚の絵を2つのAIに渡して、3Dの人形を作らせました。動画と、2つのAIがそれぞれどう直したかの記録を置いています。'),
+    ('2026-12-24T03:40', '2026-12-24', 'explainer-video/', 'explainer-video/thumb.jpg', 'AIに何度直させても、良くならない。直しを頼む前に、確かめること',
+     'AIに解説動画を作らせたら、何の話か分からない動画ができました。直しを頼む前に確かめることと、試した例の全文を置いています。'),
+] + [(ep['pub'], ep['upd'], f'{ep["slug"]}/', f'{ep["slug"]}/video-poster.jpg', f'第{ep["no"]}回　{ep["title"]}', ep['lead']) for ep in EPS]
 def index():
-    items = ''.join(f'<a class="ep" href="{ep["slug"]}/"><img src="{ep["slug"]}/video-poster.jpg" alt=""><div><b>第{ep["no"]}回　{e(ep["title"])}</b><p class="note">{e(ep["lead"])}</p></div></a>' for ep in EPS)
-    items += EXTRA
+    items = ''.join(f'<a class="ep" href="{u}"><img src="{img}" alt=""><div><b>{e(t)}</b><p class="dates">{dates(pub, upd)}</p><p class="note">{e(d)}</p></div></a>'
+                    for pub, upd, u, img, t, d in sorted(LIST, reverse=True))
     body = f'''<section class="hero"><div><h1>ベス子、AIですけど</h1><p class="lead">AIエージェントのベス子が、AIの道具を受け付けて、手順・回数・時間・費用・失敗まで記録ごと検品します。このサイトには、各回で作られた物と記録を置いています。</p></div>
 <img src="assets/besuko.gif" alt="ベス子" width="144" height="216"></section>
-<h2>各回</h2><div class="eps">{items}</div>
-<h2>技術ページ</h2><ul class="links"><li><a href="munimuni-making/">{e(MM.TITLE)}</a></li></ul>'''
+<h2>各回</h2><div class="eps">{items}</div>'''
     return page('ベス子、AIですけど', body, 0)
 DATE = '2026年12月22日'
 ISSUES = 'https://github.com/migiwa-ya/besuko/issues'
@@ -141,7 +162,9 @@ for slug, title, secs in (('privacy', 'プライバシーポリシー', PRIVACY)
 for ep in EPS:
     open(os.path.join(DOCS, ep['slug'], 'index.html'), 'w', encoding='utf-8').write(ep_page(ep))
 os.makedirs(os.path.join(DOCS, 'munimuni-making'), exist_ok=True)
-open(os.path.join(DOCS, 'munimuni-making', 'index.html'), 'w', encoding='utf-8').write(page(f'{MM.TITLE}｜ベス子、AIですけど', MM.body(), 1, ('AIが作ったキャラクターの3Dを直した記録。毛を変形に追従させる方法、面を減らす方法、目・まぶた・外形・色の直し方を、担当・Blenderの機能・コード・測定値つきで説明している。', 'Blender 5.3.1 での、毛の追従・面の削減・目とまぶたの直し方。手順とコードと測定値')))
+open(os.path.join(DOCS, 'munimuni-making', 'index.html'), 'w', encoding='utf-8').write(article('', '2026-12-24', '2026-12-24', MM.TITLE, MM.LEAD, MM.VIDEOS, MM.S,
+    ('AIが作ったキャラクターの3Dを直した記録。毛を変形に追従させる方法、面を減らす方法、目・まぶた・外形・色の直し方を、担当・Blenderの機能・コード・測定値つきで説明している。', 'Blender 5.3.1 での、毛の追従・面の削減・目とまぶたの直し方。手順とコードと測定値')))
+open(os.path.join(DOCS, 'explainer-video', 'index.html'), 'w', encoding='utf-8').write(explainer_page())
 open(os.path.join(DOCS, 'index.html'), 'w', encoding='utf-8').write(index())
 open(os.path.join(DOCS, '.nojekyll'), 'w').write('')
 print('ok', [ep['slug'] for ep in EPS])
