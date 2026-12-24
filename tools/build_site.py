@@ -29,6 +29,10 @@ EPS = [EP1]
 e = html.escape
 def nm(m): return NAMES.get(m, m)
 SITE_DESC = ('AIの道具を検品する動画シリーズの成果物サイト。各回の動画、採点の順位、AIが作った3Dモデルを回して見られるビューア、条件と記録へのリンクを並べている。', 'ベス子、AIですけど：各回で作られた物と記録')
+def _icon(d): return f'<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="{d}"/></svg>'
+SNS = ('<nav class="sns" aria-label="公式アカウント">'
+       '<a href="https://www.youtube.com/@%E3%83%99%E3%82%B9%E5%AD%90AI">' + _icon('M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z') + '<span>YouTube</span></a>'
+       '<a href="https://x.com/besuko_ai">' + _icon('M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z') + '<span>X</span></a></nav>')
 def page(title, body, depth, desc=SITE_DESC):
     up = '../' * depth
     return f'''<!DOCTYPE html>
@@ -38,7 +42,7 @@ def page(title, body, depth, desc=SITE_DESC):
 <meta name="description" content="{e(desc[1])}">
 <link rel="stylesheet" href="{up}assets/site.css">
 </head><body>
-<header class="top"><div class="wrap"><a href="{up}">ベス子、AIですけど</a></div></header>
+<header class="top"><div class="wrap"><a href="{up}">ベス子、AIですけど</a>{SNS}</div></header>
 <main class="wrap">{body}</main>
 <footer><div class="wrap">ベス子、AIですけど　AIの道具を、記録ごと検品します。<br><a href="{up}privacy/">プライバシーポリシー</a>　<a href="{up}terms/">利用規約</a></div></footer>
 </body></html>
