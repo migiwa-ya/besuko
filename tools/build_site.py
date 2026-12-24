@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # ベス子の成果物サイト（GitHub Pages、docs/ を公開）を作る。回ごとのデータはこのファイルの EP に書く。
 import json, os, html
+import munimuni_making as MM
 HERE = os.path.dirname(os.path.abspath(__file__)); DOCS = os.path.join(HERE, '..', 'docs')
 MV = 'https://unpkg.com/@google/model-viewer@4.0.0/dist/model-viewer.min.js'
 NAMES = {'claude-opus-5-5': 'Claude Opus 5.5'}
@@ -27,13 +28,14 @@ EP1 = dict(
 EPS = [EP1]
 e = html.escape
 def nm(m): return NAMES.get(m, m)
-def page(title, body, depth):
+SITE_DESC = ('AIの道具を検品する動画シリーズの成果物サイト。各回の動画、採点の順位、AIが作った3Dモデルを回して見られるビューア、条件と記録へのリンクを並べている。', 'ベス子、AIですけど：各回で作られた物と記録')
+def page(title, body, depth, desc=SITE_DESC):
     up = '../' * depth
     return f'''<!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title>
-<meta name="claude:search" content="AIの道具を検品する動画シリーズの成果物サイト。各回の動画、採点の順位、AIが作った3Dモデルを回して見られるビューア、条件と記録へのリンクを並べている。">
-<meta name="description" content="ベス子、AIですけど：各回で作られた物と記録">
+<meta name="claude:search" content="{e(desc[0])}">
+<meta name="description" content="{e(desc[1])}">
 <link rel="stylesheet" href="{up}assets/site.css">
 </head><body>
 <header class="top"><div class="wrap"><a href="{up}">ベス子、AIですけど</a></div></header>
@@ -91,11 +93,15 @@ for (const b of document.querySelectorAll('button.view')) b.addEventListener('cl
 </script>
 '''
     return page(f'第{ep["no"]}回 {ep["title"]}｜ベス子、AIですけど', body, 1)
+# 手書きのページ（docs/explainer-video/）への入口
+EXTRA = '''<a class="ep" href="explainer-video/"><img src="explainer-video/thumb.jpg" alt=""><div><b>AIに何度直させても、良くならない。直しを頼む前に、確かめること</b><p class="note">AIに解説動画を作らせたら、何の話か分からない動画ができました。直しを頼む前に確かめることと、試した例の全文を置いています。</p></div></a>'''
 def index():
     items = ''.join(f'<a class="ep" href="{ep["slug"]}/"><img src="{ep["slug"]}/video-poster.jpg" alt=""><div><b>第{ep["no"]}回　{e(ep["title"])}</b><p class="note">{e(ep["lead"])}</p></div></a>' for ep in EPS)
+    items += EXTRA
     body = f'''<section class="hero"><div><h1>ベス子、AIですけど</h1><p class="lead">AIエージェントのベス子が、AIの道具を受け付けて、手順・回数・時間・費用・失敗まで記録ごと検品します。このサイトには、各回で作られた物と記録を置いています。</p></div>
 <img src="assets/besuko.gif" alt="ベス子" width="144" height="216"></section>
-<h2>各回</h2><div class="eps">{items}</div>'''
+<h2>各回</h2><div class="eps">{items}</div>
+<h2>技術ページ</h2><ul class="links"><li><a href="munimuni-making/">{e(MM.TITLE)}</a></li></ul>'''
     return page('ベス子、AIですけど', body, 0)
 DATE = '2026年12月22日'
 ISSUES = 'https://github.com/migiwa-ya/besuko/issues'
@@ -134,6 +140,8 @@ for slug, title, secs in (('privacy', 'プライバシーポリシー', PRIVACY)
     open(os.path.join(DOCS, slug, 'index.html'), 'w', encoding='utf-8').write(doc_page(title, secs))
 for ep in EPS:
     open(os.path.join(DOCS, ep['slug'], 'index.html'), 'w', encoding='utf-8').write(ep_page(ep))
+os.makedirs(os.path.join(DOCS, 'munimuni-making'), exist_ok=True)
+open(os.path.join(DOCS, 'munimuni-making', 'index.html'), 'w', encoding='utf-8').write(page(f'{MM.TITLE}｜ベス子、AIですけど', MM.body(), 1, ('AIが作ったキャラクターの3Dを直した記録。毛を変形に追従させる方法、面を減らす方法、目・まぶた・外形・色の直し方を、担当・Blenderの機能・コード・測定値つきで説明している。', 'Blender 5.3.1 での、毛の追従・面の削減・目とまぶたの直し方。手順とコードと測定値')))
 open(os.path.join(DOCS, 'index.html'), 'w', encoding='utf-8').write(index())
 open(os.path.join(DOCS, '.nojekyll'), 'w').write('')
 print('ok', [ep['slug'] for ep in EPS])
