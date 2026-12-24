@@ -72,7 +72,16 @@ def dates(pub, upd):
     """公開日と更新日（一覧と詳細で共通）。中身を直したら upd を変える。体裁だけの変更では変えない"""
     f = lambda d: f'<time datetime="{d[:10]}">{int(d[:4])}年{int(d[5:7])}月{int(d[8:10])}日</time>'
     return f'<span>公開日 {f(pub)}</span><span>更新日 {f(upd)}</span>'
-def article(kick, pub, upd, title, lead, top, secs, desc, script=''):
+def pager(slug):
+    """詳細ページの一番下の、前回・次回。並びは LIST の公開日時の順"""
+    row = sorted(LIST); i = [x[2] for x in row].index(slug + '/')
+    out = ''
+    for k, cls, name in ((i - 1, 'prev', '← 前回'), (i + 1, 'next', '次回 →')):
+        if 0 <= k < len(row):
+            _, _, u, img, t, _ = row[k]
+            out += f'<a class="{cls}" href="../{u}"><img src="../{img}" alt="" loading="lazy" width="320" height="180"><span><small>{name}</small><b>{e(t)}</b></span></a>'
+    return f'<nav class="pager" aria-label="前回と次回">{out}</nav>'
+def article(slug, kick, pub, upd, title, lead, top, secs, desc, script=''):
     """詳細ページの共通の型。secs = [(id, 見出し, 中身)]。目次は secs から作る"""
     toc = ''.join(f'<li><a href="#{i}">{t}</a></li>' for i, t, _ in secs)
     body = f'''
@@ -83,7 +92,7 @@ def article(kick, pub, upd, title, lead, top, secs, desc, script=''):
 <script src="../assets/toc.js"></script>
 <div class="main">
 {top}
-''' + '\n'.join(f'<section id="{i}"><h2>{t}</h2>\n{b}</section>' for i, t, b in secs) + f'\n</div></div>\n{script}'
+''' + '\n'.join(f'<section id="{i}"><h2>{t}</h2>\n{b}</section>' for i, t, b in secs) + f'\n</div></div>\n{pager(slug)}\n{script}'
     return page(f'{title}｜ベス子、AIですけど', body, 1, desc)
 def ep_page(ep):
     top = max(r[2] for r in ep['rank'])
@@ -107,13 +116,13 @@ def ep_page(ep):
         ('scoring', '採点について', f'<ul>{notes}</ul>'),
         ('records', '記録', f'<ul class="links">{rec}</ul>')]
     script = VIEWER
-    return article(f'第{ep["no"]}回', ep['pub'], ep['upd'], ep['title'], ep['lead'], vid, secs, SITE_DESC, script)
+    return article(ep['slug'], f'第{ep["no"]}回', ep['pub'], ep['upd'], ep['title'], ep['lead'], vid, secs, SITE_DESC, script)
 def explainer_page():
     f = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pages', 'explainer-video.html'), encoding='utf-8').read()
     f, script = f.split('<script>'); parts = re.split(r'<h2>(.*?)</h2>', f)[1:]
     secs = list(zip(['how', 'example', 'pictures', 'skill', 'limits'], parts[::2], (x.strip() for x in parts[1::2]), strict=True))
     title = 'AIに何度直させても、良くならない。直しを頼む前に、確かめること'
-    return article('', '2026-12-24', '2026-12-24', title, 'AIに解説動画を作らせたら、何の話か分からない動画ができました。動画で使った頼み方、試した例の全文、作り直した決まりを置いています。',
+    return article('explainer-video', '', '2026-12-24', '2026-12-24', title, 'AIに解説動画を作らせたら、何の話か分からない動画ができました。動画で使った頼み方、試した例の全文、作り直した決まりを置いています。',
                    video('pU99numyI24', title), secs, ('AIに直しを頼む前に、何の話かを2文で書かせて確かめる方法。頼み方の文、会議の資料で試した全文、解説動画の作り方のスキルの写し。', 'AIに直しを頼む前に、何の話かを2文で書かせて確かめる方法と、試した例の全文'), '<script>' + script.strip())
 # 一覧。(公開日時, 更新日, リンク先, 画像, 題名, 説明)。並びは公開の新しい順
 LIST = [
@@ -169,10 +178,10 @@ for slug, title, secs in (('privacy', 'プライバシーポリシー', PRIVACY)
 for ep in EPS:
     open(os.path.join(DOCS, ep['slug'], 'index.html'), 'w', encoding='utf-8').write(ep_page(ep))
 os.makedirs(os.path.join(DOCS, 'munimuni-making'), exist_ok=True)
-open(os.path.join(DOCS, 'munimuni-making', 'index.html'), 'w', encoding='utf-8').write(article('', '2026-12-24', '2026-12-24', MM.TITLE, MM.LEAD, MM.NOTE + video(MM.VIDEO, MM.TITLE), MM.S,
+open(os.path.join(DOCS, 'munimuni-making', 'index.html'), 'w', encoding='utf-8').write(article('munimuni-making', '', '2026-12-24', '2026-12-24', MM.TITLE, MM.LEAD, MM.NOTE + video(MM.VIDEO, MM.TITLE), MM.S,
     ('AIが作ったキャラクターの3Dを直した記録。毛を変形に追従させる方法、面を減らす方法、目・まぶた・外形・色の直し方を、担当・Blenderの機能・コード・測定値つきで説明している。', 'Blender 5.3.1 での、毛の追従・面の削減・目とまぶたの直し方。手順とコードと測定値'), VIEWER))
 os.makedirs(os.path.join(DOCS, 'munimuni-compare'), exist_ok=True)
-open(os.path.join(DOCS, 'munimuni-compare', 'index.html'), 'w', encoding='utf-8').write(article('', '2026-12-24', '2026-12-24', MC.TITLE, MC.LEAD, video(MC.VIDEO, MC.TITLE), MC.S,
+open(os.path.join(DOCS, 'munimuni-compare', 'index.html'), 'w', encoding='utf-8').write(article('munimuni-compare', '', '2026-12-24', '2026-12-24', MC.TITLE, MC.LEAD, video(MC.VIDEO, MC.TITLE), MC.S,
     ('Astra 6.3 と Opus 5.6 に同じキャラクターの3Dを作らせた比較。2体の3Dビューア、時間・費用・面の数、AI 4体の採点、直し方の違い、同じ条件ではない点を載せている。', 'Astra 6.3 と Opus 5.6 に同じ3Dの人形を頼んだ比較。2体の3D、時間・費用・点数、同じ条件ではない点'), VIEWER))
 open(os.path.join(DOCS, 'explainer-video', 'index.html'), 'w', encoding='utf-8').write(explainer_page())
 open(os.path.join(DOCS, 'index.html'), 'w', encoding='utf-8').write(index())
