@@ -63,7 +63,6 @@ dl.spec{background:var(--card);border:1px solid var(--line);border-radius:8px;pa
 .shot img{display:block;height:auto;max-width:100%;max-height:420px}
 .shot figcaption{font-size:14px;color:var(--sub);margin-top:6px}
 @media(max-width:600px){.shot.wide img{max-width:none;width:860px}dl.spec{grid-template-columns:1fr;gap:2px}dl.spec dd{margin-bottom:8px}}
-.videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:20px;align-items:end;margin:24px 0}
 /* 詳細ページの型：題名 → 動画 → 節。目次は、広い画面では横、狭い画面では上の帯 */
 .dates{display:flex;flex-wrap:wrap;gap:2px 16px;margin:8px 0 0;color:var(--sub);font-size:14px;font-variant-numeric:tabular-nums}
 .ep .dates{margin:4px 0 0}.ep .note{margin:6px 0 0}
@@ -81,9 +80,9 @@ dl.spec{background:var(--card);border:1px solid var(--line);border-radius:8px;pa
 .toc a{display:block;padding:10px 16px;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.5;border-left:4px solid transparent}
 .toc a:hover{text-decoration:underline}
 .toc a[aria-current]{border-color:var(--bar);background:var(--card);font-weight:700}
-@media(max-width:999px){.toc ol{position:absolute;inset:100% 0 auto;max-height:70vh;overflow-y:auto;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 12px 20px #0003}.art section,.videos>div{scroll-margin-top:60px}}
+@media(max-width:999px){.toc ol{position:absolute;inset:100% 0 auto;max-height:70vh;overflow-y:auto;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 12px 20px #0003}.art section{scroll-margin-top:60px}}
 @media(min-width:1000px){.art{grid-template-columns:260px minmax(0,1fr);column-gap:40px}.art .main{grid-column:2;grid-row:1}.toc{grid-column:1;grid-row:1;align-self:start;top:20px;margin:0;max-height:calc(100vh - 40px);overflow-y:auto;border:0;border-right:1px solid var(--line)}.toc .now{display:none}.toc a{padding:7px 14px;font-size:14px}}
-.art .main>.video:first-child,.art .videos{margin-top:0}
+.art .main>.video:first-child{margin-top:0}
 .art figure.wide760{margin:12px 0;max-width:760px}.art figure.wide760 img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
 .art figure.wide760 figcaption{font-size:14px;color:var(--sub);margin-top:6px}
 #ask{font-size:20px;font-weight:700}
@@ -96,3 +95,5 @@ header.top .sns a{display:inline-flex;align-items:center;gap:6px;min-height:44px
 header.top .sns a:hover{color:var(--blue)}
 .sns a:last-child{margin-right:-10px}
 .grid.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.tbl.fit table{min-width:0;width:100%}
+@media(max-width:600px){.tbl.fit{font-size:.85rem}.tbl.fit th,.tbl.fit td{padding-right:8px;overflow-wrap:break-word}}
