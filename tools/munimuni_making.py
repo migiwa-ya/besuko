@@ -18,10 +18,13 @@ def sec(i, t, *b): S.append((i, t, ''.join(b)))
 
 def card3d(n, name, cap): return (f'<figure class="card"><div class="stage"><button class="view" type="button" data-src="models/{n}.glb" data-name="{name}" data-exposure="1" aria-label="{name} の3Dを回して見る">'
     f'<img src="poster/{n}.webp" alt="{name} が作ったムニムニの3D" loading="lazy" width="640" height="640"><span class="hint">タップで3D</span></button></div><figcaption class="cap"><b>{name}</b><span>{cap}</span></figcaption></figure>')
-sec('view3d', '2体を回して見る',
- '<p class="note">比較編で並べた、最後の1回の2体です。画像をタップすると、その1体だけが3Dになります（1体 約2MB）。ドラッグで回転、ピンチやホイールで拡大できます。</p>',
+sec('view3d', '4体を回して見る',
+ '<p class="note">画像をタップすると、その1体だけが3Dになります（1体 約2MB）。ドラッグで回転、ピンチやホイールで拡大できます。</p>',
+ '<h3>制作編：1本目と20本目</h3><p>Astra 6.3 が作った順の、最初と最後です。色と、目の形を見比べてください。</p>',
+ '<div class="grid two">', card3d('no-1', '1本目', 'Astra 6.3・毛 約44万本のうち 約8万本を表示'), card3d('no-20', '20本目', 'Astra 6.3・毛 約47万本のうち 約8万本を表示'), '</div>',
+ '<h3>比較編：最後の1回の2体</h3><p>同じ絵と同じ指示を1回だけ渡して、それぞれの前の版から仕上げさせた物です。出発点は違います（<a href="#limits">まだ分からないこと</a>）。</p>',
  '<div class="grid two">', card3d('astra-6-3', 'Astra 6.3', '毛 約47万本のうち 約8万本を表示'), card3d('opus-5-6', 'Opus 5.6', '毛 約51万本のうち 約8万本を表示'), '</div>',
- '<p class="note">スマホでも回せるように、毛を間引いて太くし、色と陰を先に塗り込んだ軽い版です。動画や採点で使った画とは見え方が違うので、出来の比較には動画のほうを見てください。ムニムニのデザインは CC BY の対象外です。</p>')
+ '<p class="note">スマホでも回せるように、毛を間引いて太くし、色と陰を先に塗り込んだ軽い版です。1本目と20本目は、毛の下の面や目の面も減らしています。動画や採点で使った画とは見え方が違うので、出来の比較には動画のほうを見てください。ムニムニのデザインは CC BY の対象外です。</p>')
 
 sec('map', '動画の章と、このページの対応',
  table(('動画の章', 'このページ', '渡した物'),
