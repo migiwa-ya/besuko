@@ -1,10 +1,11 @@
-:root{color-scheme:light dark;--bg:light-dark(#f5f2ec,#1c1d24);--ink:light-dark(#1d2430,#ecebe6);--sub:light-dark(#4e5a6a,#b3b8c4);--card:light-dark(#ffffff,#262833);--line:light-dark(#ddd7cc,#3a3d4b);--blue:light-dark(#2455a4,#7fa7ec);--red:light-dark(#c83434,#ef7b7b);--bar:light-dark(#3e80ee,#5b93f0)}
+:root{color-scheme:light dark;--bg:light-dark(#f5f2ec,#1c1d24);--ink:light-dark(#1d2430,#ecebe6);--sub:light-dark(#4e5a6a,#b3b8c4);--card:light-dark(#ffffff,#262833);--line:light-dark(#ddd7cc,#3a3d4b);--blue:light-dark(#2455a4,#7fa7ec);--red:light-dark(#c83434,#ef7b7b);--bar:light-dark(#3e80ee,#5b93f0);--hd:61px;scroll-padding-top:calc(var(--hd) + 8px)}
+@media(max-width:999px){:root{--hd:49px}:root:has(.toc){scroll-padding-top:calc(var(--hd) + 60px)}}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Hiragino Sans","Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
 a{color:var(--blue)}
 .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
-header.top{border-bottom:1px solid var(--line)}
-header.top .wrap{display:flex;align-items:center;gap:12px;min-height:60px}
+header.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:12px;height:calc(var(--hd) - 1px)}
 header.top a{color:var(--ink);text-decoration:none;font-weight:700}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;padding:32px 0 16px}
 .hero img{width:144px;image-rendering:pixelated}
@@ -44,7 +45,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:20px 0 40px;colo
 .ep div{padding:12px 12px 12px 0}
 @media(max-width:600px){.r{grid-template-columns:2.4em minmax(0,1fr) 4em;}.r .b,.r .t{display:none}.hero{grid-template-columns:minmax(0,1fr) auto;gap:12px;padding-top:20px}.hero img{width:64px;height:auto}.ep{grid-template-columns:1fr}.ep div{padding:0 12px 12px}}
 @media(prefers-reduced-motion:reduce){model-viewer{--auto-rotate:0}}
-.art section{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);scroll-margin-top:8px}
+.art section{margin-top:48px;padding-top:20px;border-top:1px solid var(--line)}
 .art section>h2{margin:0 0 12px}
 .art h3{font-size:18px;line-height:1.4;margin:28px 0 8px}
 .art p,.art li{max-width:46em}
@@ -68,7 +69,7 @@ dl.spec{background:var(--card);border:1px solid var(--line);border-radius:8px;pa
 .ep .dates{margin:4px 0 0}.ep .note{margin:6px 0 0}
 .kick{color:var(--sub);font-size:14px;margin:0 0 6px}
 .art{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding-top:8px}
-.toc{position:sticky;top:0;z-index:5;margin:0 -16px;background:var(--bg);border-block:1px solid var(--line)}
+.toc{position:sticky;top:var(--hd);z-index:5;margin:0 -16px;background:var(--bg);border-block:1px solid var(--line)}
 .toc summary{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 16px;cursor:pointer;font-weight:700;list-style:none}
 .toc summary::-webkit-details-marker{display:none}
 .toc summary::after{content:"";width:9px;height:9px;margin:-4px 4px 0 auto;flex:none;border:solid var(--sub);border-width:0 2px 2px 0;transform:rotate(45deg)}
@@ -80,8 +81,8 @@ dl.spec{background:var(--card);border:1px solid var(--line);border-radius:8px;pa
 .toc a{display:block;padding:10px 16px;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.5;border-left:4px solid transparent}
 .toc a:hover{text-decoration:underline}
 .toc a[aria-current]{border-color:var(--bar);background:var(--card);font-weight:700}
-@media(max-width:999px){.toc ol{position:absolute;inset:100% 0 auto;max-height:70vh;overflow-y:auto;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 12px 20px #0003}.art section{scroll-margin-top:60px}}
-@media(min-width:1000px){.art{grid-template-columns:260px minmax(0,1fr);column-gap:40px}.art .main{grid-column:2;grid-row:1}.toc{grid-column:1;grid-row:1;align-self:start;top:20px;margin:0;max-height:calc(100vh - 40px);overflow-y:auto;border:0;border-right:1px solid var(--line)}.toc .now{display:none}.toc a{padding:7px 14px;font-size:14px}}
+@media(max-width:999px){.toc ol{position:absolute;inset:100% 0 auto;max-height:calc(100dvh - var(--hd) - 80px);overflow-y:auto;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 12px 20px #0003}}
+@media(min-width:1000px){.art{grid-template-columns:260px minmax(0,1fr);column-gap:40px}.art .main{grid-column:2;grid-row:1}.toc{grid-column:1;grid-row:1;align-self:start;top:calc(var(--hd) + 16px);margin:0;max-height:calc(100vh - var(--hd) - 32px);overflow-y:auto;border:0;border-right:1px solid var(--line)}.toc .now{display:none}.toc a{padding:7px 14px;font-size:14px}}
 .art .main>.video:first-child{margin-top:0}
 .art figure.wide760{margin:12px 0;max-width:760px}.art figure.wide760 img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
 .art figure.wide760 figcaption{font-size:14px;color:var(--sub);margin-top:6px}
@@ -97,3 +98,14 @@ header.top .sns a:hover{color:var(--blue)}
 .grid.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 .tbl.fit table{min-width:0;width:100%}
 @media(max-width:600px){.tbl.fit{font-size:.85rem}.tbl.fit th,.tbl.fit td{padding-right:8px;overflow-wrap:break-word}}
+/* 詳細ページの一番下：前回・次回 */
+.pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:56px}
+.pager a{display:grid;grid-template-columns:clamp(120px,16vw,200px) minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;color:var(--ink);text-decoration:none}
+.pager .next{grid-column:2}
+.pager img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.pager span{display:grid;gap:4px;padding:10px 12px 10px 0}
+.pager small{color:var(--sub);font-size:14px}
+.pager b{font-size:15px;line-height:1.5}
+.pager a:hover b{text-decoration:underline}
+.pager a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media(max-width:700px){.pager{grid-template-columns:minmax(0,1fr);gap:12px}.pager .next{grid-column:1}}
