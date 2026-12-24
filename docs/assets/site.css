@@ -95,3 +95,4 @@ dl.spec{background:var(--card);border:1px solid var(--line);border-radius:8px;pa
 header.top .sns a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;font-size:14px;white-space:nowrap}
 header.top .sns a:hover{color:var(--blue)}
 .sns a:last-child{margin-right:-10px}
+.grid.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}

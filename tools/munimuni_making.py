@@ -13,8 +13,15 @@ def ul(*x): return '<ul>' + ''.join(f'<li>{i}</li>' for i in x) + '</ul>'
 def table(h, *rs): return '<div class="tbl" tabindex="0"><table><thead><tr>' + ''.join(f'<th>{x}</th>' for x in h) + '</tr></thead><tbody>' + ''.join('<tr>' + ''.join(f'<td>{x}</td>' for x in r) + '</tr>' for r in rs) + '</tbody></table></div>'
 def src(p, t): return f'<a href="{GH}{p}">{t}</a>'
 S = []
-ORDER = ['map', 'who', 'color', 'layers', 'seat', 'faces', 'follow', 'blink', 'instr', 'shape', 'eyesize', 'tips', 'limits', 'files']   # 動画の章の順
+ORDER = ['view3d', 'map', 'who', 'color', 'layers', 'seat', 'faces', 'follow', 'blink', 'instr', 'shape', 'eyesize', 'tips', 'limits', 'files']   # 動画の章の順
 def sec(i, t, *b): S.append((i, t, ''.join(b)))
+
+def card3d(n, name, cap): return (f'<figure class="card"><div class="stage"><button class="view" type="button" data-src="models/{n}.glb" data-name="{name}" data-exposure="1" aria-label="{name} の3Dを回して見る">'
+    f'<img src="poster/{n}.webp" alt="{name} が作ったムニムニの3D" loading="lazy" width="640" height="640"><span class="hint">タップで3D</span></button></div><figcaption class="cap"><b>{name}</b><span>{cap}</span></figcaption></figure>')
+sec('view3d', '2体を回して見る',
+ '<p class="note">比較編で並べた、最後の1回の2体です。画像をタップすると、その1体だけが3Dになります（1体 約2MB）。ドラッグで回転、ピンチやホイールで拡大できます。</p>',
+ '<div class="grid two">', card3d('astra-6-3', 'Astra 6.3', '毛 約47万本のうち 約8万本を表示'), card3d('opus-5-6', 'Opus 5.6', '毛 約51万本のうち 約8万本を表示'), '</div>',
+ '<p class="note">スマホでも回せるように、毛を間引いて太くし、色と陰を先に塗り込んだ軽い版です。動画や採点で使った画とは見え方が違うので、出来の比較には動画のほうを見てください。ムニムニのデザインは CC BY の対象外です。</p>')
 
 sec('map', '動画の章と、このページの対応',
  table(('動画の章', 'このページ', '渡した物'),

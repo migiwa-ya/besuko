@@ -47,6 +47,23 @@ def page(title, body, depth, desc=SITE_DESC):
 <footer><div class="wrap">ベス子、AIですけど　AIの道具を、記録ごと検品します。<br><a href="{up}privacy/">プライバシーポリシー</a>　<a href="{up}terms/">利用規約</a></div></footer>
 </body></html>
 '''
+# 3D を回して見る部品（button.view を model-viewer に替える）
+VIEWER = f'''<script type="module">
+// 3D は 1 体ずつ：タップした物だけ model-viewer にし、前の物は画像に戻す（スマホで重くしないため）
+let loaded = null, open = null;
+const restore = b => {{ b.parentElement.querySelector('model-viewer')?.remove(); b.hidden = false; }};
+for (const b of document.querySelectorAll('button.view')) b.addEventListener('click', async () => {{
+  loaded ??= import('{MV}');
+  await loaded;
+  if (open && open !== b) restore(open);
+  open = b;
+  const mv = document.createElement('model-viewer');
+  for (const [k, v] of Object.entries({{src: b.dataset.src, alt: b.dataset.name + ' が作った3D', poster: b.querySelector('img').src,
+      'camera-controls': '', 'auto-rotate': '', 'rotation-per-second': '20deg', 'shadow-intensity': '0.6', 'tone-mapping': 'neutral', exposure: b.dataset.exposure ?? '0.75', 'interaction-prompt': 'none'}})) mv.setAttribute(k, v);
+  b.hidden = true; b.parentElement.append(mv); mv.focus();
+}});
+</script>
+'''
 def video(vid, title):
     return (f'<iframe class="video" src="https://www.youtube-nocookie.com/embed/{e(vid)}" title="{e(title)}" '
             'allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy" style="border:0"></iframe>')
@@ -88,22 +105,7 @@ def ep_page(ep):
         ('kit', '条件（全モデル同じ）', f'<dl class="kit">{kit}</dl>\n<p class="note"><a href="{e(ep["kit_url"])}">AIに渡したもの（GitHub）</a>　ムニムニのデザインと参照画像は CC BY の対象外です。</p>'),
         ('scoring', '採点について', f'<ul>{notes}</ul>'),
         ('records', '記録', f'<ul class="links">{rec}</ul>')]
-    script = f'''<script type="module">
-// 3D は 1 体ずつ：タップした物だけ model-viewer にし、前の物は画像に戻す（スマホで重くしないため）
-let loaded = null, open = null;
-const restore = b => {{ b.parentElement.querySelector('model-viewer')?.remove(); b.hidden = false; }};
-for (const b of document.querySelectorAll('button.view')) b.addEventListener('click', async () => {{
-  loaded ??= import('{MV}');
-  await loaded;
-  if (open && open !== b) restore(open);
-  open = b;
-  const mv = document.createElement('model-viewer');
-  for (const [k, v] of Object.entries({{src: b.dataset.src, alt: b.dataset.name + ' が作った3D', poster: b.querySelector('img').src,
-      'camera-controls': '', 'auto-rotate': '', 'rotation-per-second': '20deg', 'shadow-intensity': '0.6', 'tone-mapping': 'neutral', exposure: '0.75', 'interaction-prompt': 'none'}})) mv.setAttribute(k, v);
-  b.hidden = true; b.parentElement.append(mv); mv.focus();
-}});
-</script>
-'''
+    script = VIEWER
     return article(f'第{ep["no"]}回', ep['pub'], ep['upd'], ep['title'], ep['lead'], vid, secs, SITE_DESC, script)
 def explainer_page():
     f = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pages', 'explainer-video.html'), encoding='utf-8').read()
@@ -167,7 +169,7 @@ for ep in EPS:
     open(os.path.join(DOCS, ep['slug'], 'index.html'), 'w', encoding='utf-8').write(ep_page(ep))
 os.makedirs(os.path.join(DOCS, 'munimuni-making'), exist_ok=True)
 open(os.path.join(DOCS, 'munimuni-making', 'index.html'), 'w', encoding='utf-8').write(article('', '2026-12-24', '2026-12-24', MM.TITLE, MM.LEAD, MM.VIDEOS, MM.S,
-    ('AIが作ったキャラクターの3Dを直した記録。毛を変形に追従させる方法、面を減らす方法、目・まぶた・外形・色の直し方を、担当・Blenderの機能・コード・測定値つきで説明している。', 'Blender 5.3.1 での、毛の追従・面の削減・目とまぶたの直し方。手順とコードと測定値')))
+    ('AIが作ったキャラクターの3Dを直した記録。毛を変形に追従させる方法、面を減らす方法、目・まぶた・外形・色の直し方を、担当・Blenderの機能・コード・測定値つきで説明している。', 'Blender 5.3.1 での、毛の追従・面の削減・目とまぶたの直し方。手順とコードと測定値'), VIEWER))
 open(os.path.join(DOCS, 'explainer-video', 'index.html'), 'w', encoding='utf-8').write(explainer_page())
 open(os.path.join(DOCS, 'index.html'), 'w', encoding='utf-8').write(index())
 open(os.path.join(DOCS, '.nojekyll'), 'w').write('')
