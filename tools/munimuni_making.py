@@ -13,7 +13,7 @@ def ul(*x): return '<ul>' + ''.join(f'<li>{i}</li>' for i in x) + '</ul>'
 def table(h, *rs): return '<div class="tbl" tabindex="0"><table><thead><tr>' + ''.join(f'<th>{x}</th>' for x in h) + '</tr></thead><tbody>' + ''.join('<tr>' + ''.join(f'<td>{x}</td>' for x in r) + '</tr>' for r in rs) + '</tbody></table></div>'
 def src(p, t): return f'<a href="{GH}{p}">{t}</a>'
 S = []
-ORDER = ['map', 'who', 'color', 'layers', 'seat', 'faces', 'follow', 'blink', 'instr', 'shape', 'eyesize', 'tips', 'files']   # 動画の章の順
+ORDER = ['map', 'who', 'color', 'layers', 'seat', 'faces', 'follow', 'blink', 'instr', 'shape', 'eyesize', 'tips', 'limits', 'files']   # 動画の章の順
 def sec(i, t, *b): S.append((i, t, ''.join(b)))
 
 sec('map', '動画の章と、このページの対応',
@@ -25,7 +25,7 @@ sec('map', '動画の章と、このページの対応',
   ('5　指示の間違い', '<a href="#instr">指示の間違いを、どう直したか</a>', '（人が、元の絵に戻る）'),
   ('動画に入れていない直し', '<a href="#shape">外形のずれ</a>・<a href="#eyesize">目の大きさと卵形</a>', '—')),
  '<p>Astra 6.3 と Opus 5.6 を比べた回の「目の向きを変えた」「四角い網に張り直した」は、<a href="#seat">目を収める</a>と<a href="#faces">面を減らす</a>の中にあります。</p>',
- '<p>どの渡し方がどれだけ効いたかは、分けて確かめていません。「何本目」は作った順の番号で、全部で20本あります。</p>')
+ '<p>「何本目」は作った順の番号で、全部で20本あります。</p>')
 
 sec('who', '誰が、何を使ったか',
  table(('役', '誰', 'したこと', '使った道具'),
@@ -273,8 +273,20 @@ sec('files', '置いてあるファイル',
   (src('original/r05_bind.py', 'original/r05_*.py'), 'Astra 6.3 が書いた、毛の追従の元のコード', 'ムニムニのファイル用')),
  '<p class="note">コードは MIT License です。キャラクター「ムニムニ」のデザインと、それが写った画像は CC BY の対象外です。断面・重ね図・耳を曲げた画は、この説明のために残っているファイルから作りました。</p>')
 
+sec('limits', 'まだ分からないこと',
+ ul('どの渡し方がどれだけ効いたかは、分けて確かめていません。',
+    'Astra 6.3 と Opus 5.6 の比較は、ぴったり同じ条件ではありません。Astra 6.3 は20本作った続きで、Opus 5.6 はその記録を読んでから始めています。面の数の条件は、Opus 5.6 に有利でした。',
+    '最後の比較は1本ずつです。もう一度作らせて同じ結果になるかは、確かめていません。'))
+
 S.sort(key=lambda x: ORDER.index(x[0]))
-def body():
-    toc = ''.join(f'<li><a href="#{i}">{t}</a></li>' for i, t, _ in S)
-    return (f'<article class="tech"><section class="hero"><div><h1>{e(TITLE)}</h1><p class="lead">{e(LEAD)}</p></div><img src="../assets/besuko.gif" alt="ベス子" width="144" height="216"></section>'
-            f'<nav aria-label="目次"><ol class="toc">{toc}</ol></nav>' + ''.join(f'<section id="{i}"><h2>{t}</h2>{b}</section>' for i, t, b in S) + '</article>')
+def _video(key, vid, name, title):
+    t = e(title)
+    return (f'<div id="{key}"><p><b>{name}</b> <a href="https://youtu.be/{vid}">{t}</a></p>'
+            f'<iframe class="video" src="https://www.youtube-nocookie.com/embed/{vid}" title="{t}" '
+            'allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy" style="border:0"></iframe></div>')
+
+
+VIDEOS = ('<div class="videos">'
+          + _video('compare', 'uBjDPYdfY84', '比較編', '新しいAIに、乗り換える？ Astra 6.3とOpus 5.6に、同じ3Dの人形を頼んだ')
+          + _video('making', '6cGZKhiSsHo', '制作編', 'AIに「何か違う」と言っても、直らない。3Dの人形を20本作らせて分かった、頼み方')
+          + '</div>')
