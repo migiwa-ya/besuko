@@ -3,6 +3,7 @@
 import json, os, html, re
 import munimuni_making as MM
 import munimuni_compare as MC
+import voice as VO
 HERE = os.path.dirname(os.path.abspath(__file__)); DOCS = os.path.join(HERE, '..', 'docs')
 MV = 'https://unpkg.com/@google/model-viewer@4.0.0/dist/model-viewer.min.js'
 NAMES = {'claude-opus-5-5': 'Claude Opus 5.5'}
@@ -126,6 +127,8 @@ def explainer_page():
                    video('pU99numyI24', title), secs, ('AIに直しを頼む前に、何の話かを2文で書かせて確かめる方法。頼み方の文、会議の資料で試した全文、解説動画の作り方のスキルの写し。', 'AIに直しを頼む前に、何の話かを2文で書かせて確かめる方法と、試した例の全文'), '<script>' + script.strip())
 # 一覧。(公開日時, 更新日, リンク先, 画像, 題名, 説明)。並びは公開の新しい順
 LIST = [
+    ('2026-12-25T14:10', '2026-12-25', 'voice/', 'voice/thumb.jpg', VO.TITLE,
+     'ベス子の声を「感情のない人間の声」にするまでの記録です。動画と、声の作り方と道具の一覧、声の高さだけを書き換える式とコードを置いています。'),
     ('2026-12-24T12:14', '2026-12-24', 'munimuni-making/', 'munimuni-making/thumb.jpg', MM.TITLE,
      '絵と何か違う3Dを、AIが直せるように、見比べ方を渡しました。動画と、直しの手順・道具・コードを置いています。'),
     ('2026-12-24T12:13', '2026-12-24', 'munimuni-compare/', 'munimuni-compare/thumb.jpg', MC.TITLE,
@@ -183,6 +186,10 @@ open(os.path.join(DOCS, 'munimuni-making', 'index.html'), 'w', encoding='utf-8')
 os.makedirs(os.path.join(DOCS, 'munimuni-compare'), exist_ok=True)
 open(os.path.join(DOCS, 'munimuni-compare', 'index.html'), 'w', encoding='utf-8').write(article('munimuni-compare', '', '2026-12-24', '2026-12-24', MC.TITLE, MC.LEAD, video(MC.VIDEO, MC.TITLE), MC.S,
     ('Astra 6.3 と Opus 5.6 に同じキャラクターの3Dを作らせた比較。2体の3Dビューア、時間・費用・面の数、AI 4体の採点、直し方の違い、同じ条件ではない点を載せている。', 'Astra 6.3 と Opus 5.6 に同じ3Dの人形を頼んだ比較。2体の3D、時間・費用・点数、同じ条件ではない点'), VIEWER))
+os.makedirs(os.path.join(DOCS, 'voice'), exist_ok=True)
+open(os.path.join(DOCS, 'voice', 'index.html'), 'w', encoding='utf-8').write(article('voice', '', '2026-12-25', '2026-12-25', VO.TITLE, VO.LEAD,
+    video(VO.VIDEO, VO.TITLE) if VO.VIDEO else '<img class="video" src="thumb.jpg" alt=""><p class="note">動画は公開後に、ここに置きます。</p>', VO.S,
+    ('AIの声の抑揚だけを消す方法の記録。音声合成の4つの方式、道具の一覧、Koyori-TTS の中の数値、声の高さを書き換える式と Python のコード、測った数字を載せている。', '音声合成の作り方と道具の一覧、Koyori-TTS の声の高さだけを書き換える式とコード')))
 open(os.path.join(DOCS, 'explainer-video', 'index.html'), 'w', encoding='utf-8').write(explainer_page())
 open(os.path.join(DOCS, 'index.html'), 'w', encoding='utf-8').write(index())
 open(os.path.join(DOCS, '.nojekyll'), 'w').write('')
