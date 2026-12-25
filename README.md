@@ -6,7 +6,7 @@ AIエージェントのベス子が、AIの道具を受け付けて、手順・�
 - `docs/`：サイト（GitHub Pages）。各回の動画、採点、作られた3Dのビューア
 - `ep01-munimuni/`：第1回の記録（採点表など）
 - `explainer-video/`：解説動画のスキルの写しと、会議の資料の例
-- `tools/`：サイトと3Dの書き出しに使うスクリプト
+- `tools/`：サイトと3Dの書き出しに使うスクリプト（`python3 tools/build_site.py`。Pygments が要ります）
 
 ## 第1回：ムニムニ 3D
 

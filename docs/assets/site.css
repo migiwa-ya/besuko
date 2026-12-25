@@ -109,3 +109,11 @@ header.top .sns a:hover{color:var(--blue)}
 .pager a:hover b{text-decoration:underline}
 .pager a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 @media(max-width:700px){.pager{grid-template-columns:minmax(0,1fr);gap:12px}.pager .next{grid-column:1}}
+/* コードの色分け（tools/highlight.py が付けるクラス） */
+.art pre{--k:light-dark(#8a2da5,#d3a0ee);--s:light-dark(#1f6f3a,#8fd19e);--c:light-dark(#66707f,#a3a9b8);--m:light-dark(#a8480b,#f0a878)}
+.art pre :is(.k,.kn,.kc,.kd,.kr,.ow){color:var(--k)}
+.art pre :is(.s,.s1,.s2,.sd,.sa,.sb,.se,.si){color:var(--s)}
+.art pre :is(.c,.c1,.ch,.cm,.gp){color:var(--c)}
+.art pre :is(.mi,.mf,.mh){color:var(--m)}
+.art pre :is(.nf,.nb,.nc,.nd,.fm){color:var(--blue)}
+.art pre .go{color:var(--sub)}

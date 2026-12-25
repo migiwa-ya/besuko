@@ -5,7 +5,7 @@ GH = 'https://github.com/migiwa-ya/besuko/blob/main/munimuni-making/'
 TITLE = 'AIに「何か違う」と言っても、直らない。3Dの人形を20本作らせて分かった、頼み方'
 LEAD = '誰が、何を使って、どう直したか。動画で「見比べ方を渡して直した」と紹介した直しの、手順・道具・コード・確かめ方です。Blender 5.3.1 での記録で、毛の追従と面の削減は、手元で動かせる最小例も置いています。'
 e = html.escape
-def code(s): return f'<pre tabindex="0"><code>{e(s.strip(chr(10)))}</code></pre>'
+from highlight import code
 def fig(n, alt, cap, wide=False): return f'<figure class="shot{" wide" if wide else ""}"><div tabindex="0"><img src="img/{n}.webp" alt="{e(alt)}" loading="lazy"></div><figcaption>{cap}</figcaption></figure>'
 def spec(*r): return '<dl class="kit spec">' + ''.join(f'<dt>{a}</dt><dd>{b}</dd>' for a, b in r) + '</dl>'
 def ol(*x): return '<ol>' + ''.join(f'<li>{i}</li>' for i in x) + '</ol>'
@@ -139,7 +139,7 @@ bpy.ops.object.modifier_apply(modifier=m.name)
 面数 = 円周の分割 × (輪の数 - 1) + 円周の分割 × 2（表と裏のふた）
 10本目  128 × (100 - 1) + 128 × 2 = 12,928
 11本目   52 × ( 36 - 1) +  52 × 2 =  1,924
-'''),
+''', None),
  '<h3>手順4：毛を結び直して、検査する</h3>',
  ul('頭とまぶたの頂点の番号が変わるので、毛を結び直す。表面を波の形に動かし、454,727本で根元の距離を測って、最大 0.0000352 mm。',
     '穴あきの辺、面の向きの不ぞろい、自己交差は、どの部品も 0。',
