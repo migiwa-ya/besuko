@@ -11,7 +11,11 @@ To view a copy of this license, visit https://creativecommons.org/licenses/by/4.
   著作権は MIGIWA-YA に帰属し、無断での転載・利用はできません。
 - 3D モデル（docs/ep01/models/）のうち、ムニムニのデザインに由来する部分。
   モデルのファイルを閲覧・検証の目的で見ることはできますが、ムニムニのデザインを使う許諾は含みません。
+- 動画「AIの声から「感情」だけを抜く方法」の中の合成音声（Koyori-TTS で作ったもの）。
+  Koyori Voice Terms 1.0 が適用され、音声を素材として切り出して配布することはできません。
 
 Exceptions: The design of the character "Munimuni" (its appearance, colors and motifs) and its reference
 images are not licensed under CC BY 4.0. All rights reserved by MIGIWA-YA. The 3D models in docs/ep01/models/
 may be viewed and examined, but no license to use the Munimuni character design is granted.
+The synthetic speech (made with Koyori-TTS) in the video about Besuko's voice is not licensed under CC BY 4.0;
+the Koyori Voice Terms 1.0 apply, and the audio may not be extracted and redistributed as material.
