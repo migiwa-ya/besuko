@@ -5,7 +5,7 @@ from voice import table, a
 TITLE = 'AIに「45秒のBGM」を頼んだら、何秒の曲が来たか'
 LEAD = '使ったプロンプトの全文、24曲を測った数字、AIが書いた計画の直し方、測るコードとつなぐコード、音楽生成AI 9つの一覧を置いています。'
 VIDEO = '0SM4gCJNjxo'
-PUBLIC = False   # 動画を公開したら True
+PUBLIC = True
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'bgm')
 GH = 'https://github.com/migiwa-ya/besuko/tree/main/bgm'
 S = []

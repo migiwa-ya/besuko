@@ -13,7 +13,7 @@
 <nav class="toc" aria-label="目次"><details><summary>目次<span class="now"></span></summary><ol><li><a href="#summary">分かったこと</a></li><li><a href="#methods">音楽生成AIのしくみ</a></li><li><a href="#tools">音楽生成AI 9つの一覧</a></li><li><a href="#prompts">使ったプロンプト（全文）</a></li><li><a href="#results">24曲の数字</a></li><li><a href="#measure">測り方とコード</a></li><li><a href="#plan">計画を直して、テンポを合わせる</a></li><li><a href="#seed">シードと、同じ曲がもう一度出るか</a></li><li><a href="#vocals">歌が入っていないかの確かめ方</a></li><li><a href="#loop">曲をつないで、動画に入れる</a></li><li><a href="#limits">まだ分からないこと</a></li><li><a href="#credits">使った物と条件</a></li></ol></details></nav>
 <script src="../assets/toc.js"></script>
 <div class="main">
-<img class="video" src="thumb.jpg" alt=""><p class="note">動画は公開後に、ここに置きます。</p>
+<iframe class="video" src="https://www.youtube-nocookie.com/embed/0SM4gCJNjxo" title="AIに「45秒のBGM」を頼んだら、何秒の曲が来たか" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy" style="border:0"></iframe>
 <section id="summary"><h2>分かったこと</h2>
 <ul><li><b>文章に書いただけの長さは、当てになりません。</b>YuE2 以外の作り方では、18曲のうち17曲が45秒の±10%に入りました。ACE Music と Codex には、長さを設定でも渡しています。文章だけで頼んだ YuE2 の6曲は、約71秒から約301秒でした。</li><li><b>テンポは、AIが書いた計画を見ると、外れた所が分かることがあります。</b>92 BPM と頼んだのに約118で来た曲は、計画に120と書かれていました。92に直すと、約92の曲になりました。</li><li><b>「静かに一定」は、守られないことがあります。</b>3秒ごとの音量の差が6 LU 以内だったのは、24曲中17曲でした。同じプロンプトでも、回によって変わりました。</li><li><b>同じシードでも、同じ曲になるとは限りません。</b>ACE Music は、借りたサーバーを借り直すと、別の曲になりました。気に入った曲は、ファイルを残します。</li></ul></section>
 <section id="methods"><h2>音楽生成AIのしくみ</h2>
