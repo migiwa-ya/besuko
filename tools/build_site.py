@@ -4,6 +4,7 @@ import json, os, html, re
 import munimuni_making as MM
 import munimuni_compare as MC
 import voice as VO
+import bgm as BG
 HERE = os.path.dirname(os.path.abspath(__file__)); DOCS = os.path.join(HERE, '..', 'docs')
 MV = 'https://unpkg.com/@google/model-viewer@4.0.0/dist/model-viewer.min.js'
 NAMES = {'claude-opus-5-5': 'Claude Opus 5.5'}
@@ -127,6 +128,8 @@ def explainer_page():
                    video('pU99numyI24', title), secs, ('AIに直しを頼む前に、何の話かを2文で書かせて確かめる方法。頼み方の文、会議の資料で試した全文、解説動画の作り方のスキルの写し。', 'AIに直しを頼む前に、何の話かを2文で書かせて確かめる方法と、試した例の全文'), '<script>' + script.strip())
 # 一覧。(公開日時, 更新日, リンク先, 画像, 題名, 説明)。並びは公開の新しい順
 LIST = [
+    ('2026-12-26T18:00', '2026-12-26', 'bgm/', 'bgm/thumb.jpg', BG.TITLE,
+     '同じプロンプトを4つの作り方に渡して、出来た曲の長さ・テンポ・音量を測りました。動画と、プロンプトの全文、24曲の数字、計画の直し方、コードを置いています。'),
     ('2026-12-25T14:10', '2026-12-25', 'voice/', 'voice/thumb.jpg', VO.TITLE,
      'ベス子の声を「感情のない人間の声」にするまでの記録です。動画と、声の作り方と道具の一覧、声の高さだけを書き換える式とコードを置いています。'),
     ('2026-12-24T12:14', '2026-12-24', 'munimuni-making/', 'munimuni-making/thumb.jpg', MM.TITLE,
@@ -190,6 +193,10 @@ os.makedirs(os.path.join(DOCS, 'voice'), exist_ok=True)
 open(os.path.join(DOCS, 'voice', 'index.html'), 'w', encoding='utf-8').write(article('voice', '', '2026-12-25', '2026-12-25', VO.TITLE, VO.LEAD,
     video(VO.VIDEO, VO.TITLE) if VO.VIDEO else '<img class="video" src="thumb.jpg" alt=""><p class="note">動画は公開後に、ここに置きます。</p>', VO.S,
     ('AIの声の抑揚だけを消す方法の記録。音声合成の4つの方式、道具の一覧、Koyori-TTS の中の数値、声の高さを書き換える式と Python のコード、測った数字を載せている。', '音声合成の作り方と道具の一覧、Koyori-TTS の声の高さだけを書き換える式とコード')))
+os.makedirs(os.path.join(DOCS, 'bgm'), exist_ok=True)
+open(os.path.join(DOCS, 'bgm', 'index.html'), 'w', encoding='utf-8').write(article('bgm', '', '2026-12-26', '2026-12-26', BG.TITLE, BG.LEAD,
+    video(BG.VIDEO, BG.TITLE) if BG.PUBLIC else '<img class="video" src="thumb.jpg" alt=""><p class="note">動画は公開後に、ここに置きます。</p>', BG.S,
+    ('音楽生成AIに同じプロンプトを渡し、曲の長さ・テンポ・音量・歌なしが守られたかを測った記録。プロンプトの全文、24曲の数字、ACE Music の計画を直してテンポを合わせる手順、測定とループの Python コード、音楽生成AI 9つの一覧を載せている。', '音楽生成AIに頼んだ長さ・テンポ・音量は守られるか。プロンプト、24曲の数字、計画の直し方、コード')))
 open(os.path.join(DOCS, 'explainer-video', 'index.html'), 'w', encoding='utf-8').write(explainer_page())
 open(os.path.join(DOCS, 'index.html'), 'w', encoding='utf-8').write(index())
 open(os.path.join(DOCS, '.nojekyll'), 'w').write('')
