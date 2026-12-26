@@ -10,7 +10,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'bgm')
 GH = 'https://github.com/migiwa-ya/besuko/tree/main/bgm'
 S = []
 def read(*p): return open(os.path.join(ROOT, *p), encoding='utf-8').read()
-def prompt(n): return code(read('prompts', n + '.txt').strip(), None).replace('<pre', '<pre style="white-space:pre-wrap"', 1)
+def prompt(n): return code(read('prompts', n + '.txt').strip(), None).replace('<code', '<code style="white-space:pre-wrap;overflow-wrap:anywhere"', 1)
 def sec(i, t, *b): S.append((i, t, ''.join(b)))
 
 sec('summary', '分かったこと',
