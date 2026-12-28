@@ -13,7 +13,7 @@
 <nav class="toc" aria-label="目次"><details><summary>目次<span class="now"></span></summary><ol><li><a href="#summary">分かったこと</a></li><li><a href="#test-proof">テストと証明の違い</a></li><li><a href="#functional">関数型とは</a></li><li><a href="#syntax">書き方の基本</a></li><li><a href="#output">出力もできる</a></li><li><a href="#kernel">証明を調べるしくみ</a></li><li><a href="#model">証明した物（全文）</a></li><li><a href="#ai">AIに頼んだ文と、結果</a></li><li><a href="#random">ランダムテストと差分テストの結果</a></li><li><a href="#repo">リポジトリでの置き方と、CI</a></li><li><a href="#run">自分で動かす</a></li><li><a href="#limits">まだ分からないこと・気をつけること</a></li><li><a href="#credits">使った物と条件</a></li></ol></details></nav>
 <script src="../assets/toc.js"></script>
 <div class="main">
-<img class="video" src="thumb.jpg" alt=""><p class="note">動画は公開後に、ここに置きます。</p>
+<iframe class="video" src="https://www.youtube-nocookie.com/embed/3GIKJf18YPQ" title="Leanって何？ 「必ず動く」を、AIに証明させてみた" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy" style="border:0"></iframe>
 <section id="summary"><h2>分かったこと</h2>
 <ul><li><b>テストは、値を入れて試します。証明は、値を入れずに、条件に合う全部の場合で成り立つと示します。</b></li><li><b>Lean は、証明が正しいかを調べる道具で、プログラミング言語でもあります。</b>画面やファイルへの出力もできます。</li><li><b>AI（Claude Opus 5.6）に、同じ定理の証明を3回頼むと、3回とも検査に合格しました。</b>大事な前提を1つ消すと、3回とも「この文は偽」と、反例つきで返しました。</li><li><b>証明したのは、Lean で書き直した写し（モデル）です。</b>本物のプログラムと同じ動きかは、別に比べる必要があります。</li><li><b>どんな定理を証明するかは、人が決めます。</b>文がずれていても、Lean は合格にします。</li></ul></section>
 <section id="test-proof"><h2>テストと証明の違い</h2>
