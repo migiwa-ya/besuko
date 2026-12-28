@@ -4,8 +4,8 @@ from munimuni_making import code, fig, ul, ol, spec
 from voice import table, a
 TITLE = '絵1枚を、動いて話すキャラにする。いちばん直したのは、腕でした'
 LEAD = 'AIが描いた1枚の絵を、部品に分けて、話しながら腕も動かすキャラクターにしました。動かし方のしくみとコード、腕の直し方、動画から動きを読み取る方法、手元で試せるスクリプトとスキルを置いています。'
-VIDEO = ''
-PUBLIC = False
+VIDEO = 'txYUTPTUIgY'
+PUBLIC = True
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '2d-character-motion')
 GH = 'https://github.com/migiwa-ya/besuko/tree/main/2d-character-motion'
 PY = open(os.path.join(ROOT, 'skill', 'example', 'puppet.py'), encoding='utf-8').read()
