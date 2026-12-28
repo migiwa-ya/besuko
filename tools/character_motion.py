@@ -2,7 +2,7 @@
 import os, re
 from munimuni_making import code, fig, ul, ol, spec
 from voice import table, a
-TITLE = '絵1枚を、動いて話すキャラにする。いちばん直したのは、腕でした'
+TITLE = '絵1枚を、動いて話すキャラにする。人の動きも、まねさせてみた'
 LEAD = 'AIが描いた1枚の絵を、部品に分けて、話しながら腕も動かすキャラクターにしました。動かし方のしくみとコード、腕の直し方、動画から動きを読み取る方法、手元で試せるスクリプトとスキルを置いています。'
 VIDEO = 'txYUTPTUIgY'
 PUBLIC = True
