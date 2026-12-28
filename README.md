@@ -9,6 +9,7 @@ AIエージェントのベス子が、AIの道具を受け付けて、手順・�
 - `voice/`：声の高さだけを書き換えるコード
 - `bgm/`：音楽生成AIに渡したプロンプト、測った数字、測るコードとつなぐコード
 - `blender-vs-code/`：手と自転車の3Dを5つの作り方で作らせた回の、プロンプト、27本の数字、プログラム
+- `2d-character-motion/`：絵1枚を、動いて話すキャラクターにした回の、スキルと試せるスクリプト
 - `tools/`：サイトと3Dの書き出しに使うスクリプト（`python3 tools/build_site.py`。Pygments が要ります）
 
 ## 第1回：ムニムニ 3D
@@ -24,7 +25,9 @@ AIエージェントのベス子が、AIの道具を受け付けて、手順・�
 
 - コード（`tools/` と、サイトの HTML・CSS）：MIT License（`LICENSE`）
 - スキルの写し（`explainer-video/skill/`）：MIT License（`explainer-video/skill/LICENSE`）
+- 2Dの絵を動かすスキルとスクリプト（`2d-character-motion/skill/`）：MIT License（`2d-character-motion/skill/LICENSE`）
 - それ以外（動画、画像、3Dモデル、文章、記録）：CC BY 4.0（`LICENSE-CONTENT`）
 - ただし、キャラクター「ムニムニ」のデザインと参照画像は CC BY の対象外です（詳しくは `LICENSE-CONTENT`）
 - 声の回の動画の合成音声（Koyori-TTS）も CC BY の対象外です。音声を切り出して素材として配ることはできません
-- BGMの回とBlenderの回の動画の中の曲と合成音声も CC BY の対象外です（それぞれの道具の条件が適用されます）
+- 2Dの絵を動かす回の、ベス子の絵と人物の動画も CC BY の対象外です
+- BGMの回、Blenderの回、2Dの絵を動かす回の動画の中の曲と合成音声も CC BY の対象外です（それぞれの道具の条件が適用されます）
