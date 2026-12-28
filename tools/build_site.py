@@ -134,7 +134,7 @@ LIST = [
      'AIが描いた絵1枚を部品に分けて、話しながら腕も動かすキャラクターにしました。動画と、動かし方のコード、腕の直し方、動きの読み取り方、試せるスクリプトとスキルを置いています。'),
     ('2026-12-27T12:00', '2026-12-27', 'blender-vs-code/', 'blender-vs-code/thumb.jpg', BV.TITLE,
      '同じAIに、人の手と自転車を、作り方を変えて作らせました。動画と、27本の3D、プロンプトの全文、採点の結果、費用、プログラムを置いています。'),
-    ('2026-12-26T17:49', '2026-12-26', 'bgm/', 'bgm/thumb.jpg', BG.TITLE,
+    ('2026-12-26T17:49', '2026-12-28', 'bgm/', 'bgm/thumb.jpg', BG.TITLE,
      '同じプロンプトを4つの作り方に渡して、出来た曲の長さ・テンポ・音量を測りました。動画と、プロンプトの全文、24曲の数字、計画の直し方、コードを置いています。'),
     ('2026-12-25T14:10', '2026-12-25', 'voice/', 'voice/thumb.jpg', VO.TITLE,
      'ベス子の声を「感情のない人間の声」にするまでの記録です。動画と、声の作り方と道具の一覧、声の高さだけを書き換える式とコードを置いています。'),
@@ -200,7 +200,7 @@ open(os.path.join(DOCS, 'voice', 'index.html'), 'w', encoding='utf-8').write(art
     video(VO.VIDEO, VO.TITLE) if VO.VIDEO else '<img class="video" src="thumb.jpg" alt=""><p class="note">動画は公開後に、ここに置きます。</p>', VO.S,
     ('AIの声の抑揚だけを消す方法の記録。音声合成の4つの方式、道具の一覧、Koyori-TTS の中の数値、声の高さを書き換える式と Python のコード、測った数字を載せている。', '音声合成の作り方と道具の一覧、Koyori-TTS の声の高さだけを書き換える式とコード')))
 os.makedirs(os.path.join(DOCS, 'bgm'), exist_ok=True)
-open(os.path.join(DOCS, 'bgm', 'index.html'), 'w', encoding='utf-8').write(article('bgm', '', '2026-12-26', '2026-12-26', BG.TITLE, BG.LEAD,
+open(os.path.join(DOCS, 'bgm', 'index.html'), 'w', encoding='utf-8').write(article('bgm', '', '2026-12-26', '2026-12-28', BG.TITLE, BG.LEAD,
     video(BG.VIDEO, BG.TITLE) if BG.PUBLIC else '<img class="video" src="thumb.jpg" alt=""><p class="note">動画は公開後に、ここに置きます。</p>', BG.S,
     ('音楽生成AIに同じプロンプトを渡し、曲の長さ・テンポ・音量・歌なしが守られたかを測った記録。プロンプトの全文、24曲の数字、ACE Music の計画を直してテンポを合わせる手順、測定とループの Python コード、音楽生成AI 9つの一覧を載せている。', '音楽生成AIに頼んだ長さ・テンポ・音量は守られるか。プロンプト、24曲の数字、計画の直し方、コード')))
 os.makedirs(os.path.join(DOCS, 'blender-vs-code'), exist_ok=True)
