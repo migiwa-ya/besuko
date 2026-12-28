@@ -7,6 +7,7 @@ import voice as VO
 import bgm as BG
 import blender_vs_code as BV
 import character_motion as CM
+import lean_proof as LP
 HERE = os.path.dirname(os.path.abspath(__file__)); DOCS = os.path.join(HERE, '..', 'docs')
 MV = 'https://unpkg.com/@google/model-viewer@4.0.0/dist/model-viewer.min.js'
 NAMES = {'claude-opus-5-5': 'Claude Opus 5.5'}
@@ -130,6 +131,8 @@ def explainer_page():
                    video('pU99numyI24', title), secs, ('AIに直しを頼む前に、何の話かを2文で書かせて確かめる方法。頼み方の文、会議の資料で試した全文、解説動画の作り方のスキルの写し。', 'AIに直しを頼む前に、何の話かを2文で書かせて確かめる方法と、試した例の全文'), '<script>' + script.strip())
 # 一覧。(公開日時, 更新日, リンク先, 画像, 題名, 説明)。並びは公開の新しい順
 LIST = [
+    ('2026-12-29T00:16', '2026-12-29', 'lean-proof/', 'lean-proof/thumb.jpg', LP.TITLE,
+     '証明が正しいかを調べる道具 Lean で、本物のプログラムの「必ず動く」条件を確かめました。Lean の書き方と使い方、証明の全文、AIの答え、もう一度動かせるコードを置いています。'),
     ('2026-12-28T11:21', '2026-12-29', '2d-character-motion/', '2d-character-motion/thumb.jpg', CM.TITLE,
      'AIが描いた絵1枚を部品に分けて、話しながら腕も動かすキャラクターにしました。動画と、動かし方のコード、腕の直し方、動きの読み取り方、試せるスクリプトとスキルを置いています。'),
     ('2026-12-27T12:00', '2026-12-27', 'blender-vs-code/', 'blender-vs-code/thumb.jpg', BV.TITLE,
@@ -211,6 +214,10 @@ os.makedirs(os.path.join(DOCS, '2d-character-motion'), exist_ok=True)
 open(os.path.join(DOCS, '2d-character-motion', 'index.html'), 'w', encoding='utf-8').write(article('2d-character-motion', '', '2026-12-28', '2026-12-29', CM.TITLE, CM.LEAD,
     video(CM.VIDEO, CM.TITLE) if CM.PUBLIC else '<img class="video" src="thumb.jpg" alt=""><p class="note">動画は公開後に、ここに置きます。</p>', CM.S,
     ('1枚の2Dの絵を部品に分けて動かす方法の記録。重ねる・メッシュ変形・減衰振動・クリッピング・RMS の Python コード、腕の直し方、MediaPipe の姿勢推定で動画から動きを読み取り、体つきの違う絵へ移す手順、できていないことを載せている。', '絵1枚を、話して腕も動かすキャラクターにする方法。Python のコード、腕の直し方、動きの読み取り方')))
+os.makedirs(os.path.join(DOCS, 'lean-proof'), exist_ok=True)
+open(os.path.join(DOCS, 'lean-proof', 'index.html'), 'w', encoding='utf-8').write(article('lean-proof', '', '2026-12-29', '2026-12-29', LP.TITLE, LP.LEAD,
+    video(LP.VIDEO, LP.TITLE) if LP.PUBLIC else '<img class="video" src="thumb.jpg" alt=""><p class="note">動画は公開後に、ここに置きます。</p>', LP.S,
+    ('証明支援系 Lean 4 の入門と、本物のプログラムのページ送りを証明した記録。テストと証明の違い、関数型、def・theorem・タクティクの書き方、出力、カーネル、リポジトリでの置き方と CI（lake build --wfail）、AIに証明を頼んだ結果、ランダムテストと差分テストの数字を載せている。', 'Lean 4 の書き方と使い方、AIに証明を頼んだ結果、証明の全文と、もう一度動かせるコード')))
 open(os.path.join(DOCS, 'explainer-video', 'index.html'), 'w', encoding='utf-8').write(explainer_page())
 open(os.path.join(DOCS, 'index.html'), 'w', encoding='utf-8').write(index())
 open(os.path.join(DOCS, '.nojekyll'), 'w').write('')

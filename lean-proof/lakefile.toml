@@ -1,0 +1,25 @@
+name = "lean-proof"
+defaultTargets = ["Basics", "Double", "Vacuous", "Paging", "PagingMore", "hello", "compare"]
+
+[[lean_lib]]
+name = "Basics"
+
+[[lean_lib]]
+name = "Double"
+
+[[lean_lib]]
+name = "Vacuous"
+
+[[lean_lib]]
+name = "Paging"
+
+[[lean_lib]]
+name = "PagingMore"
+
+[[lean_exe]]
+name = "compare"
+root = "Compare"
+
+[[lean_exe]]
+name = "hello"
+root = "Hello"
