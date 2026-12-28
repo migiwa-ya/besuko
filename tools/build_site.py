@@ -215,7 +215,7 @@ open(os.path.join(DOCS, '2d-character-motion', 'index.html'), 'w', encoding='utf
     video(CM.VIDEO, CM.TITLE) if CM.PUBLIC else '<img class="video" src="thumb.jpg" alt=""><p class="note">動画は公開後に、ここに置きます。</p>', CM.S,
     ('1枚の2Dの絵を部品に分けて動かす方法の記録。重ねる・メッシュ変形・減衰振動・クリッピング・RMS の Python コード、腕の直し方、MediaPipe の姿勢推定で動画から動きを読み取り、体つきの違う絵へ移す手順、できていないことを載せている。', '絵1枚を、話して腕も動かすキャラクターにする方法。Python のコード、腕の直し方、動きの読み取り方')))
 os.makedirs(os.path.join(DOCS, 'lean-proof'), exist_ok=True)
-open(os.path.join(DOCS, 'lean-proof', 'index.html'), 'w', encoding='utf-8').write(article('lean-proof', '', '2026-12-28', '2026-12-28', LP.TITLE, LP.LEAD,
+open(os.path.join(DOCS, 'lean-proof', 'index.html'), 'w', encoding='utf-8').write(article('lean-proof', '', '2026-12-29', '2026-12-29', LP.TITLE, LP.LEAD,
     video(LP.VIDEO, LP.TITLE) if LP.PUBLIC else '<img class="video" src="thumb.jpg" alt=""><p class="note">動画は公開後に、ここに置きます。</p>', LP.S,
     ('証明支援系 Lean 4 の入門と、本物のプログラムのページ送りを証明した記録。テストと証明の違い、関数型、def・theorem・タクティクの書き方、出力、カーネル、リポジトリでの置き方と CI（lake build --wfail）、AIに証明を頼んだ結果、ランダムテストと差分テストの数字を載せている。', 'Lean 4 の書き方と使い方、AIに証明を頼んだ結果、証明の全文と、もう一度動かせるコード')))
 open(os.path.join(DOCS, 'explainer-video', 'index.html'), 'w', encoding='utf-8').write(explainer_page())
