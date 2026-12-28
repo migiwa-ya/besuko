@@ -130,7 +130,7 @@ def explainer_page():
                    video('pU99numyI24', title), secs, ('AIに直しを頼む前に、何の話かを2文で書かせて確かめる方法。頼み方の文、会議の資料で試した全文、解説動画の作り方のスキルの写し。', 'AIに直しを頼む前に、何の話かを2文で書かせて確かめる方法と、試した例の全文'), '<script>' + script.strip())
 # 一覧。(公開日時, 更新日, リンク先, 画像, 題名, 説明)。並びは公開の新しい順
 LIST = [
-    ('2026-12-28T11:21', '2026-12-28', '2d-character-motion/', '2d-character-motion/thumb.jpg', CM.TITLE,
+    ('2026-12-28T11:21', '2026-12-29', '2d-character-motion/', '2d-character-motion/thumb.jpg', CM.TITLE,
      'AIが描いた絵1枚を部品に分けて、話しながら腕も動かすキャラクターにしました。動画と、動かし方のコード、腕の直し方、動きの読み取り方、試せるスクリプトとスキルを置いています。'),
     ('2026-12-27T12:00', '2026-12-27', 'blender-vs-code/', 'blender-vs-code/thumb.jpg', BV.TITLE,
      '同じAIに、人の手と自転車を、作り方を変えて作らせました。動画と、27本の3D、プロンプトの全文、採点の結果、費用、プログラムを置いています。'),
@@ -208,7 +208,7 @@ open(os.path.join(DOCS, 'blender-vs-code', 'index.html'), 'w', encoding='utf-8')
     video(BV.VIDEO, BV.TITLE) if BV.PUBLIC else '<img class="video" src="thumb.jpg" alt=""><p class="note">動画は公開後に、ここに置きます。</p>', BV.S,
     ('AIに人の手と自転車の3Dモデルを、Blender の全機能・モデリング機能・渡すだけ・Python・C++ の5つの作り方で27本作らせた比較。プロンプトの全文、27本の3Dビューア、チェックリストと採点、費用、SDF とサーフェスネットで手を作るしくみ、プログラムを載せている。', 'AIの3Dモデルの作り方を27本で比べた記録。プロンプト、27本の3D、採点、費用、プログラム'), VIEWER))
 os.makedirs(os.path.join(DOCS, '2d-character-motion'), exist_ok=True)
-open(os.path.join(DOCS, '2d-character-motion', 'index.html'), 'w', encoding='utf-8').write(article('2d-character-motion', '', '2026-12-28', '2026-12-28', CM.TITLE, CM.LEAD,
+open(os.path.join(DOCS, '2d-character-motion', 'index.html'), 'w', encoding='utf-8').write(article('2d-character-motion', '', '2026-12-28', '2026-12-29', CM.TITLE, CM.LEAD,
     video(CM.VIDEO, CM.TITLE) if CM.PUBLIC else '<img class="video" src="thumb.jpg" alt=""><p class="note">動画は公開後に、ここに置きます。</p>', CM.S,
     ('1枚の2Dの絵を部品に分けて動かす方法の記録。重ねる・メッシュ変形・減衰振動・クリッピング・RMS の Python コード、腕の直し方、MediaPipe の姿勢推定で動画から動きを読み取り、体つきの違う絵へ移す手順、できていないことを載せている。', '絵1枚を、話して腕も動かすキャラクターにする方法。Python のコード、腕の直し方、動きの読み取り方')))
 open(os.path.join(DOCS, 'explainer-video', 'index.html'), 'w', encoding='utf-8').write(explainer_page())
