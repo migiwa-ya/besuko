@@ -4,8 +4,8 @@ from munimuni_making import code, fig, ul, ol, spec
 from voice import table, a
 TITLE = 'Leanって何？ 「必ず動く」を、AIに証明させてみた'
 LEAD = 'Lean の書き方、関数型の考え方、出力や CI での使い方と、動画で使った証明の全文、試した結果、もう一度動かせるコードを置いています。'
-VIDEO = ''
-PUBLIC = False
+VIDEO = '3GIKJf18YPQ'
+PUBLIC = True
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'lean-proof')
 GH = 'https://github.com/migiwa-ya/besuko/blob/main/lean-proof/'
 TREE = 'https://github.com/migiwa-ya/besuko/tree/main/lean-proof'
