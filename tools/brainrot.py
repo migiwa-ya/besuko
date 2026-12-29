@@ -5,7 +5,7 @@ from voice import table, a
 TITLE = '今、ブレインロット動画がどうしても欲しい人へ【2026年版】'
 LEAD = '絵1枚から、歌うブレインロット動画を Google Colab で作る手順です。上から順に実行できるノートブック、プロンプトの全文、作った本数とかかった時間、失敗の例を置いています。'
 VIDEO = 'esYn0Xz3q8U'
-PUBLIC = False
+PUBLIC = True
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'brainrot')
 GH = 'https://github.com/migiwa-ya/besuko/blob/main/brainrot/'
 TREE = 'https://github.com/migiwa-ya/besuko/tree/main/brainrot'
