@@ -8,6 +8,7 @@ import bgm as BG
 import blender_vs_code as BV
 import character_motion as CM
 import lean_proof as LP
+import brainrot as BR
 import versions as VR
 HERE = os.path.dirname(os.path.abspath(__file__)); DOCS = os.path.join(HERE, '..', 'docs')
 MV = 'https://unpkg.com/@google/model-viewer@4.0.0/dist/model-viewer.min.js'
@@ -133,6 +134,8 @@ def explainer_page():
                    video('pU99numyI24', title), secs, ('AIに直しを頼む前に、何の話かを2文で書かせて確かめる方法。頼み方の文、会議の資料で試した全文、解説動画の作り方のスキルの写し。', 'AIに直しを頼む前に、何の話かを2文で書かせて確かめる方法と、試した例の全文'), '<script>' + script.strip())
 # 一覧。(公開日時, 更新日, リンク先, 画像, 題名, 説明)。並びは公開の新しい順
 LIST = [
+    ('2026-12-31T12:00', '2026-12-31', 'brainrot/', 'brainrot/thumb.jpg', BR.TITLE,
+     '絵1枚から、歌うブレインロット動画を Google Colab で作りました。上から順に実行できるノートブック、プロンプトの全文、かかった時間、失敗の例を置いています。'),
     ('2026-12-29T00:16', '2026-12-29', 'lean-proof/', 'lean-proof/thumb.jpg', LP.TITLE,
      '証明が正しいかを調べる道具 Lean で、本物のプログラムの「必ず動く」条件を確かめました。Lean の書き方と使い方、証明の全文、AIの答え、もう一度動かせるコードを置いています。'),
     ('2026-12-28T11:21', '2026-12-29', '2d-character-motion/', '2d-character-motion/thumb.jpg', CM.TITLE,
@@ -220,6 +223,10 @@ os.makedirs(os.path.join(DOCS, 'lean-proof'), exist_ok=True)
 open(os.path.join(DOCS, 'lean-proof', 'index.html'), 'w', encoding='utf-8').write(article('lean-proof', '', '2026-12-29', '2026-12-29', LP.TITLE, LP.LEAD,
     video(LP.VIDEO, LP.TITLE) if LP.PUBLIC else '<img class="video" src="thumb.jpg" alt=""><p class="note">動画は公開後に、ここに置きます。</p>', LP.S,
     ('証明支援系 Lean 4 の入門と、本物のプログラムのページ送りを証明した記録。テストと証明の違い、関数型、def・theorem・タクティクの書き方、出力、カーネル、リポジトリでの置き方と CI（lake build --wfail）、AIに証明を頼んだ結果、ランダムテストと差分テストの数字を載せている。', 'Lean 4 の書き方と使い方、AIに証明を頼んだ結果、証明の全文と、もう一度動かせるコード')))
+os.makedirs(os.path.join(DOCS, 'brainrot'), exist_ok=True)
+open(os.path.join(DOCS, 'brainrot', 'index.html'), 'w', encoding='utf-8').write(article('brainrot', '', '2026-12-31', '2026-12-31', BR.TITLE, BR.LEAD,
+    video(BR.VIDEO, BR.TITLE) if BR.PUBLIC else '<img class="video" src="thumb.jpg" alt=""><p class="note">動画は公開後に、ここに置きます。</p>', BR.S,
+    ('絵1枚から歌うイタリアンブレインロット風の動画を、Google Colab の L4 GPU で作る手順。FLUX.2 klein 4B のプロンプト、目の大きさを決める下絵、マスクでのはめ込み、Kokoro と faster-whisper の字幕、Wan2.2 TI2V-5B と LTX-2.5 蒸留モデルの比較、かかった時間を載せている。', '絵1枚から、歌うブレインロット動画を作る手順。Colab のノートブック、プロンプト、かかった時間')))
 open(os.path.join(DOCS, 'explainer-video', 'index.html'), 'w', encoding='utf-8').write(explainer_page())
 open(os.path.join(DOCS, 'index.html'), 'w', encoding='utf-8').write(index())
 open(os.path.join(DOCS, '.nojekyll'), 'w').write('')
