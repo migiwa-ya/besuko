@@ -8,11 +8,12 @@ import bgm as BG
 import blender_vs_code as BV
 import character_motion as CM
 import lean_proof as LP
+import versions as VR
 HERE = os.path.dirname(os.path.abspath(__file__)); DOCS = os.path.join(HERE, '..', 'docs')
 MV = 'https://unpkg.com/@google/model-viewer@4.0.0/dist/model-viewer.min.js'
 NAMES = {'claude-opus-5-5': 'Claude Opus 5.5'}
 EP1 = dict(
-    slug='ep01', no=1, pub='2026-12-22T15:49', upd='2026-12-23', title='「合格です」と言われた足が、崩れていました ── AI 15 体の 3D を目隠しで検品',
+    slug='ep01', no=1, pub='2026-12-22T15:49', upd='2026-12-29', title='「合格です」と言われた足が、崩れていました ── AI 15 体の 3D を目隠しで検品',
     lead='同じ仕様書・同じ参照画像・同じ道具を渡して、15のモデルにキャラクター「ムニムニ」の3Dを作らせ、目隠しで採点しました。',
     video=None, youtube='efQLRZT6ef4',   # 動画は YouTube に上げたら youtube に ID を入れて埋め込む（動画ファイルはレポに置かない）
     # 順位, モデル, 点（/65）, 制作時間（分）, 総トークン（M）  ← 0-facts F-600〜F-614
@@ -23,9 +24,9 @@ EP1 = dict(
           ('11', 'deepseek-v4.1-flash-fast', 39, 8.2, 0.86), ('12', 'deepseek-v4-pro', 38, 35.6, 0.94), ('12', 'qwen4-max', 38, 40.0, 0.60),
           ('14', 'glm-5.3', 37, 20.9, 0.92), ('15', 'qwen3.8-flash', 34, 34.8, 0.72)],
     control='claude-opus-5-5', full=65,
-    kit=[('作業規則', 'AGENTS.md'), ('指示文', '造形 1 本・自己点検 1 本（3 回）'), ('仕様', '部品表・寸法（撮影時の版が残っていないため非公開）'), ('参照画像', '4枚'), ('スキルの抜粋', '6本'), ('AIを動かす道具', 'Blender 5.3.1・Pi 0.85.1')],
+    kit=[('作業ルール', 'AGENTS.md'), ('プロンプト', 'モデリング用 1 本・セルフチェック用 1 本（3 回）'), ('仕様', 'パーツ一覧・寸法（撮影時のバージョンが残っていないため非公開）'), ('参照画像', '4枚'), ('スキルの抜粋', '6本'), ('AIを動かす道具', 'Blender 5.3.1・Pi 0.85.1')],
     kit_url='https://github.com/migiwa-ya/besuko/tree/main/ep01-munimuni/kit',
-    notes=['採点は7観点の重み付きで65点満点。モデル名を伏せ、順番を入れ替えた目隠しの採点です。',
+    notes=['採点は7観点の重み付きで65点満点。モデル名を伏せ、順番を入れ替えたブラインド採点です。',
            'Claude Opus 5.5 は比べるための対照で、順位の外に置いています（点だけなら4番手）。',
            '上位の一部は2回目も作らせています。2回目の点は名前を見たうえでの目安で、1回目と同じ重さではありません。',
            '3Dは各モデルの1回目の完成品です。色は採点の対象外なので、動画と同じく1色にそろえて表示しています。'],
@@ -87,7 +88,8 @@ def pager(slug):
             out += f'<a class="{cls}" href="../{u}"><img src="../{img}" alt="" loading="lazy" width="320" height="180"><span><small>{name}</small><b>{e(t)}</b></span></a>'
     return f'<nav class="pager" aria-label="前回と次回">{out}</nav>'
 def article(slug, kick, pub, upd, title, lead, top, secs, desc, script=''):
-    """詳細ページの共通の型。secs = [(id, 見出し, 中身)]。目次は secs から作る"""
+    """詳細ページの共通の型。secs = [(id, 見出し, 中身)]。目次は secs から作る。最後に「使った物とバージョン」の表が付く（versions.py）"""
+    secs = [*secs, VR.section(slug)]
     toc = ''.join(f'<li><a href="#{i}">{t}</a></li>' for i, t, _ in secs)
     body = f'''
 <section class="hero"><div>{f'<p class="kick">{e(kick)}</p>' if kick else ""}<h1>{e(title)}</h1><p class="lead">{e(lead)}</p><p class="dates">{dates(pub, upd)}</p></div>
@@ -115,7 +117,7 @@ def ep_page(ep):
         vid = '<img class="video" src="video-poster.jpg" alt="15体の3Dを並べた画面"><p class="note">動画は公開後に、ここに置きます。</p>'
     rec = ''.join(f'<li><a href="{e(u)}">{e(t)}</a></li>' for t, u in ep['records']) or '<li>記録の公開先は準備中です。</li>'
     secs = [
-        ('result', f'結果：点の順（{ep["full"]}点満点）', f'<div class="rank">{rows}</div>\n<p class="note">右端は制作時間。点の色の棒は満点に対する割合です。</p>'),
+        ('result', f'結果：点の順（{ep["full"]}点満点）', f'<div class="rank">{rows}</div>\n<p class="note">右端は制作時間。バーの長さは満点に対する割合です。</p>'),
         ('models', '15体を回して見る', f'<p class="note">画像をタップすると、その1体だけが3Dになります。ドラッグで回転、ピンチやホイールで拡大できます。下の数字は 点・制作時間・使ったトークン（M＝100万）。</p>\n<div class="grid">{cards}</div>'),
         ('kit', '条件（全モデル同じ）', f'<dl class="kit">{kit}</dl>\n<p class="note"><a href="{e(ep["kit_url"])}">AIに渡したもの（GitHub）</a>　ムニムニのデザインと参照画像は CC BY の対象外です。</p>'),
         ('scoring', '採点について', f'<ul>{notes}</ul>'),
@@ -127,25 +129,25 @@ def explainer_page():
     f, script = f.split('<script>'); parts = re.split(r'<h2>(.*?)</h2>', f)[1:]
     secs = list(zip(['how', 'example', 'pictures', 'skill', 'limits'], parts[::2], (x.strip() for x in parts[1::2]), strict=True))
     title = 'AIに何度直させても、良くならない。直しを頼む前に、確かめること'
-    return article('explainer-video', '', '2026-12-24', '2026-12-24', title, 'AIに解説動画を作らせたら、何の話か分からない動画ができました。動画で使った頼み方、試した例の全文、作り直した決まりを置いています。',
+    return article('explainer-video', '', '2026-12-24', '2026-12-29', title, 'AIに解説動画を作らせたら、何の話か分からない動画ができました。動画で使ったプロンプト、試した例の全文、作り直したルールを置いています。',
                    video('pU99numyI24', title), secs, ('AIに直しを頼む前に、何の話かを2文で書かせて確かめる方法。頼み方の文、会議の資料で試した全文、解説動画の作り方のスキルの写し。', 'AIに直しを頼む前に、何の話かを2文で書かせて確かめる方法と、試した例の全文'), '<script>' + script.strip())
 # 一覧。(公開日時, 更新日, リンク先, 画像, 題名, 説明)。並びは公開の新しい順
 LIST = [
     ('2026-12-29T00:16', '2026-12-29', 'lean-proof/', 'lean-proof/thumb.jpg', LP.TITLE,
      '証明が正しいかを調べる道具 Lean で、本物のプログラムの「必ず動く」条件を確かめました。Lean の書き方と使い方、証明の全文、AIの答え、もう一度動かせるコードを置いています。'),
     ('2026-12-28T11:21', '2026-12-29', '2d-character-motion/', '2d-character-motion/thumb.jpg', CM.TITLE,
-     'AIが描いた絵1枚を部品に分けて、話しながら腕も動かすキャラクターにしました。動画と、動かし方のコード、腕の直し方、動きの読み取り方、試せるスクリプトとスキルを置いています。'),
-    ('2026-12-27T12:00', '2026-12-27', 'blender-vs-code/', 'blender-vs-code/thumb.jpg', BV.TITLE,
+     'AIが描いた絵1枚を部品に分けて、話しながら腕も動かすキャラクターにしました。動画と、動かし方のコード、腕の修正方法、動きの読み取り方、試せるスクリプトとスキルを置いています。'),
+    ('2026-12-27T12:00', '2026-12-29', 'blender-vs-code/', 'blender-vs-code/thumb.jpg', BV.TITLE,
      '同じAIに、人の手と自転車を、作り方を変えて作らせました。動画と、27本の3D、プロンプトの全文、採点の結果、費用、プログラムを置いています。'),
-    ('2026-12-26T17:49', '2026-12-28', 'bgm/', 'bgm/thumb.jpg', BG.TITLE,
-     '同じプロンプトを4つの作り方に渡して、出来た曲の長さ・テンポ・音量を測りました。動画と、プロンプトの全文、24曲の数字、計画の直し方、コードを置いています。'),
-    ('2026-12-25T14:10', '2026-12-25', 'voice/', 'voice/thumb.jpg', VO.TITLE,
-     'ベス子の声を「感情のない人間の声」にするまでの記録です。動画と、声の作り方と道具の一覧、声の高さだけを書き換える式とコードを置いています。'),
-    ('2026-12-24T12:14', '2026-12-24', 'munimuni-making/', 'munimuni-making/thumb.jpg', MM.TITLE,
-     '絵と何か違う3Dを、AIが直せるように、見比べ方を渡しました。動画と、直しの手順・道具・コードを置いています。'),
-    ('2026-12-24T12:13', '2026-12-24', 'munimuni-compare/', 'munimuni-compare/thumb.jpg', MC.TITLE,
+    ('2026-12-26T17:49', '2026-12-29', 'bgm/', 'bgm/thumb.jpg', BG.TITLE,
+     '同じプロンプトを4つの作り方に渡して、出来た曲の長さ・テンポ・音量を測りました。動画と、プロンプトの全文、24曲の測定結果、計画の修正方法、コードを置いています。'),
+    ('2026-12-25T14:10', '2026-12-29', 'voice/', 'voice/thumb.jpg', VO.TITLE,
+     'ベス子の声を「感情のない人間の声」にするまでの記録です。動画と、音声合成のしくみとツールの一覧、声の高さだけを書き換える式とコードを置いています。'),
+    ('2026-12-24T12:14', '2026-12-29', 'munimuni-making/', 'munimuni-making/thumb.jpg', MM.TITLE,
+     '絵と何か違う3Dを、AIが直せるように、見比べ方を渡しました。動画と、修正の手順・ツール・コードを置いています。'),
+    ('2026-12-24T12:13', '2026-12-29', 'munimuni-compare/', 'munimuni-compare/thumb.jpg', MC.TITLE,
      '1枚の絵を2つのAIに渡して、3Dの人形を作らせました。動画と、出来た2体の3D、時間・費用・点数を置いています。'),
-    ('2026-12-24T03:40', '2026-12-24', 'explainer-video/', 'explainer-video/thumb.jpg', 'AIに何度直させても、良くならない。直しを頼む前に、確かめること',
+    ('2026-12-24T03:40', '2026-12-29', 'explainer-video/', 'explainer-video/thumb.jpg', 'AIに何度直させても、良くならない。直しを頼む前に、確かめること',
      'AIに解説動画を作らせたら、何の話か分からない動画ができました。直しを頼む前に確かめることと、試した例の全文を置いています。'),
 ] + [(ep['pub'], ep['upd'], f'{ep["slug"]}/', f'{ep["slug"]}/video-poster.jpg', f'第{ep["no"]}回　{ep["title"]}', ep['lead']) for ep in EPS]
 def index():
@@ -193,21 +195,21 @@ for slug, title, secs in (('privacy', 'プライバシーポリシー', PRIVACY)
 for ep in EPS:
     open(os.path.join(DOCS, ep['slug'], 'index.html'), 'w', encoding='utf-8').write(ep_page(ep))
 os.makedirs(os.path.join(DOCS, 'munimuni-making'), exist_ok=True)
-open(os.path.join(DOCS, 'munimuni-making', 'index.html'), 'w', encoding='utf-8').write(article('munimuni-making', '', '2026-12-24', '2026-12-24', MM.TITLE, MM.LEAD, MM.NOTE + video(MM.VIDEO, MM.TITLE), MM.S,
+open(os.path.join(DOCS, 'munimuni-making', 'index.html'), 'w', encoding='utf-8').write(article('munimuni-making', '', '2026-12-24', '2026-12-29', MM.TITLE, MM.LEAD, MM.NOTE + video(MM.VIDEO, MM.TITLE), MM.S,
     ('AIが作ったキャラクターの3Dを直した記録。毛を変形に追従させる方法、面を減らす方法、目・まぶた・外形・色の直し方を、担当・Blenderの機能・コード・測定値つきで説明している。', 'Blender 5.3.1 での、毛の追従・面の削減・目とまぶたの直し方。手順とコードと測定値'), VIEWER))
 os.makedirs(os.path.join(DOCS, 'munimuni-compare'), exist_ok=True)
-open(os.path.join(DOCS, 'munimuni-compare', 'index.html'), 'w', encoding='utf-8').write(article('munimuni-compare', '', '2026-12-24', '2026-12-24', MC.TITLE, MC.LEAD, video(MC.VIDEO, MC.TITLE), MC.S,
-    ('Astra 6.3 と Opus 5.6 に同じキャラクターの3Dを作らせた比較。2体の3Dビューア、時間・費用・面の数、AI 4体の採点、直し方の違い、同じ条件ではない点を載せている。', 'Astra 6.3 と Opus 5.6 に同じ3Dの人形を頼んだ比較。2体の3D、時間・費用・点数、同じ条件ではない点'), VIEWER))
+open(os.path.join(DOCS, 'munimuni-compare', 'index.html'), 'w', encoding='utf-8').write(article('munimuni-compare', '', '2026-12-24', '2026-12-29', MC.TITLE, MC.LEAD, video(MC.VIDEO, MC.TITLE), MC.S,
+    ('Astra 6.3 と Opus 5.6 に同じキャラクターの3Dを作らせた比較。2体の3Dビューア、時間・費用・ポリゴン数、AI 4体の採点、直し方の違い、同じ条件ではない点を載せている。', 'Astra 6.3 と Opus 5.6 に同じ3Dの人形を頼んだ比較。2体の3D、時間・費用・点数、同じ条件ではない点'), VIEWER))
 os.makedirs(os.path.join(DOCS, 'voice'), exist_ok=True)
-open(os.path.join(DOCS, 'voice', 'index.html'), 'w', encoding='utf-8').write(article('voice', '', '2026-12-25', '2026-12-25', VO.TITLE, VO.LEAD,
+open(os.path.join(DOCS, 'voice', 'index.html'), 'w', encoding='utf-8').write(article('voice', '', '2026-12-25', '2026-12-29', VO.TITLE, VO.LEAD,
     video(VO.VIDEO, VO.TITLE) if VO.VIDEO else '<img class="video" src="thumb.jpg" alt=""><p class="note">動画は公開後に、ここに置きます。</p>', VO.S,
     ('AIの声の抑揚だけを消す方法の記録。音声合成の4つの方式、道具の一覧、Koyori-TTS の中の数値、声の高さを書き換える式と Python のコード、測った数字を載せている。', '音声合成の作り方と道具の一覧、Koyori-TTS の声の高さだけを書き換える式とコード')))
 os.makedirs(os.path.join(DOCS, 'bgm'), exist_ok=True)
-open(os.path.join(DOCS, 'bgm', 'index.html'), 'w', encoding='utf-8').write(article('bgm', '', '2026-12-26', '2026-12-28', BG.TITLE, BG.LEAD,
+open(os.path.join(DOCS, 'bgm', 'index.html'), 'w', encoding='utf-8').write(article('bgm', '', '2026-12-26', '2026-12-29', BG.TITLE, BG.LEAD,
     video(BG.VIDEO, BG.TITLE) if BG.PUBLIC else '<img class="video" src="thumb.jpg" alt=""><p class="note">動画は公開後に、ここに置きます。</p>', BG.S,
-    ('音楽生成AIに同じプロンプトを渡し、曲の長さ・テンポ・音量・歌なしが守られたかを測った記録。プロンプトの全文、24曲の数字、ACE Music の計画を直してテンポを合わせる手順、測定とループの Python コード、音楽生成AI 9つの一覧を載せている。', '音楽生成AIに頼んだ長さ・テンポ・音量は守られるか。プロンプト、24曲の数字、計画の直し方、コード')))
+    ('音楽生成AIに同じプロンプトを渡し、曲の長さ・テンポ・音量・歌なしが守られたかを測った記録。プロンプトの全文、24曲の数字、ACE Music の計画を直してテンポを合わせる手順、測定とループの Python コード、音楽生成AI 9つの一覧を載せている。', '音楽生成AIに頼んだ長さ・テンポ・音量は守られるか。プロンプト、24曲の測定結果、計画の修正方法、コード')))
 os.makedirs(os.path.join(DOCS, 'blender-vs-code'), exist_ok=True)
-open(os.path.join(DOCS, 'blender-vs-code', 'index.html'), 'w', encoding='utf-8').write(article('blender-vs-code', '', '2026-12-27', '2026-12-27', BV.TITLE, BV.LEAD,
+open(os.path.join(DOCS, 'blender-vs-code', 'index.html'), 'w', encoding='utf-8').write(article('blender-vs-code', '', '2026-12-27', '2026-12-29', BV.TITLE, BV.LEAD,
     video(BV.VIDEO, BV.TITLE) if BV.PUBLIC else '<img class="video" src="thumb.jpg" alt=""><p class="note">動画は公開後に、ここに置きます。</p>', BV.S,
     ('AIに人の手と自転車の3Dモデルを、Blender の全機能・モデリング機能・渡すだけ・Python・C++ の5つの作り方で27本作らせた比較。プロンプトの全文、27本の3Dビューア、チェックリストと採点、費用、SDF とサーフェスネットで手を作るしくみ、プログラムを載せている。', 'AIの3Dモデルの作り方を27本で比べた記録。プロンプト、27本の3D、採点、費用、プログラム'), VIEWER))
 os.makedirs(os.path.join(DOCS, '2d-character-motion'), exist_ok=True)
