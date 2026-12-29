@@ -117,3 +117,7 @@ header.top .sns a:hover{color:var(--blue)}
 .art pre :is(.mi,.mf,.mh){color:var(--m)}
 .art pre :is(.nf,.nb,.nc,.nd,.fm){color:var(--blue)}
 .art pre .go{color:var(--sub)}
+/* 使った物とバージョンの表（全記事共通） */
+.tbl.ver table{min-width:780px;font-size:14px;table-layout:fixed}
+.tbl.ver th:nth-child(1){width:22%}.tbl.ver th:nth-child(2){width:25%}.tbl.ver th:nth-child(3){width:22%}.tbl.ver th:nth-child(4){width:14%}
+.tbl.ver td{overflow-wrap:anywhere}.tbl.ver:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
