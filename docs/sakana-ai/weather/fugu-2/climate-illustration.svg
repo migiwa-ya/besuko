@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 370" role="img" aria-labelledby="title desc">
+  <title id="title">札幌・東京・那覇、それぞれの一年</title>
+  <desc id="desc">雪の札幌、夏の東京、海辺の那覇を描いた三つの気候風景。各都市の年平均気温は札幌11.0度、東京17.3度、那覇23.8度。</desc>
+  <defs>
+    <linearGradient id="skyS" x2="0" y2="1"><stop stop-color="#d9eafa"/><stop offset="1" stop-color="#f4f8f4"/></linearGradient>
+    <linearGradient id="skyT" x2="0" y2="1"><stop stop-color="#ffe3bb"/><stop offset="1" stop-color="#fff1d6"/></linearGradient>
+    <linearGradient id="skyN" x2="0" y2="1"><stop stop-color="#b7e5e3"/><stop offset="1" stop-color="#e7f4dc"/></linearGradient>
+    <clipPath id="panel"><rect x="0" y="0" width="960" height="370" rx="26"/></clipPath>
+  </defs>
+  <g clip-path="url(#panel)">
+    <rect width="320" height="370" fill="url(#skyS)"/>
+    <rect x="320" width="320" height="370" fill="url(#skyT)"/>
+    <rect x="640" width="320" height="370" fill="url(#skyN)"/>
+    <path d="M0 243 Q150 221 320 244V370H0Z" fill="#dce9e5"/>
+    <path d="M320 245 Q480 220 640 248V370H320Z" fill="#f4d8ad"/>
+    <path d="M640 245 Q800 222 960 246V370H640Z" fill="#7fc6bd"/>
+    <path d="M0 287 Q160 272 320 288M320 290 Q475 274 640 290" fill="none" stroke="#fff" stroke-opacity=".72" stroke-width="3"/>
+    <path d="M640 285 Q800 270 960 286M640 306 Q800 291 960 307" fill="none" stroke="#d9f2e8" stroke-width="3"/>
+    <!-- Sapporo: snowy peaks and compact city -->
+    <path d="M-12 237 63 125l35 51 36-74 88 135Z" fill="#9bb9d0"/>
+    <path d="m63 125 23 35-23-7-15 13Zm71-23 26 39-26-9-16 15Z" fill="#fff"/>
+    <path d="M30 239h32v-37h25v37h22v-54h26v54h26v-29h26v29h33v131H30Z" fill="#526d83"/>
+    <g fill="#d9eafa"><path d="M41 214h8v10h-8zm0 18h8v10h-8zm56-25h8v10h-8zm0 18h8v10h-8zm45-25h8v10h-8zm0 18h8v10h-8zm39 11h8v10h-8z"/></g>
+    <circle cx="254" cy="73" r="27" fill="#fff" opacity=".86"/>
+    <path d="M252 31v-9m0 103v-9m43-43h-9m-68 0h-9m74-30-7 7m-48 48-7 7m62 0-7-7m-48-48-7-7" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+    <!-- Tokyo: warm sun, tower and city silhouette -->
+    <circle cx="488" cy="108" r="53" fill="#f6a65b" opacity=".9"/>
+    <circle cx="488" cy="108" r="68" fill="none" stroke="#f6a65b" stroke-opacity=".28" stroke-width="2"/>
+    <path d="m480 237 18-104 18 104h-13l-5-33-5 33Z" fill="#e45e4a"/>
+    <path d="M477 177h42m-46 22h50m-42-50h27" stroke="#fff0df" stroke-width="4"/>
+    <path d="M335 240v-58h29v58h16v-82h36v82h15v-45h29v45h16v-66h25v66h17v-52h34v52h27v130H335Z" fill="#bd6b55"/>
+    <g fill="#ffe8cf"><path d="M344 194h8v11h-8zm0 20h8v11h-8zm45-38h9v11h-9zm0 20h9v11h-9zm51 19h8v11h-8zm40-36h8v11h-8zm0 20h8v11h-8zm42 4h8v11h-8zm0 20h8v11h-8z"/></g>
+    <path d="M320 270q70-15 150 0t170 0" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="3"/>
+    <!-- Naha: warm ocean, palm and island huts -->
+    <circle cx="850" cy="90" r="40" fill="#f4a452"/>
+    <circle cx="850" cy="90" r="56" fill="none" stroke="#f4a452" stroke-width="2" opacity=".45"/>
+    <path d="M746 250q9-93 41-130-3 55-25 85 32-47 78-51-28 35-70 48 52-17 91 1-39 17-92 11 38 11 59 40-45-6-78-39l-2 35Z" fill="#337f6d"/>
+    <path d="M765 249q-3-52-25-88 34 24 39 75" fill="none" stroke="#337f6d" stroke-width="9"/>
+    <path d="M783 242h76v48h-76z" fill="#f4d5a4"/>
+    <path d="m775 244 46-36 47 36Z" fill="#c77955"/>
+    <path d="M814 264h14v26h-14z" fill="#9d674e"/>
+    <path d="M653 318q62-17 124 0t124 0 124 0" fill="none" stroke="#e5fbef" stroke-width="4" opacity=".8"/>
+    <path d="M653 340q62-17 124 0t124 0 124 0" fill="none" stroke="#e5fbef" stroke-width="3" opacity=".55"/>
+    <!-- captions -->
+    <rect x="22" y="18" width="276" height="56" rx="16" fill="#fff" fill-opacity=".78"/>
+    <text x="42" y="43" font-size="18" font-family="sans-serif" font-weight="700" fill="#263c4b">札幌</text>
+    <text x="42" y="62" font-size="12" font-family="sans-serif" fill="#526d83">年平均 11.0℃ · 雪の冬</text>
+    <rect x="342" y="18" width="276" height="56" rx="16" fill="#fff" fill-opacity=".8"/>
+    <text x="362" y="43" font-size="18" font-family="sans-serif" font-weight="700" fill="#633c32">東京</text>
+    <text x="362" y="62" font-size="12" font-family="sans-serif" fill="#9b5a48">年平均 17.3℃ · 暑い夏</text>
+    <rect x="662" y="18" width="276" height="56" rx="16" fill="#fff" fill-opacity=".8"/>
+    <text x="682" y="43" font-size="18" font-family="sans-serif" font-weight="700" fill="#285d59">那覇</text>
+    <text x="682" y="62" font-size="12" font-family="sans-serif" fill="#38796f">年平均 23.8℃ · あたたかな海</text>
+  </g>
+</svg>

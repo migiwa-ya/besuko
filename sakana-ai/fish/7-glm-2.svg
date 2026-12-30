@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c7fa6"/>
+      <stop offset="0.45" stop-color="#0f4f73"/>
+      <stop offset="1" stop-color="#062338"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.1" r="0.9">
+      <stop offset="0" stop-color="#bfefff" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#bfefff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c9a86a"/>
+      <stop offset="1" stop-color="#6f5533"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.6" stop-color="#f6f1ea"/>
+      <stop offset="1" stop-color="#d9d2c8"/>
+    </linearGradient>
+    <radialGradient id="patch" cx="0.4" cy="0.4" r="0.7">
+      <stop offset="0" stop-color="#ff7a2f"/>
+      <stop offset="1" stop-color="#d93a10"/>
+    </radialGradient>
+    <linearGradient id="fin" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#ff8a3d" stop-opacity="0.75"/>
+    </linearGradient>
+    <linearGradient id="tail" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="0.5" stop-color="#ffb27a" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#ff6a2a" stop-opacity="0.7"/>
+    </linearGradient>
+    <radialGradient id="bubble" cx="0.35" cy="0.3" r="0.7">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.8"/>
+      <stop offset="0.3" stop-color="#ffffff" stop-opacity="0.15"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.05"/>
+    </radialGradient>
+    <clipPath id="bodyClip">
+      <path d="M160 520 C200 430 330 380 470 390 C580 400 660 440 715 500 C660 560 580 610 470 620 C330 630 200 600 160 520 Z"/>
+    </clipPath>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+  </defs>
+
+  <!-- water -->
+  <rect width="1024" height="1024" fill="url(#water)"/>
+  <rect width="1024" height="1024" fill="url(#glow)"/>
+
+  <!-- light rays -->
+  <g fill="#ffffff" filter="url(#soft)">
+    <polygon points="120,0 260,0 520,1024 300,1024" opacity="0.07"/>
+    <polygon points="420,0 520,0 860,1024 680,1024" opacity="0.05"/>
+    <polygon points="760,0 880,0 1024,700 1024,1024" opacity="0.06"/>
+  </g>
+
+  <!-- distant small fish -->
+  <g fill="#0b3b58" opacity="0.55">
+    <path d="M820 200 c15 -12 40 -12 55 0 c-15 12 -40 12 -55 0 z M820 200 l-18 -12 l4 12 l-4 12 z"/>
+    <path d="M880 250 c12 -10 32 -10 45 0 c-12 10 -32 10 -45 0 z M880 250 l-15 -10 l3 10 l-3 10 z"/>
+    <path d="M800 300 c10 -8 26 -8 36 0 c-10 8 -26 8 -36 0 z M800 300 l-12 -8 l2 8 l-2 8 z"/>
+  </g>
+
+  <!-- sea floor -->
+  <path d="M0 880 C200 850 350 900 512 880 C700 855 850 905 1024 870 L1024 1024 L0 1024 Z" fill="url(#sand)"/>
+  <path d="M0 880 C200 850 350 900 512 880 C700 855 850 905 1024 870 L1024 900 C850 930 700 880 512 905 C350 925 200 875 0 905 Z" fill="#e3c98b" opacity="0.5"/>
+
+  <!-- seaweed -->
+  <g fill="none" stroke-linecap="round" opacity="0.85">
+    <path d="M90 900 C70 820 120 760 90 680 C70 620 110 560 95 480" stroke="#1f6b3a" stroke-width="18"/>
+    <path d="M140 910 C160 830 110 780 150 700 C170 640 130 600 160 530" stroke="#2a8a4a" stroke-width="14"/>
+    <path d="M60 905 C50 850 80 820 60 760" stroke="#2a8a4a" stroke-width="10"/>
+    <path d="M930 905 C950 830 900 780 940 700 C960 640 920 600 950 530" stroke="#1f6b3a" stroke-width="16"/>
+    <path d="M980 910 C960 850 1000 800 975 740" stroke="#2a8a4a" stroke-width="12"/>
+  </g>
+
+  <!-- coral -->
+  <g opacity="0.9">
+    <path d="M790 900 c-5 -40 10 -70 5 -100 l14 -4 c6 30 -6 60 4 104 z" fill="#d9488a"/>
+    <path d="M790 900 c-30 -30 -40 -60 -55 -80 l12 -10 c15 20 28 50 55 80 z" fill="#e462a0"/>
+    <path d="M810 900 c25 -25 35 -55 50 -75 l12 10 c-15 20 -30 45 -50 75 z" fill="#e462a0"/>
+  </g>
+
+  <!-- pebbles -->
+  <g fill="#5a4630" opacity="0.6">
+    <ellipse cx="260" cy="950" rx="28" ry="12"/>
+    <ellipse cx="330" cy="975" rx="18" ry="8"/>
+    <ellipse cx="640" cy="960" rx="24" ry="10"/>
+    <ellipse cx="700" cy="985" rx="14" ry="7"/>
+  </g>
+
+  <!-- fish shadow -->
+  <ellipse cx="470" cy="800" rx="260" ry="24" fill="#031520" opacity="0.45" filter="url(#shadow)"/>
+
+  <!-- fins behind the body -->
+  <path d="M700 480 C780 430 850 380 920 360 C880 440 870 470 880 500 C870 530 880 560 920 640 C850 620 780 570 700 520 Z" fill="url(#tail)"/>
+  <g fill="none" stroke="#ff6a2a" stroke-opacity="0.35" stroke-width="3">
+    <path d="M715 495 C790 450 840 410 905 375"/>
+    <path d="M715 500 C800 470 850 480 880 500"/>
+    <path d="M715 505 C790 550 840 590 905 625"/>
+  </g>
+
+  <path d="M380 405 C400 320 520 295 605 345 C565 370 540 390 525 425 Z" fill="url(#fin)"/>
+  <path d="M400 610 C430 690 520 710 585 670 C555 650 535 625 520 600 Z" fill="url(#fin)"/>
+
+  <!-- body -->
+  <path d="M160 520 C200 430 330 380 470 390 C580 400 660 440 715 500 C660 560 580 610 470 620 C330 630 200 600 160 520 Z" fill="url(#body)"/>
+
+  <!-- koi patches -->
+  <g clip-path="url(#bodyClip)">
+    <path d="M250 420 C300 370 400 360 440 400 C470 430 430 480 380 480 C320 480 230 470 250 420 Z" fill="url(#patch)"/>
+    <path d="M520 400 C600 380 680 430 700 500 C690 560 640 600 590 590 C540 580 540 530 560 490 C575 460 500 440 520 400 Z" fill="url(#patch)"/>
+    <path d="M300 570 C340 550 390 560 400 600 C390 625 330 625 300 600 Z" fill="url(#patch)" opacity="0.95"/>
+    <path d="M160 520 C180 480 200 470 230 500 C240 530 200 560 160 520 Z" fill="#ff9a4a" opacity="0.8"/>
+    <!-- subtle scales -->
+    <g fill="none" stroke="#c9b9a5" stroke-opacity="0.35" stroke-width="1.5">
+      <path d="M300 440 q20 20 40 0 q20 20 40 0 q20 20 40 0 q20 20 40 0 q20 20 40 0"/>
+      <path d="M280 470 q20 20 40 0 q20 20 40 0 q20 20 40 0 q20 20 40 0 q20 20 40 0 q20 20 40 0"/>
+      <path d="M270 500 q20 20 40 0 q20 20 40 0 q20 20 40 0 q20 20 40 0 q20 20 40 0 q20 20 40 0 q20 20 40 0"/>
+      <path d="M285 530 q20 20 40 0 q20 20 40 0 q20 20 40 0 q20 20 40 0 q20 20 40 0 q20 20 40 0"/>
+      <path d="M320 560 q20 20 40 0 q20 20 40 0 q20 20 40 0 q20 20 40 0 q20 20 40 0"/>
+    </g>
+    <!-- belly shading -->
+    <ellipse cx="470" cy="640" rx="260" ry="60" fill="#9fb7c7" opacity="0.4"/>
+    <!-- back highlight -->
+    <ellipse cx="470" cy="395" rx="200" ry="40" fill="#ffffff" opacity="0.6" filter="url(#soft)"/>
+  </g>
+
+  <!-- gill line -->
+  <path d="M300 430 C330 470 330 550 300 590" fill="none" stroke="#b8a897" stroke-opacity="0.6" stroke-width="3"/>
+
+  <!-- pectoral fin -->
+  <path d="M400 560 C450 560 520 600 565 660 C500 672 445 640 410 595 Z" fill="url(#fin)" opacity="0.95"/>
+  <g fill="none" stroke="#ff7a2f" stroke-opacity="0.4" stroke-width="2">
+    <path d="M415 575 C460 590 500 620 545 655"/>
+    <path d="M410 590 C445 610 475 635 505 660"/>
+  </g>
+
+  <!-- eye -->
+  <circle cx="238" cy="492" r="24" fill="#ffffff" opacity="0.6"/>
+  <circle cx="238" cy="492" r="16" fill="#1a1a1a"/>
+  <circle cx="243" cy="486" r="5" fill="#ffffff"/>
+  <circle cx="232" cy="497" r="2.5" fill="#ffffff" opacity="0.7"/>
+
+  <!-- mouth -->
+  <path d="M162 522 C175 528 190 530 205 527" fill="none" stroke="#b8a897" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+
+  <!-- whiskers (koi barbels) -->
+  <g fill="none" stroke="#d9cfc0" stroke-width="3" stroke-linecap="round" opacity="0.8">
+    <path d="M180 530 C175 548 165 555 150 560"/>
+    <path d="M195 535 C198 550 192 562 180 570"/>
+  </g>
+
+  <!-- bubbles -->
+  <g fill="url(#bubble)" stroke="#ffffff" stroke-opacity="0.4" stroke-width="2">
+    <circle cx="150" cy="460" r="10"/>
+    <circle cx="125" cy="420" r="14"/>
+    <circle cx="145" cy="360" r="8"/>
+    <circle cx="110" cy="320" r="18"/>
+    <circle cx="90" cy="250" r="12"/>
+    <circle cx="130" cy="200" r="7"/>
+  </g>
+  <g fill="#ffffff" opacity="0.8">
+    <circle cx="105" cy="313" r="4"/>
+    <circle cx="120" cy="414" r="3"/>
+    <circle cx="86" cy="245" r="2.5"/>
+  </g>
+</svg>

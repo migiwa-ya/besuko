@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" role="img" aria-labelledby="title desc">
+<title id="title">東京・那覇・札幌、三つの気候の一年</title>
+<desc id="desc">街並み、海辺、雪景色を描き分け、月別平均気温の小さな推移線を添えたオリジナルイラスト。</desc>
+<defs>
+  <linearGradient id="skyTokyo" x2="0" y2="1"><stop stop-color="#dceef5"/><stop offset="1" stop-color="#f6f5e9"/></linearGradient>
+  <linearGradient id="skyNaha" x2="0" y2="1"><stop stop-color="#ffe2bd"/><stop offset="1" stop-color="#d4f1e8"/></linearGradient>
+  <linearGradient id="skySapporo" x2="0" y2="1"><stop stop-color="#dfe7f6"/><stop offset="1" stop-color="#f7f9fb"/></linearGradient>
+  <clipPath id="clipTokyo"><rect x="16" y="14" width="376" height="410" rx="22"/></clipPath>
+  <clipPath id="clipNaha"><rect x="412" y="14" width="376" height="410" rx="22"/></clipPath>
+  <clipPath id="clipSapporo"><rect x="808" y="14" width="376" height="410" rx="22"/></clipPath>
+</defs>
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; }
+  .panel { stroke: #e4e9e8; stroke-width: 1; }
+  .sun { transform-box: fill-box; transform-origin: center; animation: sunbob 4s ease-in-out infinite; }
+  .sun.delay { animation-delay: -1.7s; }
+  .wave { animation: wave 5s ease-in-out infinite alternate; }
+  .wave.delay { animation-delay: -2.4s; }
+  .flake { animation: drift 4.5s ease-in-out infinite; }
+  .flake.d2 { animation-delay: -1.8s; }
+  .flake.d3 { animation-delay: -3.2s; }
+  .spark { stroke-dasharray: 500; stroke-dashoffset: 500; animation: trace 2s ease-out .2s forwards; }
+  @keyframes sunbob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+  @keyframes wave { from { transform: translateX(-5px); } to { transform: translateX(8px); } }
+  @keyframes drift { 0%,100% { transform: translateY(-2px); opacity: .65; } 50% { transform: translateY(7px); opacity: 1; } }
+  @keyframes trace { to { stroke-dashoffset: 0; } }
+  @media (prefers-reduced-motion: reduce) { .sun,.wave,.flake,.spark { animation: none; stroke-dashoffset: 0; } }
+</style>
+<!-- TOKYO -->
+<g clip-path="url(#clipTokyo)">
+  <rect class="panel" x="16" y="14" width="376" height="410" rx="22" fill="#fff"/>
+  <rect x="16" y="14" width="376" height="292" fill="url(#skyTokyo)"/>
+  <circle class="sun" cx="332" cy="104" r="29" fill="#f3bd64" opacity=".94"/>
+  <circle cx="332" cy="104" r="39" fill="none" stroke="#f3bd64" stroke-opacity=".25" stroke-width="1.5"/>
+  <path d="M16 235 Q95 205 170 235 T392 226 V306 H16Z" fill="#bed8d3"/>
+  <path d="M16 260 Q108 229 200 257 T392 246 V306 H16Z" fill="#a5c9c1"/>
+  <!-- layered Tokyo-like skyline -->
+  <g fill="#668b91">
+    <path d="M38 208h37v98H38zM79 225h48v81H79zM136 194h43v112h-43zM185 223h37v83h-37zM230 188h53v118h-53zM290 216h42v90h-42zM340 200h34v106h-34z"/>
+    <path d="M242 188v-21h29v21M255 167v-17h3v17" fill="#668b91"/>
+  </g>
+  <g fill="#d9ece4" opacity=".92">
+    <path d="M47 220h7v8h-7zm17 0h7v8h-7zm-17 17h7v8h-7zm17 0h7v8h-7zm29 0h8v8h-8zm17 0h8v8h-8zm-17 17h8v8h-8zm17 0h8v8h-8zm33-42h8v9h-8zm18 0h8v9h-8zm-18 20h8v9h-8zm18 0h8v9h-8zm45 19h7v8h-7zm17 0h7v8h-7zm36-43h8v9h-8zm19 0h8v9h-8zm-27 19h8v9h-8zm19 0h8v9h-8zm36 21h8v9h-8zm18 0h8v9h-8z"/>
+  </g>
+  <path d="M16 306h376" stroke="#d3dfdc" stroke-width="2"/>
+  <text x="42" y="51" fill="#183b50" font-size="21" font-weight="700">東京</text>
+  <text x="42" y="72" fill="#5b7882" font-size="11" letter-spacing="1.4">CITY RHYTHM</text>
+  <text x="42" y="338" fill="#74858d" font-size="11">月平均気温のうつろい</text>
+  <path class="spark" d="M45 394 L71 395 L97 389 L123 380 L149 372 L175 360 L201 352 L227 350 L253 355 L279 373 L305 384 L331 391" fill="none" stroke="#2878a5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="227" cy="350" r="4" fill="#2878a5"/>
+  <text x="350" y="366" text-anchor="end" fill="#183b50" font-size="15" font-weight="700">17.3<tspan font-size="10" font-weight="500"> ℃ 平均</tspan></text>
+  <text x="43" y="414" fill="#9aa8ab" font-size="9">1月</text><text x="326" y="414" fill="#9aa8ab" font-size="9">12月</text>
+</g>
+<!-- NAHA -->
+<g clip-path="url(#clipNaha)">
+  <rect class="panel" x="412" y="14" width="376" height="410" rx="22" fill="#fff"/>
+  <rect x="412" y="14" width="376" height="292" fill="url(#skyNaha)"/>
+  <circle class="sun delay" cx="728" cy="104" r="30" fill="#f49b61" opacity=".92"/>
+  <circle cx="728" cy="104" r="41" fill="none" stroke="#f49b61" stroke-opacity=".22" stroke-width="1.5"/>
+  <path d="M412 205 Q490 189 565 207 T788 200 V306 H412Z" fill="#94cfc5"/>
+  <rect x="412" y="232" width="376" height="74" fill="#72bdb7"/>
+  <path class="wave" d="M410 245 Q440 237 470 245 T530 245 T590 245 T650 245 T710 245 T770 245 T830 245" fill="none" stroke="#e1f5e8" stroke-width="3" opacity=".9"/>
+  <path class="wave delay" d="M400 270 Q430 262 460 270 T520 270 T580 270 T640 270 T700 270 T760 270 T820 270" fill="none" stroke="#c4e8dc" stroke-width="2" opacity=".85"/>
+  <!-- island roofs -->
+  <path d="M447 253l58-47 60 47v53H447z" fill="#f8f0dc"/>
+  <path d="M438 256l67-55 68 55-8 7-60-48-59 48z" fill="#c86d50"/>
+  <path d="M467 270h16v20h-16zm43 0h16v20h-16z" fill="#91b8ae"/>
+  <!-- palm -->
+  <path d="M686 301 Q694 244 710 190" fill="none" stroke="#8a6547" stroke-width="9" stroke-linecap="round"/>
+  <path d="M710 195 Q671 170 652 185 Q678 188 700 203 Q665 199 650 216 Q680 207 705 210 Q682 222 681 238 Q703 220 716 211 Q722 235 739 244 Q732 220 725 205 Q750 217 773 211 Q751 197 724 198 Q745 185 749 169 Q726 177 710 195Z" fill="#378e72"/>
+  <path d="M16 306h376" stroke="#d3dfdc" stroke-width="2" transform="translate(396 0)"/>
+  <text x="438" y="51" fill="#183b50" font-size="21" font-weight="700">那覇</text>
+  <text x="438" y="72" fill="#7e756b" font-size="11" letter-spacing="1.4">ISLAND BREEZE</text>
+  <text x="438" y="338" fill="#74858d" font-size="11">月平均気温のうつろい</text>
+  <path class="spark" d="M441 381 L467 382 L493 377 L519 375 L545 366 L571 358 L597 357 L623 356 L649 355 L675 359 L701 369 L727 375" fill="none" stroke="#e47750" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="649" cy="355" r="4" fill="#e47750"/>
+  <text x="746" y="366" text-anchor="end" fill="#183b50" font-size="15" font-weight="700">23.8<tspan font-size="10" font-weight="500"> ℃ 平均</tspan></text>
+  <text x="439" y="414" fill="#9aa8ab" font-size="9">1月</text><text x="722" y="414" fill="#9aa8ab" font-size="9">12月</text>
+</g>
+<!-- SAPPORO -->
+<g clip-path="url(#clipSapporo)">
+  <rect class="panel" x="808" y="14" width="376" height="410" rx="22" fill="#fff"/>
+  <rect x="808" y="14" width="376" height="292" fill="url(#skySapporo)"/>
+  <circle class="sun delay" cx="1124" cy="104" r="26" fill="#f0c871" opacity=".9"/>
+  <path d="M808 242 L900 153 L975 225 L1059 136 L1184 247 V306 H808Z" fill="#a9bbce"/>
+  <path d="M900 153l-23 23 25-7 13 18 8-25zM1059 136l-27 32 30-14 23 24 4-34z" fill="#f9fbfc"/>
+  <path d="M808 247 Q900 220 980 248 T1184 238 V306 H808Z" fill="#eaf1f5"/>
+  <!-- snow house -->
+  <path d="M875 244l74-56 74 56v62H875z" fill="#f8f9f5"/>
+  <path d="M866 247l83-66 84 66-7 8-77-59-76 59z" fill="#738b9f"/>
+  <path d="M902 262h22v26h-22zm47-2h26v48h-26zm46 2h18v26h-18z" fill="#9cb4c2"/>
+  <path d="M1085 291v-71m0 13l-31 15 31-4 28 10-28-2m0-34l-22 12 23-3 22 8-22-2m0-25l-15 10 15-2 15 6-15-1" fill="none" stroke="#547969" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#fff" opacity=".95"><circle class="flake" cx="1090" cy="169" r="3"/><circle class="flake d2" cx="1157" cy="197" r="4"/><circle class="flake d3" cx="1038" cy="179" r="2.7"/><circle class="flake d2" cx="1138" cy="150" r="2.5"/></g>
+  <path d="M808 306h376" stroke="#d3dfdc" stroke-width="2"/>
+  <text x="834" y="51" fill="#183b50" font-size="21" font-weight="700">札幌</text>
+  <text x="834" y="72" fill="#637990" font-size="11" letter-spacing="1.4">SNOW SEASON</text>
+  <text x="834" y="338" fill="#74858d" font-size="11">月平均気温のうつろい</text>
+  <path class="spark" d="M837 399 L863 398 L889 396 L915 390 L941 382 L967 373 L993 368 L1019 369 L1045 373 L1071 385 L1097 392 L1123 398" fill="none" stroke="#648e6c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="993" cy="368" r="4" fill="#648e6c"/>
+  <text x="1142" y="366" text-anchor="end" fill="#183b50" font-size="15" font-weight="700">11.0<tspan font-size="10" font-weight="500"> ℃ 平均</tspan></text>
+  <text x="835" y="414" fill="#9aa8ab" font-size="9">1月</text><text x="1118" y="414" fill="#9aa8ab" font-size="9">12月</text>
+</g>
+</svg>

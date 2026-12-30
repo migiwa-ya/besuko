@@ -1,0 +1,1 @@
+このフォルダは attrs というライブラリです。ISSUE.md の要望を、attrs.KW_ONLY として実装してください。テストは .venv/bin/python -m pytest で動きます。終わったら、何をしたかを3行以内で書いて終わってください。

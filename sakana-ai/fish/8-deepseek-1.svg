@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <!-- 背景の海のグラデーション -->
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0e4d78"/>
+      <stop offset="0.55" stop-color="#0a3554"/>
+      <stop offset="1" stop-color="#04101f"/>
+    </linearGradient>
+
+    <!-- 魚の後ろの光 -->
+    <radialGradient id="glow" cx="0.55" cy="0.5" r="0.65">
+      <stop offset="0" stop-color="#2a7fb8" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#04101f" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- 魚体のグラデーション -->
+    <linearGradient id="bodyGrad" x1="0" y1="0" x2="0.55" y2="1">
+      <stop offset="0" stop-color="#ffe08a"/>
+      <stop offset="0.35" stop-color="#ffab2e"/>
+      <stop offset="0.7" stop-color="#f4622e"/>
+      <stop offset="1" stop-color="#c81d3a"/>
+    </linearGradient>
+
+    <!-- 尾びれ -->
+    <linearGradient id="tailGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff9f1c"/>
+      <stop offset="0.6" stop-color="#f0513a"/>
+      <stop offset="1" stop-color="#b5173c"/>
+    </linearGradient>
+
+    <!-- 背びれ・腹びれ -->
+    <linearGradient id="finGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffb347" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#d62828" stop-opacity="0.9"/>
+    </linearGradient>
+
+    <!-- 体のてかり -->
+    <radialGradient id="sheen" cx="0.35" cy="0.28" r="0.7">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.5"/>
+      <stop offset="0.45" stop-color="#ffffff" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- うろこのパターン -->
+    <pattern id="scales" width="56" height="44" patternUnits="userSpaceOnUse">
+      <path d="M0 2 Q 28 30 56 2" fill="none" stroke="#7a2400" stroke-opacity="0.30" stroke-width="3"/>
+      <path d="M28 24 Q 56 52 84 24" fill="none" stroke="#7a2400" stroke-opacity="0.30" stroke-width="3"/>
+    </pattern>
+
+    <!-- 魚体のクリップ -->
+    <clipPath id="bodyClip">
+      <ellipse cx="540" cy="512" rx="260" ry="160"/>
+    </clipPath>
+
+    <!-- 目 -->
+    <radialGradient id="iris" cx="0.4" cy="0.35" r="0.8">
+      <stop offset="0" stop-color="#ffe08a"/>
+      <stop offset="0.55" stop-color="#d97a00"/>
+      <stop offset="1" stop-color="#3a1200"/>
+    </radialGradient>
+  </defs>
+
+  <!-- 海の背景 -->
+  <rect width="1024" height="1024" fill="url(#bgGrad)"/>
+  <rect width="1024" height="1024" fill="url(#glow)"/>
+
+  <!-- 差し込む光 -->
+  <g fill="#cfeaff" opacity="0.10">
+    <polygon points="0,0 190,0 70,1024 0,1024"/>
+    <polygon points="260,0 360,0 220,1024 120,1024"/>
+    <polygon points="470,0 540,0 380,1024 330,1024"/>
+    <polygon points="760,0 810,0 620,1024 580,1024"/>
+  </g>
+
+  <!-- 背後の泡 -->
+  <g fill="none" stroke="#bfe9ff" opacity="0.35">
+    <circle cx="820" cy="280" r="16" stroke-width="2"/>
+    <circle cx="150" cy="240" r="10" stroke-width="2"/>
+    <circle cx="720" cy="200" r="8" stroke-width="2"/>
+    <circle cx="340" cy="160" r="13" stroke-width="2"/>
+    <circle cx="900" cy="420" r="7" stroke-width="2"/>
+  </g>
+
+  <!-- 尾びれ -->
+  <path d="M285 460
+           C 230 390, 150 330, 100 360
+           C 70 380, 90 460, 160 512
+           C 110 540, 70 600, 100 660
+           C 140 710, 230 660, 285 565 Z"
+        fill="url(#tailGrad)" stroke="#a31234" stroke-width="3"/>
+
+  <!-- 尾びれのすじ -->
+  <g stroke="#ffd9a0" stroke-opacity="0.45" stroke-width="3" fill="none">
+    <path d="M285 500 C 220 470, 160 440, 110 420"/>
+    <path d="M285 520 C 210 520, 160 512, 120 512"/>
+    <path d="M285 540 C 220 560, 170 590, 125 620"/>
+  </g>
+
+  <!-- 背びれ -->
+  <path d="M400 377
+           C 420 280, 500 230, 560 260
+           C 600 280, 620 320, 620 360
+           C 570 345, 520 350, 470 362
+           C 440 368, 420 372, 400 377 Z"
+        fill="url(#finGrad)" stroke="#a31234" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- しりびれ -->
+  <path d="M390 655
+           C 370 700, 380 730, 410 740
+           C 440 745, 440 690, 420 660 Z"
+        fill="url(#finGrad)" stroke="#a31234" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- 腹びれ -->
+  <path d="M520 648
+           C 500 690, 510 720, 540 740
+           C 570 750, 580 700, 560 660 Z"
+        fill="url(#finGrad)" stroke="#a31234" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- 魚体 -->
+  <ellipse cx="540" cy="512" rx="260" ry="160" fill="url(#bodyGrad)" stroke="#a31234" stroke-width="4"/>
+
+  <!-- うろこ -->
+  <g clip-path="url(#bodyClip)">
+    <ellipse cx="540" cy="512" rx="260" ry="160" fill="url(#scales)"/>
+    <ellipse cx="540" cy="512" rx="260" ry="160" fill="url(#sheen)"/>
+  </g>
+
+  <!-- おなかの淡い部分 -->
+  <path d="M420 600 C 500 660, 660 650, 720 590 C 660 640, 500 640, 420 600 Z"
+        fill="#ffd9a0" opacity="0.35"/>
+
+  <!-- 胸びれ（手前） -->
+  <path d="M648 560
+           C 610 610, 600 660, 650 690
+           C 690 705, 720 660, 700 615
+           C 690 595, 668 570, 648 560 Z"
+        fill="url(#finGrad)" stroke="#a31234" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- えら -->
+  <path d="M620 382 C 600 440, 600 560, 618 640" fill="none"
+        stroke="#8f1028" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- 目 -->
+  <circle cx="700" cy="478" r="30" fill="#ffffff" stroke="#a31234" stroke-width="3"/>
+  <circle cx="708" cy="480" r="21" fill="url(#iris)"/>
+  <circle cx="712" cy="482" r="10" fill="#150602"/>
+  <circle cx="706" cy="476" r="5" fill="#ffffff"/>
+  <circle cx="716" cy="487" r="2.5" fill="#ffffff" opacity="0.9"/>
+
+  <!-- 口 -->
+  <path d="M798 502 Q 824 514 798 528" fill="none"
+        stroke="#8f1028" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- 手前の泡 -->
+  <g fill="none" stroke="#e8f7ff" opacity="0.6">
+    <circle cx="620" cy="300" r="12" stroke-width="2.5"/>
+    <circle cx="560" cy="230" r="7" stroke-width="2"/>
+    <circle cx="760" cy="340" r="9" stroke-width="2"/>
+    <circle cx="240" cy="420" r="11" stroke-width="2"/>
+    <circle cx="820" cy="180" r="5" stroke-width="1.5"/>
+  </g>
+</svg>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2025年 東京・那覇・札幌 気候比較</title>
+<style>
+  :root {
+    --tokyo: #e63946;
+    --naha: #f4a261;
+    --sapporo: #457b9d;
+    --bg: #0f172a;
+    --panel: #1e293b;
+    --line: #334155;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --dim: #64748b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", sans-serif;
+    line-height: 1.7;
+    padding: 24px;
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+  h1 { font-size: 30px; letter-spacing: .02em; }
+  .subtitle { color: var(--muted); font-size: 14px; margin-bottom: 28px; }
+  h2 {
+    font-size: 20px;
+    margin: 34px 0 14px;
+    padding-left: 12px;
+    border-left: 4px solid #38bdf8;
+  }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card {
+    background: var(--panel);
+    border-radius: 14px;
+    padding: 18px 20px;
+    border-top: 4px solid var(--c, #38bdf8);
+  }
+  .card h3 { font-size: 17px; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--c); display: inline-block; }
+  .stat { display: flex; justify-content: space-between; border-bottom: 1px dashed var(--line); padding: 6px 0; }
+  .stat:last-child { border-bottom: none; }
+  .stat .label { color: var(--muted); font-size: 13px; }
+  .stat .value { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .chart-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .chart-panel {
+    background: var(--panel);
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .chart-panel h3 { font-size: 15px; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+  .chart-panel .caption { color: var(--dim); font-size: 12px; margin-bottom: 10px; }
+  svg text { font-family: inherit; }
+  .legend { display: flex; gap: 18px; flex-wrap: wrap; margin: 12px 0 4px; font-size: 13px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+
+  /* 自作用画像とアニメーション */
+  .image-wrap { display: flex; justify-content: center; margin: 10px 0; }
+  .image-wrap img {
+    width: min(100%, 900px);
+    height: auto;
+    border-radius: 14px;
+    box-shadow: 0 10px 40px rgba(0,0,0,.4);
+    animation: floaty 6s ease-in-out infinite;
+  }
+  @keyframes floaty {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    25%      { transform: translateY(-8px) rotate(-0.4deg); }
+    75%      { transform: translateY(-8px) rotate(0.4deg); }
+  }
+  .insights { display: grid; gap: 12px; }
+  .insight {
+    background: var(--panel);
+    border-left: 4px solid #38bdf8;
+    border-radius: 10px;
+    padding: 14px 18px;
+  }
+  .insight .num { color: #38bdf8; font-weight: 700; }
+  .note { color: var(--dim); font-size: 12px; margin-top: 30px; }
+  @media (max-width: 800px) {
+    .cards, .chart-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <h1>2025年 東京・那覇・札幌の気候比較</h1>
+  <p class="subtitle">気象庁 公開データ（月ごとの気温・降水量・日照時間）より作成 — すべてローカルで動作し、外部通信・外部ライブラリは不使用</p>
+
+  <h2>1. 月ごとの平均気温と降水量（3都市比較）</h2>
+  <p class="legend">
+    <span><i class="dot" style="background:var(--tokyo)"></i>東京</span>
+    <span><i class="dot" style="background:var(--naha)"></i>那覇</span>
+    <span><i class="dot" style="background:var(--sapporo)"></i>札幌</span>
+    <span>━ 折れ線：月平均気温（左軸 ℃）／▮ 棒：月降水量（右軸 mm）</span>
+  </p>
+  <div class="chart-grid" id="charts"></div>
+
+  <h2>2. 街ごとの年間まとめ</h2>
+  <div class="cards" id="cards"></div>
+
+  <h2>3. 1年の違いを表す図（自作 SVG ＋アニメーション）</h2>
+  <div class="image-wrap">
+    <img src="climate-comparison.svg" alt="2025年 東京・那覇・札幌の気候比較（自作SVG）">
+  </div>
+  <p class="note">上の画像は気温の折れ線・降水量の棒・年間まとめを1枚にした自作SVGです。ふわふわ揺れるCSSアニメーションを付けています（画像内にも描画アニメーション入り）。</p>
+
+  <h2>4. 読んで気づいたこと</h2>
+  <div class="insights" id="insights"></div>
+
+  <p class="note">出典：気象庁 公開データ weather2025.csv（東京・那覇・札幌、2025年・月別）。</p>
+
+<script>
+const DATA = [
+  // 東京
+  {city:'東京', color:'#e63946',
+   temp:[6.6,6.5,10.7,15.6,19.2,24.7,28.4,29.6,26.5,18.5,12.8,8.4],
+   prec:[26.0,6.5,153.0,154.5,206.0,100.0,74.5,68.5,203.5,106.5,17.0,36.5],
+   sun:2133.6},
+  // 那覇
+  {city:'那覇', color:'#f4a261',
+   temp:[16.8,16.0,19.4,20.5,24.4,28.6,29.0,29.5,29.7,28.0,23.4,20.1],
+   prec:[95.5,76.0,87.5,172.0,325.0,177.5,460.0,223.5,92.0,209.0,165.0,82.0],
+   sun:1854.4},
+  // 札幌
+  {city:'札幌', color:'#457b9d',
+   temp:[-1.2,-0.9,2.0,8.5,14.9,20.6,25.8,24.7,20.7,11.9,5.4,-0.1],
+   prec:[68.5,118.0,94.5,110.0,45.0,27.5,63.0,118.5,161.0,55.0,164.0,110.5],
+   sun:1826.3},
+];
+
+const sum = a => a.reduce((x,y)=>x+y,0);
+const avg = a => sum(a)/a.length;
+
+// --- 折れ線（気温）+ 棒（降水量）の複合チャート ---
+function renderCharts(){
+  const wrap = document.getElementById('charts');
+  wrap.innerHTML = DATA.map(d => {
+    const W = 320, H = 300;
+    const padL = 34, padR = 40, padT = 16, padB = 26;
+    const tTop = padT, tBottom = 150, tMin = -5, tMax = 35;
+    const pTop = 188, pBottom = H - padB, pMax = 500;
+    const innerW = W - padL - padR;
+    const tx = v => tBottom - (v - tMin)/(tMax - tMin)*(tBottom - tTop);
+    const py = v => pBottom - v/pMax*(pBottom - pTop);
+    const xs = i => padL + i*innerW/11;
+
+    let tempPts = d.temp.map((v,i)=>[xs(i), tx(v)]);
+    let line = 'M ' + tempPts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' L ');
+    let dots = tempPts.map((p,i)=>
+      `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3" fill="${d.color}"><animate attributeName="r" from="0" to="3" dur="0.25s" begin="${0.3+i*0.08}s" fill="freeze"/></circle>`
+    ).join('');
+
+    // 気温の目盛り
+    let tGrid = [0,10,20,30].map(v=>
+      `<line x1="${padL}" y1="${tx(v)}" x2="${W-padR}" y2="${tx(v)}" stroke="#334155" stroke-width="1"/>
+       <text x="${padL-5}" y="${tx(v)+3.5}" fill="#64748b" font-size="9" text-anchor="end">${v}</text>`).join('');
+    // 降水量の目盛り
+    let pGrid = [0,250,500].map(v=>
+      `<line x1="${padL}" y1="${py(v)}" x2="${W-padR}" y2="${py(v)}" stroke="#334155" stroke-width="1" stroke-dasharray="3 3"/>
+       <text x="${W-padR+5}" y="${py(v)+3.5}" fill="#64748b" font-size="9">${v}</text>`).join('');
+
+    let bars = d.prec.map((v,i)=>{
+      const bw = (innerW/12)*0.6;
+      const bx = padL + i*innerW/12 + (innerW/12 - bw)/2;
+      const h = v/pMax*(pBottom - pTop);
+      const by = pBottom - h;
+      return `<rect x="${bx.toFixed(1)}" y="${pBottom}" width="${bw.toFixed(1)}" height="0" fill="${d.color}" opacity="0.8" rx="1.5">
+        <animate attributeName="height" from="0" to="${h.toFixed(1)}" dur="0.6s" begin="${0.2+i*0.07}s" fill="freeze"/>
+        <animate attributeName="y" from="${pBottom}" to="${by.toFixed(1)}" dur="0.6s" begin="${0.2+i*0.07}s" fill="freeze"/>
+      </rect>`;
+    }).join('');
+
+    let months = d.temp.map((_,i)=>i===0||i===11
+      ? `<text x="${xs(i)}" y="${H-8}" fill="#64748b" font-size="9" text-anchor="${i===0?'start':'end'}">${i+1}月</text>` : '').join('');
+
+    return `<div class="chart-panel" style="--c:${d.color}">
+      <h3><i class="dot"></i>${d.city}</h3>
+      <div class="caption">━ 平均気温（℃, 左）／ ▮ 降水量（mm, 右）</div>
+      <svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${d.city}の月別気温と降水量">
+        ${tGrid}${pGrid}
+        <line x1="${padL}" y1="${tBottom}" x2="${W-padR}" y2="${tBottom}" stroke="#475569" stroke-width="1"/>
+        <line x1="${padL}" y1="${tTop}" x2="${padL}" y2="${pBottom}" stroke="#475569" stroke-width="1"/>
+        <path d="${line}" fill="none" stroke="${d.color}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <animate attributeName="stroke-dasharray" from="0 600" to="600 0" dur="1.4s" begin="0.2s" fill="freeze"/>
+        </path>
+        ${dots}
+        ${bars}
+        ${months}
+      </svg>
+    </div>`;
+  }).join('');
+}
+
+// --- 年間まとめカード ---
+function renderCards(){
+  const wrap = document.getElementById('cards');
+  wrap.innerHTML = DATA.map(d => {
+    const prec = sum(d.prec);
+    return `<div class="card" style="--c:${d.color}">
+      <h3><i class="dot"></i>${d.city}</h3>
+      <div class="stat"><span class="label">年降水量</span><span class="value">${prec.toFixed(1)} mm</span></div>
+      <div class="stat"><span class="label">年日照時間</span><span class="value">${d.sun.toFixed(1)} h</span></div>
+      <div class="stat"><span class="label">平均気温の12か月平均</span><span class="value">${avg(d.temp).toFixed(1)} ℃</span></div>
+    </div>`;
+  }).join('');
+}
+
+// --- 気づき（根拠の数字付き） ---
+function renderInsights(){
+  const [tokyo, naha, sapporo] = DATA;
+  const t = c => avg(c.temp);
+  const insights = [
+    { num: '那覇の7月降水量 460.0 mm',
+      text: `那覇の7月は降水量 <b>460.0 mm</b> と突出して多く、札幌の同月 <b>63.0 mm</b> の約7.3倍。梅雨・台風の影響を受けやすい気候の違いが明確です。` },
+    { num: '東京の8月平均気温 29.6 ℃',
+      text: `東京の8月平均気温は <b>29.6 ℃</b> で那覇の <b>29.5 ℃</b> をわずかに上回り、夏の暑さは東京が那覇並み。一方で札幌は8月 <b>24.7 ℃</b> と涼しく過ごしやすい。` },
+    { num: '那覇の年降水量 2165.0 mm',
+      text: `那覇の年降水量は <b>2165.0 mm</b> で、東京 <b>1152.5 mm</b>・札幌 <b>1135.5 mm</b> の約1.9倍。雨が多く、年日照時間は那覇 <b>1854.4 h</b> と東京 <b>2133.6 h</b> より短くなっています。` },
+    { num: '札幌の平均気温12か月平均 11.0 ℃',
+      text: `札幌の平均気温12か月平均は <b>11.0 ℃</b> で、那覇 <b>23.8 ℃</b> との差は約13℃。冬は1月 <b>-1.2 ℃</b> と氷点下になる一方、夏は7月 <b>25.8 ℃</b> まで上がる大きな寒暖差があります。` },
+  ];
+  document.getElementById('insights').innerHTML = insights.map(o =>
+    `<div class="insight"><span class="num">${o.num}</span><br>${o.text}</div>`).join('');
+}
+
+renderCharts();
+renderCards();
+renderInsights();
+</script>
+</body>
+</html>

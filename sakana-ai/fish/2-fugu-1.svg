@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="water" x2="0.2" y2="1">
+      <stop stop-color="#071a38"/><stop offset=".52" stop-color="#0b4160"/><stop offset="1" stop-color="#08283e"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#39e4dc" stop-opacity=".27"/><stop offset=".55" stop-color="#1687a5" stop-opacity=".11"/><stop offset="1" stop-color="#0b2948" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fin" x1="0" y1="0" x2=".8" y2="1">
+      <stop stop-color="#ffcf76"/><stop offset=".28" stop-color="#ff6c75"/><stop offset=".64" stop-color="#d83a96"/><stop offset="1" stop-color="#743dc1"/>
+    </linearGradient>
+    <linearGradient id="fin2" x1="0" y1="0" x2="1" y2=".8">
+      <stop stop-color="#ffdc91"/><stop offset=".35" stop-color="#ff7e70"/><stop offset=".72" stop-color="#cf478f"/><stop offset="1" stop-color="#7041bc"/>
+    </linearGradient>
+    <linearGradient id="body" x1=".1" y1="0" x2=".9" y2="1">
+      <stop stop-color="#66f2db"/><stop offset=".22" stop-color="#22b9c2"/><stop offset=".55" stop-color="#2375bd"/><stop offset=".83" stop-color="#344d9b"/><stop offset="1" stop-color="#202e70"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fff0b2"/><stop offset=".55" stop-color="#ffb65d"/><stop offset="1" stop-color="#ff6e70"/>
+    </linearGradient>
+    <linearGradient id="ray" x2="1" y2="1">
+      <stop stop-color="#fff1ba" stop-opacity=".9"/><stop offset=".5" stop-color="#ffd8d1" stop-opacity=".62"/><stop offset="1" stop-color="#b1aaff" stop-opacity=".12"/>
+    </linearGradient>
+    <pattern id="scales" width="34" height="27" patternUnits="userSpaceOnUse">
+      <path d="M-17 1 Q0 25 17 1 M17 1 Q34 25 51 1" fill="none" stroke="#c0fff0" stroke-opacity=".26" stroke-width="1.5"/>
+      <path d="M0 3 Q8 7 14 3" fill="none" stroke="#fff7d6" stroke-opacity=".2" stroke-width="1"/>
+    </pattern>
+    <clipPath id="bodyClip"><path d="M310 499 C345 425 451 382 572 390 C658 395 717 426 774 473 Q803 499 774 526 C716 574 655 604 570 610 C449 619 344 573 310 499Z"/></clipPath>
+    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="15"/>
+    </filter>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="12" result="b"/><feOffset dy="12"/><feComponentTransfer><feFuncA type="linear" slope=".35"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Deep water and shafts of light -->
+  <rect width="1024" height="1024" fill="url(#water)"/>
+  <circle cx="536" cy="490" r="420" fill="url(#halo)"/>
+  <path d="M160 0 L350 0 590 770 470 770Z" fill="#5ce8dd" opacity=".035"/>
+  <path d="M640 0 L755 0 910 660 830 660Z" fill="#ffc77a" opacity=".035"/>
+  <ellipse cx="535" cy="520" rx="370" ry="250" fill="#27c7d3" opacity=".09" filter="url(#softGlow)"/>
+  <g fill="none" stroke="#9df8ed" opacity=".18">
+    <circle cx="535" cy="500" r="330" stroke-width="1"/><circle cx="535" cy="500" r="365" stroke-width="1" stroke-dasharray="2 12"/>
+  </g>
+
+  <!-- Distant aquatic silhouettes -->
+  <g fill="none" stroke-linecap="round" opacity=".48">
+    <path d="M84 1024 Q125 875 80 772 M118 1024 Q168 884 145 820 M899 1024 Q865 880 912 760 M943 1024 Q905 904 963 850" stroke="#38b9a5" stroke-width="9"/>
+    <path d="M80 900 Q28 855 36 816 Q84 838 80 900 M112 952 Q164 919 172 879 Q120 884 112 952 M910 911 Q860 875 862 833 Q906 856 910 911 M928 966 Q980 920 979 885 Q934 904 928 966" fill="#32b7a2" stroke="#52dac1" stroke-width="3"/>
+  </g>
+  <g fill="#a4fff0" opacity=".52">
+    <circle cx="165" cy="355" r="4"/><circle cx="206" cy="310" r="2.5"/><circle cx="830" cy="316" r="4"/><circle cx="878" cy="366" r="2.5"/><circle cx="280" cy="760" r="3"/><circle cx="760" cy="760" r="3"/>
+  </g>
+  <g fill="none" stroke="#adfff5" stroke-opacity=".4" stroke-width="2">
+    <circle cx="205" cy="389" r="14"/><circle cx="205" cy="389" r="9" stroke-opacity=".25"/><circle cx="828" cy="260" r="19"/><circle cx="828" cy="260" r="13" stroke-opacity=".25"/><circle cx="750" cy="700" r="10"/>
+  </g>
+
+  <!-- Long translucent fins, swept back like silk -->
+  <g filter="url(#shadow)" stroke="#ffc2b0" stroke-opacity=".55" stroke-width="2">
+    <!-- tail -->
+    <path d="M412 476 C332 431 287 310 156 245 C197 350 207 420 272 486 C206 480 146 450 91 391 C123 516 193 559 267 548 C204 621 171 716 123 806 C247 761 336 654 421 550Z" fill="url(#fin)"/>
+    <!-- dorsal veil -->
+    <path d="M414 444 C382 399 365 328 392 265 C427 302 454 342 493 388 C544 326 606 301 676 313 C645 356 642 390 654 420Z" fill="url(#fin2)"/>
+    <!-- lower flowing fin -->
+    <path d="M410 547 C365 608 337 680 355 760 C407 707 458 675 500 600 C546 665 612 703 700 710 C660 654 654 612 665 571Z" fill="url(#fin)"/>
+    <!-- small pectoral fin -->
+    <path d="M558 531 C520 584 525 638 567 674 C601 621 621 582 615 550Z" fill="url(#fin2)"/>
+  </g>
+
+  <!-- Fine luminous fin rays -->
+  <g fill="none" stroke="url(#ray)" stroke-width="2" stroke-linecap="round" opacity=".78">
+    <path d="M412 500 Q287 414 156 245 M412 500 Q282 444 91 391 M412 500 Q285 506 123 806 M412 500 Q330 595 123 806 M412 500 Q319 420 156 245"/>
+    <path d="M420 455 Q390 355 392 265 M438 443 Q424 352 392 265 M470 425 Q464 355 493 388 M507 414 Q554 343 676 313 M545 405 Q611 346 676 313 M440 573 Q385 670 355 760 M467 585 Q428 675 355 760 M500 592 Q565 670 700 710 M535 584 Q620 652 700 710"/>
+    <path d="M578 547 Q542 604 567 674 M589 552 Q585 619 567 674 M600 554 Q618 613 567 674"/>
+  </g>
+
+  <!-- Main fish -->
+  <g filter="url(#shadow)">
+    <path d="M310 499 C345 425 451 382 572 390 C658 395 717 426 774 473 Q803 499 774 526 C716 574 655 604 570 610 C449 619 344 573 310 499Z" fill="url(#body)" stroke="#a9fff0" stroke-width="3"/>
+    <g clip-path="url(#bodyClip)">
+      <rect x="300" y="370" width="510" height="270" fill="url(#scales)" opacity=".78"/>
+      <!-- luminous jade shoulder and warm crown markings -->
+      <path d="M338 456 C380 412 427 401 467 401 C432 440 418 477 432 510 C394 497 365 484 338 456Z" fill="url(#gold)" opacity=".95"/>
+      <path d="M454 408 C492 394 532 391 568 395 C543 426 531 449 531 469 C506 443 482 425 454 408Z" fill="#b9f28a" opacity=".82"/>
+      <path d="M634 414 C681 426 718 445 758 478 C716 470 684 477 658 493 C665 460 653 436 634 414Z" fill="url(#gold)" opacity=".95"/>
+      <path d="M355 536 C404 553 435 571 469 604 C411 594 377 576 355 536Z" fill="#7af1d1" opacity=".42"/>
+      <ellipse cx="544" cy="457" rx="176" ry="54" fill="#ffffff" opacity=".08"/>
+    </g>
+    <!-- gill and mouth -->
+    <path d="M676 432 C650 461 648 527 677 555" fill="none" stroke="#183f82" stroke-width="5" opacity=".8"/>
+    <path d="M687 438 C669 466 669 518 687 542" fill="none" stroke="#a5fff0" stroke-width="2" opacity=".7"/>
+    <path d="M769 494 Q788 499 773 506" fill="none" stroke="#173b78" stroke-width="4" stroke-linecap="round"/>
+    <!-- eye: bright, alert, jewel-like -->
+    <circle cx="714" cy="463" r="18" fill="#ffe6a0"/>
+    <circle cx="718" cy="463" r="12" fill="#102c5b"/>
+    <circle cx="721" cy="459" r="5" fill="#ffffff"/>
+    <circle cx="711" cy="468" r="2.5" fill="#7ef8e5"/>
+    <!-- cheek glimmer -->
+    <path d="M695 492 Q709 485 724 490" fill="none" stroke="#d5fff0" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+  </g>
+
+  <!-- tiny bubbles and sparkle accents -->
+  <g fill="none" stroke="#d5fff3" stroke-linecap="round">
+    <path d="M321 271 l5 13 13 5-13 5-5 13-5-13-13-5 13-5Z" fill="#fff3bf" stroke="none" opacity=".9"/>
+    <path d="M801 580 l4 10 10 4-10 4-4 10-4-10-10-4 10-4Z" fill="#ffce8b" stroke="none" opacity=".8"/>
+    <path d="M238 659 l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z" fill="#aaffee" stroke="none" opacity=".9"/>
+    <circle cx="293" cy="338" r="7" stroke-width="2" opacity=".7"/><circle cx="744" cy="336" r="5" stroke-width="2" opacity=".62"/><circle cx="846" cy="621" r="8" stroke-width="2" opacity=".55"/>
+  </g>
+  <path d="M114 110 H910" stroke="#8cefe2" stroke-opacity=".18" stroke-width="1"/>
+  <text x="512" y="952" text-anchor="middle" fill="#a5e9df" fill-opacity=".58" font-family="serif" font-size="15" letter-spacing="6">PELAGIC  ·  NO. 07</text>
+</svg>
