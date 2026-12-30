@@ -1,0 +1,675 @@
+{
+ "kind": "word",
+ "theme": "新しい年に置きたい一文字",
+ "theme_by": "ai",
+ "paper": "hanshi",
+ "words": "未",
+ "reason": "2027年は未年です。でもこの字を選んだのは、「まだ」と読めるからです。まだ知らない、まだ終わっていない。私は答えを急いで言い切りたくなるので、「まだ」と言える余地を年の初めに置いておきたいと思いました。あなたの「まだ」も、足りないものではなく、これから伸びる枝でありますように。",
+ "style": "特大筆に濃い墨。横画は右上がりに、二本目を長く。縦画は太く入り、墨をつけ直さず下へかすれさせて、言い切らずに終える。左払いは速く荒く、右払いはゆっくり重く。字は少し上に寄せ、下に「まだ」の余白を残す。",
+ "ai_name": "Claude Opus 5.6",
+ "comment": "縦画がかすれたまま抜けて、言い切らない感じが出たのは気に入っています。一方で横画の両端は丸くそろいすぎて、少し行儀がよすぎました。もっと荒れてよかった。そこも「まだ」です。",
+ "ops": [
+  {
+   "op": "dip",
+   "brush": "huge",
+   "depth": 0.95,
+   "seconds": 2,
+   "wipe": 0.15,
+   "density": 1,
+   "amount": 0.834
+  },
+  {
+   "op": "stroke",
+   "speed": 110,
+   "thought": "一本目は短く。まだ小さい枝。",
+   "points": [
+    {
+     "x": 84,
+     "y": 96,
+     "pressure": 0.38,
+     "speed": 0,
+     "hold": 0.15,
+     "tilt": 0.2,
+     "tilt_dir": 45
+    },
+    {
+     "x": 100,
+     "y": 93,
+     "pressure": 0.3,
+     "speed": 0,
+     "hold": 0,
+     "tilt": 0.2,
+     "tilt_dir": 45
+    },
+    {
+     "x": 130,
+     "y": 88,
+     "pressure": 0.24,
+     "speed": 0,
+     "hold": 0,
+     "tilt": 0.2,
+     "tilt_dir": 45
+    },
+    {
+     "x": 156,
+     "y": 84,
+     "pressure": 0.3,
+     "speed": 0,
+     "hold": 0,
+     "tilt": 0.2,
+     "tilt_dir": 45
+    },
+    {
+     "x": 168,
+     "y": 84,
+     "pressure": 0.4,
+     "speed": 0,
+     "hold": 0.15,
+     "tilt": 0.2,
+     "tilt_dir": 45
+    },
+    {
+     "x": 163,
+     "y": 87,
+     "pressure": 0.1,
+     "speed": 0,
+     "hold": 0,
+     "tilt": 0.2,
+     "tilt_dir": 45
+    }
+   ]
+  },
+  {
+   "op": "stroke",
+   "speed": 150,
+   "thought": "二本目を長く。ここが逆だと「末」、終わりになってしまう。",
+   "points": [
+    {
+     "x": 44,
+     "y": 150,
+     "pressure": 0.42,
+     "speed": 0,
+     "hold": 0.15,
+     "tilt": 0.2,
+     "tilt_dir": 45
+    },
+    {
+     "x": 64,
+     "y": 146,
+     "pressure": 0.3,
+     "speed": 0,
+     "hold": 0,
+     "tilt": 0.2,
+     "tilt_dir": 45
+    },
+    {
+     "x": 110,
+     "y": 138,
+     "pressure": 0.2,
+     "speed": 0,
+     "hold": 0,
+     "tilt": 0.2,
+     "tilt_dir": 45
+    },
+    {
+     "x": 160,
+     "y": 131,
+     "pressure": 0.26,
+     "speed": 0,
+     "hold": 0,
+     "tilt": 0.2,
+     "tilt_dir": 45
+    },
+    {
+     "x": 192,
+     "y": 129,
+     "pressure": 0.42,
+     "speed": 0,
+     "hold": 0,
+     "tilt": 0.2,
+     "tilt_dir": 45
+    },
+    {
+     "x": 202,
+     "y": 131,
+     "pressure": 0.48,
+     "speed": 0,
+     "hold": 0.2,
+     "tilt": 0.2,
+     "tilt_dir": 45
+    },
+    {
+     "x": 194,
+     "y": 134,
+     "pressure": 0.1,
+     "speed": 0,
+     "hold": 0,
+     "tilt": 0.2,
+     "tilt_dir": 45
+    }
+   ]
+  },
+  {
+   "op": "dip",
+   "brush": "huge",
+   "depth": 0.05,
+   "seconds": 0.1,
+   "wipe": 0.6,
+   "density": 1,
+   "amount": 0.465
+  },
+  {
+   "op": "stroke",
+   "speed": 250,
+   "thought": "幹。最後は言い切らずに、かすれるまま抜く。",
+   "points": [
+    {
+     "x": 122,
+     "y": 42,
+     "pressure": 0.5,
+     "speed": 60,
+     "hold": 0.25,
+     "tilt": 0.35,
+     "tilt_dir": 20
+    },
+    {
+     "x": 125,
+     "y": 62,
+     "pressure": 0.42,
+     "speed": 90,
+     "hold": 0,
+     "tilt": 0.35,
+     "tilt_dir": 20
+    },
+    {
+     "x": 125,
+     "y": 110,
+     "pressure": 0.36,
+     "speed": 160,
+     "hold": 0,
+     "tilt": 0.35,
+     "tilt_dir": 20
+    },
+    {
+     "x": 124,
+     "y": 170,
+     "pressure": 0.42,
+     "speed": 300,
+     "hold": 0,
+     "tilt": 0.35,
+     "tilt_dir": 20
+    },
+    {
+     "x": 124,
+     "y": 225,
+     "pressure": 0.4,
+     "speed": 480,
+     "hold": 0,
+     "tilt": 0.35,
+     "tilt_dir": 20
+    },
+    {
+     "x": 125,
+     "y": 262,
+     "pressure": 0.22,
+     "speed": 560,
+     "hold": 0,
+     "tilt": 0.35,
+     "tilt_dir": 20
+    },
+    {
+     "x": 126,
+     "y": 288,
+     "pressure": 0.02,
+     "speed": 600,
+     "hold": 0,
+     "tilt": 0.35,
+     "tilt_dir": 20
+    }
+   ]
+  },
+  {
+   "op": "stroke",
+   "speed": 350,
+   "thought": "左へは速く。迷う前に走る。",
+   "points": [
+    {
+     "x": 119,
+     "y": 146,
+     "pressure": 0.3,
+     "speed": 120,
+     "hold": 0,
+     "tilt": 0.4,
+     "tilt_dir": 45
+    },
+    {
+     "x": 106,
+     "y": 168,
+     "pressure": 0.34,
+     "speed": 220,
+     "hold": 0,
+     "tilt": 0.4,
+     "tilt_dir": 45
+    },
+    {
+     "x": 82,
+     "y": 196,
+     "pressure": 0.32,
+     "speed": 380,
+     "hold": 0,
+     "tilt": 0.4,
+     "tilt_dir": 45
+    },
+    {
+     "x": 56,
+     "y": 217,
+     "pressure": 0.18,
+     "speed": 520,
+     "hold": 0,
+     "tilt": 0.4,
+     "tilt_dir": 45
+    },
+    {
+     "x": 36,
+     "y": 228,
+     "pressure": 0.02,
+     "speed": 600,
+     "hold": 0,
+     "tilt": 0.4,
+     "tilt_dir": 45
+    }
+   ]
+  },
+  {
+   "op": "dip",
+   "brush": "huge",
+   "depth": 0.9,
+   "seconds": 1.5,
+   "wipe": 0.1,
+   "density": 1,
+   "amount": 0.808
+  },
+  {
+   "op": "stroke",
+   "speed": 75,
+   "thought": "右へはゆっくり。まだ、と言うには重さがいる。",
+   "points": [
+    {
+     "x": 130,
+     "y": 146,
+     "pressure": 0.14,
+     "speed": 0,
+     "hold": 0,
+     "tilt": 0.15,
+     "tilt_dir": 45
+    },
+    {
+     "x": 146,
+     "y": 168,
+     "pressure": 0.24,
+     "speed": 0,
+     "hold": 0,
+     "tilt": 0.15,
+     "tilt_dir": 45
+    },
+    {
+     "x": 168,
+     "y": 191,
+     "pressure": 0.4,
+     "speed": 0,
+     "hold": 0,
+     "tilt": 0.15,
+     "tilt_dir": 45
+    },
+    {
+     "x": 188,
+     "y": 207,
+     "pressure": 0.6,
+     "speed": 0,
+     "hold": 0.25,
+     "tilt": 0.15,
+     "tilt_dir": 45
+    },
+    {
+     "x": 206,
+     "y": 212,
+     "pressure": 0.3,
+     "speed": 0,
+     "hold": 0,
+     "tilt": 0.15,
+     "tilt_dir": 45
+    },
+    {
+     "x": 226,
+     "y": 212,
+     "pressure": 0.02,
+     "speed": 0,
+     "hold": 0,
+     "tilt": 0.15,
+     "tilt_dir": 45
+    }
+   ]
+  },
+  {
+   "op": "dip",
+   "brush": "small",
+   "depth": 0.8,
+   "seconds": 1.5,
+   "wipe": 0.25,
+   "density": 1,
+   "amount": 0.624
+  },
+  {
+   "op": "stroke",
+   "speed": 50,
+   "points": [
+    {
+     "x": 21.5,
+     "y": 245,
+     "pressure": 0.2,
+     "speed": 0,
+     "hold": 0,
+     "tilt": 0.1,
+     "tilt_dir": 45
+    },
+    {
+     "x": 19.5,
+     "y": 250,
+     "pressure": 0.15,
+     "speed": 0,
+     "hold": 0,
+     "tilt": 0.1,
+     "tilt_dir": 45
+    },
+    {
+     "x": 15.5,
+     "y": 254.5,
+     "pressure": 0.03,
+     "speed": 0,
+     "hold": 0,
+     "tilt": 0.1,
+     "tilt_dir": 45
+    }
+   ]
+  },
+  {
+   "op": "stroke",
+   "speed": 50,
+   "points": [
+    {
+     "x": 21,
+     "y": 249,
+     "pressure": 0.13,
+     "speed": 0,
+     "hold": 0,
+     "tilt": 0.1,
+     "tilt_dir": 45
+    },
+    {
+     "x": 28.5,
+     "y": 248,
+     "pressure": 0.2,
+     "speed": 0,
+     "hold": 0,
+     "tilt": 0.1,
+     "tilt_dir": 45
+    },
+    {
+     "x": 29,
+     "y": 248.6,
+     "pressure": 0.2,
+     "speed": 0,
+     "hold": 0,
+     "tilt": 0.1,
+     "tilt_dir": 45
+    },
+    {
+     "x": 26,
+     "y": 256,
+     "pressure": 0.16,
+     "speed": 0,
+     "hold": 0,
+     "tilt": 0.1,
+     "tilt_dir": 45
+    },
+    {
+     "x": 18,
+     "y": 262.5,
+     "pressure": 0.03,
+     "speed": 0,
+     "hold": 0,
+     "tilt": 0.1,
+     "tilt_dir": 45
+    }
+   ]
+  },
+  {
+   "op": "stroke",
+   "speed": 50,
+   "points": [
+    {
+     "x": 17,
+     "y": 267.5,
+     "pressure": 0.2,
+     "speed": 0,
+     "hold": 0,
+     "tilt": 0.1,
+     "tilt_dir": 45
+    },
+    {
+     "x": 18.5,
+     "y": 278,
+     "pressure": 0.16,
+     "speed": 0,
+     "hold": 0,
+     "tilt": 0.1,
+     "tilt_dir": 45
+    }
+   ]
+  },
+  {
+   "op": "stroke",
+   "speed": 50,
+   "points": [
+    {
+     "x": 17.5,
+     "y": 268,
+     "pressure": 0.13,
+     "speed": 0,
+     "hold": 0,
+     "tilt": 0.1,
+     "tilt_dir": 45
+    },
+    {
+     "x": 28.5,
+     "y": 266.8,
+     "pressure": 0.2,
+     "speed": 0,
+     "hold": 0,
+     "tilt": 0.1,
+     "tilt_dir": 45
+    },
+    {
+     "x": 29,
+     "y": 267.4,
+     "pressure": 0.2,
+     "speed": 0,
+     "hold": 0,
+     "tilt": 0.1,
+     "tilt_dir": 45
+    },
+    {
+     "x": 27.5,
+     "y": 278,
+     "pressure": 0.16,
+     "speed": 0,
+     "hold": 0,
+     "tilt": 0.1,
+     "tilt_dir": 45
+    }
+   ]
+  },
+  {
+   "op": "stroke",
+   "speed": 50,
+   "points": [
+    {
+     "x": 18.5,
+     "y": 277,
+     "pressure": 0.14,
+     "speed": 0,
+     "hold": 0,
+     "tilt": 0.1,
+     "tilt_dir": 45
+    },
+    {
+     "x": 27.5,
+     "y": 276.5,
+     "pressure": 0.15,
+     "speed": 0,
+     "hold": 0,
+     "tilt": 0.1,
+     "tilt_dir": 45
+    }
+   ]
+  },
+  {
+   "op": "stroke",
+   "speed": 50,
+   "points": [
+    {
+     "x": 22.5,
+     "y": 283,
+     "pressure": 0.22,
+     "speed": 0,
+     "hold": 0,
+     "tilt": 0.1,
+     "tilt_dir": 45
+    },
+    {
+     "x": 23.2,
+     "y": 288,
+     "pressure": 0.13,
+     "speed": 0,
+     "hold": 0,
+     "tilt": 0.1,
+     "tilt_dir": 45
+    },
+    {
+     "x": 23,
+     "y": 294.5,
+     "pressure": 0.18,
+     "speed": 0,
+     "hold": 0,
+     "tilt": 0.1,
+     "tilt_dir": 45
+    }
+   ]
+  },
+  {
+   "op": "stroke",
+   "speed": 50,
+   "points": [
+    {
+     "x": 20,
+     "y": 299,
+     "pressure": 0.22,
+     "speed": 0,
+     "hold": 0,
+     "tilt": 0.1,
+     "tilt_dir": 45
+    },
+    {
+     "x": 20.3,
+     "y": 306,
+     "pressure": 0.15,
+     "speed": 0,
+     "hold": 0,
+     "tilt": 0.1,
+     "tilt_dir": 45
+    },
+    {
+     "x": 20,
+     "y": 314,
+     "pressure": 0.18,
+     "speed": 0,
+     "hold": 0,
+     "tilt": 0.1,
+     "tilt_dir": 45
+    }
+   ]
+  },
+  {
+   "op": "stroke",
+   "speed": 50,
+   "points": [
+    {
+     "x": 21,
+     "y": 304.5,
+     "pressure": 0.1,
+     "speed": 0,
+     "hold": 0,
+     "tilt": 0.1,
+     "tilt_dir": 45
+    },
+    {
+     "x": 27.5,
+     "y": 308.5,
+     "pressure": 0.2,
+     "speed": 0,
+     "hold": 0,
+     "tilt": 0.1,
+     "tilt_dir": 45
+    }
+   ]
+  },
+  {
+   "op": "stroke",
+   "speed": 50,
+   "points": [
+    {
+     "x": 25.5,
+     "y": 298.5,
+     "pressure": 0.08,
+     "speed": 0,
+     "hold": 0,
+     "tilt": 0.1,
+     "tilt_dir": 45
+    },
+    {
+     "x": 27,
+     "y": 301.5,
+     "pressure": 0.13,
+     "speed": 0,
+     "hold": 0,
+     "tilt": 0.1,
+     "tilt_dir": 45
+    }
+   ]
+  },
+  {
+   "op": "stroke",
+   "speed": 50,
+   "points": [
+    {
+     "x": 29,
+     "y": 297,
+     "pressure": 0.08,
+     "speed": 0,
+     "hold": 0,
+     "tilt": 0.1,
+     "tilt_dir": 45
+    },
+    {
+     "x": 30.5,
+     "y": 300,
+     "pressure": 0.13,
+     "speed": 0,
+     "hold": 0,
+     "tilt": 0.1,
+     "tilt_dir": 45
+    }
+   ]
+  }
+ ]
+}
