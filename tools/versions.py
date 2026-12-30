@@ -123,6 +123,16 @@ TABLES = {
   ('Whisper small（字幕の時刻）', 'faster-whisper。バージョンは記録なし', '精度 int8、CPU', L4, '2026年12月29日'),
   cl('台本・映像・プログラム', '2026年12月29日〜30日'),
   koyori('2026年12月30日'), whisper('2026年12月30日'), jtalk('2026年12月30日'), BGM, STAND])],
+ 'sakana-ai': [('', [
+  ('Fugu Max v2（比べたAI）', 'fugu-max-v2.0', 'effort high。サカナAIの API', NET, '2026年12月28日'),
+  ('Kimi K3.1 Pro（比べたAI）', 'kimi-k3.1-pro', 'effort high。OpenCode Go 経由', NET, '2026年12月28日'),
+  ('GLM-5.4（比べたAI）', 'glm-5.4', 'effort high。OpenCode Go 経由', NET, '2026年12月28日'),
+  ('DeepSeek V4 Pro（比べたAI）', 'deepseek-v4-pro', 'effort high。OpenCode Go 経由', NET, '2026年12月28日'),
+  ('Pi（AIを動かすツール）', '0.85.1', '4つとも同じ。スキルと拡張はなし', 'PC（Mac）', '2026年12月28日'),
+  ('Playwright、Chromium（画面での確認）', 'Playwright 1.57.0、Chromium 143.0.7499.4', '520×520で録画（アニメーション）', 'PC（Mac）', '2026年12月28日'),
+  ('Claude Opus 5.5（試しの実行と採点、調査、台本の案1、概要欄）', 'claude-opus-5-5。Claude Code のバージョンは記録なし', NOREC, NET, '2026年12月25日〜30日'),
+  cl('台本の仕上げ・映像・プログラム・記事', '2026年12月29日〜30日'),
+  koyori('2026年12月29日〜30日'), whisper('2026年12月29日〜30日'), jtalk('2026年12月29日〜30日'), BGM, STAND])],
 }
 HEAD = ('使った物', '細かいバージョン', '設定', '実行環境', '使った日')
 

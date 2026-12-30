@@ -9,6 +9,7 @@ import blender_vs_code as BV
 import character_motion as CM
 import lean_proof as LP
 import brainrot as BR
+import sakana_ai as SA
 import versions as VR
 HERE = os.path.dirname(os.path.abspath(__file__)); DOCS = os.path.join(HERE, '..', 'docs')
 MV = 'https://unpkg.com/@google/model-viewer@4.0.0/dist/model-viewer.min.js'
@@ -134,6 +135,8 @@ def explainer_page():
                    video('pU99numyI24', title), secs, ('AIに直しを頼む前に、何の話かを2文で書かせて確かめる方法。頼み方の文、会議の資料で試した全文、解説動画の作り方のスキルの写し。', 'AIに直しを頼む前に、何の話かを2文で書かせて確かめる方法と、試した例の全文'), '<script>' + script.strip())
 # 一覧。(公開日時, 更新日, リンク先, 画像, 題名, 説明)。並びは公開の新しい順
 LIST = [
+    ('2026-12-30T12:00', '2026-12-30', 'sakana-ai/', 'sakana-ai/thumb.jpg', SA.TITLE,
+     'サカナAIの Fugu Max v2 と、同じ価格帯のAI 3つに、同じ4つの仕事を頼みました。32本の結果と費用、プロンプトの全文、AIが作ったページと魚の絵を置いています。'),
     ('2026-12-30T02:21', '2026-12-30', 'brainrot/', 'brainrot/thumb.jpg', BR.TITLE,
      '絵1枚から、歌うブレインロット動画を Google Colab で作りました。上から順に実行できるノートブック、プロンプトの全文、かかった時間、失敗の例を置いています。'),
     ('2026-12-29T00:16', '2026-12-29', 'lean-proof/', 'lean-proof/thumb.jpg', LP.TITLE,
@@ -227,6 +230,10 @@ os.makedirs(os.path.join(DOCS, 'brainrot'), exist_ok=True)
 open(os.path.join(DOCS, 'brainrot', 'index.html'), 'w', encoding='utf-8').write(article('brainrot', '', '2026-12-30', '2026-12-30', BR.TITLE, BR.LEAD,
     video(BR.VIDEO, BR.TITLE) if BR.PUBLIC else '<img class="video" src="thumb.jpg" alt=""><p class="note">動画は公開後に、ここに置きます。</p>', BR.S,
     ('絵1枚から歌うイタリアンブレインロット風の動画を、Google Colab の L4 GPU で作る手順。FLUX.2 klein 4B のプロンプト、目の大きさを決める下絵、マスクでのはめ込み、Kokoro と faster-whisper の字幕、Wan2.2 TI2V-5B と LTX-2.5 蒸留モデルの比較、かかった時間を載せている。', '絵1枚から、歌うブレインロット動画を作る手順。Colab のノートブック、プロンプト、かかった時間')))
+os.makedirs(os.path.join(DOCS, 'sakana-ai'), exist_ok=True)
+open(os.path.join(DOCS, 'sakana-ai', 'index.html'), 'w', encoding='utf-8').write(article('sakana-ai', '', '2026-12-30', '2026-12-30', SA.TITLE, SA.LEAD,
+    video(SA.VIDEO, SA.TITLE) if SA.PUBLIC else '<img class="video" src="thumb.jpg" alt=""><p class="note">動画は公開後に、ここに置きます。</p>', SA.S,
+    ('サカナAIの Fugu Max v2 を、Kimi K3.1 Pro・GLM-5.4・DeepSeek V4 Pro と比べた記録。attrs と Chart.js の修正、気象庁のデータのまとめ、SVG の魚の絵の4つの仕事を2回ずつ、Pi で動かした結果・時間・費用・プロンプト・採点のしかた・Pi に Fugu を載せる設定を載せている。', 'サカナAIの Fugu Max v2 と、同じ価格帯のAI 3つを、4つの仕事で比べた結果・費用・プロンプト')))
 open(os.path.join(DOCS, 'explainer-video', 'index.html'), 'w', encoding='utf-8').write(explainer_page())
 open(os.path.join(DOCS, 'index.html'), 'w', encoding='utf-8').write(index())
 open(os.path.join(DOCS, '.nojekyll'), 'w').write('')
