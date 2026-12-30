@@ -5,7 +5,7 @@ from voice import table, a
 TITLE = '日本のAI、今どうなってる？　話題のサカナAIを調べて使ってみた'
 LEAD = 'サカナAIの Fugu Max v2 と、同じ価格帯のAI 3つに、同じ4つの仕事を頼みました。32本の結果と費用、プロンプトの全文、AIが作ったページと魚の絵、採点のしかたを置いています。'
 VIDEO = '7-4QsbXXS0U'
-PUBLIC = False   # 動画を公開したら True にする
+PUBLIC = True
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'sakana-ai')
 GH = 'https://github.com/migiwa-ya/besuko/blob/main/sakana-ai/'
 TREE = 'https://github.com/migiwa-ya/besuko/tree/main/sakana-ai'
