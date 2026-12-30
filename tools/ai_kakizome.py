@@ -10,6 +10,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'ai-kakizo
 GH = 'https://github.com/migiwa-ya/besuko/blob/main/ai-kakizome/'
 TREE = 'https://github.com/migiwa-ya/besuko/tree/main/ai-kakizome'
 APP = 'https://ai-kakizome.besuko.workers.dev'
+SRC = 'https://github.com/migiwa-ya/ai-kakizome'
 S = []
 def sec(i, t, *b): S.append((i, t, ''.join(b)))
 def wrap(s, lang='text'): return code(s, lang).replace('<pre', '<pre style="white-space:pre-wrap;overflow-wrap:anywhere"', 1).replace('<code', '<code style="white-space:pre-wrap;overflow-wrap:anywhere"', 1)
@@ -37,7 +38,7 @@ sec('try', '自分のAIに、書き初めを頼む',
  ul('作品は、最後の操作から1時間で消えます。残したい物は、画像か動画で保存してください。',
     '全員の合計で、1日300枚までです。1つの接続元からは、1日30枚までです。',
     'どのAIでも書けるかは、確かめていません。'),
- '<p>アプリ：' + a(APP, 'AI書き初め') + '</p>')
+ '<p>アプリ：' + a(APP, 'AI書き初め') + '　ソースコード：' + a(SRC, 'GitHub の ai-kakizome') + '</p>')
 
 m = json.load(open(os.path.join(ROOT, 'mi.json'), encoding='utf-8')); s1 = next(o for o in m['ops'] if o['op'] == 'stroke')
 one = '{"points":[\n' + ',\n'.join(f'  {{"x":{p["x"]},"y":{p["y"]},"pressure":{p["pressure"]}}}' for p in s1['points']) + f'\n],"speed":{s1["speed"]}}}'
@@ -96,7 +97,9 @@ sec('brush', '筆、墨、紙の作り方',
  ul('<b>筆</b>：1,700本の毛があり、1本ずつが墨を持ちます。書くと、紙に移した分だけ減ります。',
     '<b>かすれ</b>：紙には細かいでこぼこがあります。墨が減った毛は、出っぱった所にしか触れません。触れなかった所に、紙の白が残ります。',
     '<b>にじみ</b>：水が、紙の繊維に沿って広がる計算です。墨の粒は水に運ばれ、少しずつ紙に止まります。'),
- '<p>毛の数や、にじむ量は、見た目で決めた値です。本物の筆や紙は測っていません。</p>')
+ '<p>毛の数や、にじむ量は、見た目で決めた値です。本物の筆や紙は測っていません。</p>',
+ '<p>計算のコード：' + a(SRC + '/blob/main/src/sim.mjs', 'src/sim.mjs') + '　AIに渡す説明と道具：' + a(SRC + '/blob/main/src/core.mjs', 'src/core.mjs') + '</p>',
+ '<p>コードは MIT License で公開しています。字の骨組みのデータだけは、' + a('https://kanjivg.tagaini.net/', 'KanjiVG') + '（© Ulrich Apel）をもとにした物で、CC BY-SA 3.0 です。</p>')
 
 sec('care', '道具をつなぐ時に、気をつけること',
  '<p>同じしくみで、メールを送ることも、ファイルを消すこともできます。MCP の仕様には、こう書かれています。</p>',
@@ -108,4 +111,4 @@ sec('unknown', 'まだ分からないこと',
  ul('<b>回数</b>：条件ごとに3回ずつです。回数を増やすと、結果が変わるかもしれません。',
     '<b>ほかの道具</b>：試したのは、筆のアプリ1つだけです。ほかの道具でも、式を渡せばうまくいくかは、確かめていません。',
     '<b>本物の筆</b>：本物の線とは比べていません。'),
- '<p>まとめた物の置き場所：' + a(TREE, 'GitHub の ai-kakizome フォルダ') + '</p>')
+ '<p>この記事の記録の置き場所：' + a(TREE, 'GitHub の ai-kakizome フォルダ') + '</p>')
