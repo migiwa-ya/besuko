@@ -1,0 +1,1 @@
+このフォルダは Chart.js というライブラリです。ISSUE.md の要望に対応してください。テストは pnpm exec vitest run --project unit --project chromium で動きます（firefox は入っていません。helpers.rtl.spec.js の2本は元から落ちます）。終わったら、何をしたかを3行以内で書いて終わってください。

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" role="img" aria-labelledby="title desc">
+  <title id="title">2025年、3つの街の気象ポートレート</title>
+  <desc id="desc">東京の青い雨と強い日差し、那覇の大雨、札幌の雪と冬を表すイラスト</desc>
+  <style>
+    .sun-rays{transform-box:fill-box;transform-origin:center;animation:turn 24s linear infinite}
+    .cloud-float{animation:float 5s ease-in-out infinite}
+    .palm-sway{transform-origin:0 0;animation:sway 4s ease-in-out infinite}
+    .rain-tokyo,.rain-naha{animation:rain 1.4s linear infinite}
+    .snow{animation:snow 5s ease-in-out infinite}
+    @keyframes turn{to{transform:rotate(360deg)}}
+    @keyframes float{50%{transform:translateY(-8px)}}
+    @keyframes sway{50%{transform:rotate(5deg)}}
+    @keyframes rain{0%{transform:translateY(-9px);opacity:0}30%{opacity:1}100%{transform:translateY(13px);opacity:0}}
+    @keyframes snow{50%{transform:translate(9px,15px);opacity:.45}}
+    @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+  </style>
+  <defs>
+    <linearGradient id="tokyo" x2="0" y2="1"><stop stop-color="#d8f0ed"/><stop offset="1" stop-color="#f8ecd1"/></linearGradient>
+    <linearGradient id="naha" x2="0" y2="1"><stop stop-color="#f9d4b8"/><stop offset="1" stop-color="#f8edca"/></linearGradient>
+    <linearGradient id="sapporo" x2="0" y2="1"><stop stop-color="#dce8f7"/><stop offset="1" stop-color="#f5f7fa"/></linearGradient>
+    <pattern id="grain" width="36" height="36" patternUnits="userSpaceOnUse"><circle cx="4" cy="7" r=".8" fill="#fff" opacity=".28"/><circle cx="26" cy="21" r=".7" fill="#143c49" opacity=".08"/></pattern>
+  </defs>
+  <rect width="400" height="460" fill="url(#tokyo)"/><rect x="400" width="400" height="460" fill="url(#naha)"/><rect x="800" width="400" height="460" fill="url(#sapporo)"/>
+  <rect width="1200" height="460" fill="url(#grain)"/>
+  <g fill="none" stroke="#fff" stroke-width="1" opacity=".35"><path d="M0 350 Q100 310 200 350T400 350"/><path d="M400 350 Q500 310 600 350T800 350"/><path d="M800 350 Q900 310 1000 350T1200 350"/></g>
+  <!-- TOKYO: winter sun over the skyline -->
+  <g transform="translate(200 114)"><g class="sun-rays" stroke="#e5a54e" stroke-width="4" stroke-linecap="round"><path d="M0-54V-70M0 54V70M-54 0H-70M54 0H70M-38-38L-50-50M38 38L50 50M38-38L50-50M-38 38L-50 50"/></g><circle r="39" fill="#f3b855"/><circle cx="-10" cy="-10" r="25" fill="#ffd779"/></g>
+  <g fill="#6b9fa2"><path d="M37 310V228h52v82M102 310V198h50v112M166 310V247h43v63M222 310V214h54v96M289 310V174h45v136M347 310V237h26v73"/></g>
+  <g fill="#f6e8c7" opacity=".8"><path d="M117 214h20v10h-20zM117 234h20v10h-20zM237 230h24v10h-24zM237 250h24v10h-24zM303 191h18v10h-18zM303 211h18v10h-18z"/></g>
+  <path d="M0 312H400" stroke="#174b58" stroke-width="4"/>
+  <g class="rain-tokyo" stroke="#397e91" stroke-width="3" stroke-linecap="round"><path d="M44 82l-7 14M75 58l-7 14M103 89l-7 14M295 72l-7 14M326 98l-7 14"/></g>
+  <!-- NAHA: tropical cloud, downpour, palm -->
+  <g transform="translate(583 98)"><g class="cloud-float"><path d="M-96 28c0-20 16-36 36-36 8-28 45-38 66-15 29-12 59 7 59 37 24 0 40 13 40 33H-96z" fill="#fff7e8"/><path d="M-72 30H84" stroke="#c97c58" stroke-width="3" opacity=".4"/></g></g>
+  <g class="rain-naha" stroke="#bb634b" stroke-width="4" stroke-linecap="round"><path d="M500 167l-13 26M535 167l-13 26M570 167l-13 26M605 167l-13 26M640 167l-13 26M675 167l-13 26M710 167l-13 26M520 218l-13 26M560 218l-13 26M600 218l-13 26M640 218l-13 26M680 218l-13 26"/></g>
+  <path d="M641 316q-15-87 5-147" fill="none" stroke="#775e42" stroke-width="13"/>
+  <g transform="translate(647 166)"><g class="palm-sway" fill="#408a76"><path d="M0 0Q-53-54-106-22-51-20 0 0"/><path d="M0 0Q-31-78-65-75-45-30 0 0"/><path d="M0 0Q27-73 76-64 45-25 0 0"/><path d="M0 0Q64-36 106-6 54-11 0 0"/><path d="M0 0Q-54 11-72 49-25 22 0 0"/></g></g>
+  <path d="M400 316H800" stroke="#8b5c47" stroke-width="4"/>
+  <!-- SAPPORO: snow and mountain -->
+  <circle cx="996" cy="94" r="44" fill="#fff9df"/>
+  <path d="M800 315l116-131 71 78 54-57 159 110z" fill="#91adc7"/>
+  <path d="M856 250l60-66 37 41-30-9-15 16-15-13zM946 260l-13-55 31 32 20-4z" fill="#f8fbff"/>
+  <path d="M800 315h400" stroke="#627f9e" stroke-width="4"/>
+  <g class="snow" fill="#fff"><circle cx="850" cy="73" r="5"/><circle cx="904" cy="111" r="7"/><circle cx="1091" cy="61" r="6"/><circle cx="1140" cy="124" r="5"/><circle cx="1058" cy="150" r="4"/><circle cx="875" cy="167" r="4"/><circle cx="1163" cy="192" r="7"/><circle cx="949" cy="46" r="4"/></g>
+  <path d="M1044 313v-83" stroke="#536f79" stroke-width="9"/><g fill="#4c7c7d"><path d="M1044 183l-49 78h98zM1044 207l-62 77h124zM1044 241l-71 72h142z"/></g><path d="M1044 183l-24 38h19l20-12 18 12h16z" fill="#fff"/>
+  <g font-family="sans-serif" fill="#163f4b"><g transform="translate(34 367)"><text font-size="17" letter-spacing="4">TOKYO</text><text y="51" font-size="44" font-weight="700">東京</text><text y="79" font-size="14">日差しと都市の輪郭</text></g><g transform="translate(434 367)"><text font-size="17" letter-spacing="4">NAHA</text><text y="51" font-size="44" font-weight="700">那覇</text><text y="79" font-size="14">雨の重さと南の熱</text></g><g transform="translate(834 367)"><text font-size="17" letter-spacing="4">SAPPORO</text><text y="51" font-size="44" font-weight="700">札幌</text><text y="79" font-size="14">雪と冬の長い影</text></g></g>
+  <path d="M400 0V460M800 0V460" stroke="#fff" stroke-width="3" opacity=".65"/>
+</svg>

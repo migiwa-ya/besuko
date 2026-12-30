@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="500" viewBox="0 0 700 500" font-family="'Helvetica Neue', Arial, sans-serif" role="img" aria-label="3都市の年間比較グラフ">
+  <rect x="0" y="0" width="700" height="500" rx="14" fill="#ffffff"/>
+  <text x="350" y="40" text-anchor="middle" font-size="23" font-weight="700" fill="#1d3557">3都市の1年を比べる（2025年）</text>
+  <text x="350" y="62" text-anchor="middle" font-size="12.5" fill="#6b7280">棒の長さは各項目内の最大値を100%とした相対値</text>
+
+  <!-- legend -->
+  <rect x="436" y="76" width="14" height="14" rx="3" fill="#e63946"/>
+  <text x="456" y="88" font-size="14" fill="#333333">東京</text>
+  <rect x="510" y="76" width="14" height="14" rx="3" fill="#f4a261"/>
+  <text x="530" y="88" font-size="14" fill="#333333">那覇</text>
+  <rect x="584" y="76" width="14" height="14" rx="3" fill="#457b9d"/>
+  <text x="604" y="88" font-size="14" fill="#333333">札幌</text>
+
+  <!-- group 1: precipitation -->
+  <text x="165" y="147" text-anchor="end" font-size="13" font-weight="600" fill="#1d3557">年間降水量 (mm)</text>
+  <rect x="180" y="100" width="380" height="26" rx="4" fill="#eef2f7"/>
+  <rect x="180" y="100" width="202.3" height="26" rx="4" fill="#e63946"/>
+  <text x="391" y="118" font-size="13" font-weight="600" fill="#c1121f">1152.5</text>
+
+  <rect x="180" y="134" width="380" height="26" rx="4" fill="#eef2f7"/>
+  <rect x="180" y="134" width="380.0" height="26" rx="4" fill="#f4a261"/>
+  <text x="568" y="152" font-size="13" font-weight="600" fill="#b45309">2165.0</text>
+
+  <rect x="180" y="168" width="380" height="26" rx="4" fill="#eef2f7"/>
+  <rect x="180" y="168" width="199.3" height="26" rx="4" fill="#457b9d"/>
+  <text x="388" y="186" font-size="13" font-weight="600" fill="#1d4e89">1135.5</text>
+
+  <!-- group 2: sunshine -->
+  <text x="165" y="283" text-anchor="end" font-size="13" font-weight="600" fill="#1d3557">年間日照時間 (h)</text>
+  <rect x="180" y="236" width="380" height="26" rx="4" fill="#eef2f7"/>
+  <rect x="180" y="236" width="380.0" height="26" rx="4" fill="#e63946"/>
+  <text x="568" y="254" font-size="13" font-weight="600" fill="#c1121f">2133.6</text>
+
+  <rect x="180" y="270" width="380" height="26" rx="4" fill="#eef2f7"/>
+  <rect x="180" y="270" width="330.3" height="26" rx="4" fill="#f4a261"/>
+  <text x="518" y="288" font-size="13" font-weight="600" fill="#b45309">1854.4</text>
+
+  <rect x="180" y="304" width="380" height="26" rx="4" fill="#eef2f7"/>
+  <rect x="180" y="304" width="325.3" height="26" rx="4" fill="#457b9d"/>
+  <text x="513" y="322" font-size="13" font-weight="600" fill="#1d4e89">1826.3</text>
+
+  <!-- group 3: mean temperature -->
+  <text x="165" y="419" text-anchor="end" font-size="13" font-weight="600" fill="#1d3557">年平均気温 (℃)</text>
+  <rect x="180" y="372" width="380" height="26" rx="4" fill="#eef2f7"/>
+  <rect x="180" y="372" width="276.2" height="26" rx="4" fill="#e63946"/>
+  <text x="464" y="390" font-size="13" font-weight="600" fill="#c1121f">17.3</text>
+
+  <rect x="180" y="406" width="380" height="26" rx="4" fill="#eef2f7"/>
+  <rect x="180" y="406" width="380.0" height="26" rx="4" fill="#f4a261"/>
+  <text x="568" y="424" font-size="13" font-weight="600" fill="#b45309">23.8</text>
+
+  <rect x="180" y="440" width="380" height="26" rx="4" fill="#eef2f7"/>
+  <rect x="180" y="440" width="175.6" height="26" rx="4" fill="#457b9d"/>
+  <text x="364" y="458" font-size="13" font-weight="600" fill="#1d4e89">11.0</text>
+
+  <text x="350" y="492" text-anchor="middle" font-size="11" fill="#9ca3af">出典：気象庁 weather2025.csv より集計</text>
+</svg>

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="ocean" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#071932"/><stop offset=".48" stop-color="#0b3650"/><stop offset="1" stop-color="#061527"/>
+    </linearGradient>
+    <radialGradient id="halo"><stop stop-color="#41e5d0" stop-opacity=".35"/><stop offset="1" stop-color="#22b8c4" stop-opacity="0"/></radialGradient>
+    <linearGradient id="body" x1=".15" y1=".2" x2=".85" y2=".85">
+      <stop stop-color="#fff2c2"/><stop offset=".27" stop-color="#ffd47a"/><stop offset=".58" stop-color="#ff9d64"/><stop offset=".82" stop-color="#f36d70"/><stop offset="1" stop-color="#b94e89"/>
+    </linearGradient>
+    <linearGradient id="fin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0b0"/><stop offset=".45" stop-color="#ff9d72"/><stop offset="1" stop-color="#d94f8c"/></linearGradient>
+    <linearGradient id="tail" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#54e4d0"/><stop offset=".55" stop-color="#f4d18b"/><stop offset="1" stop-color="#f26c83"/></linearGradient>
+    <linearGradient id="belly" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff4d4" stop-opacity="0"/><stop offset="1" stop-color="#fff1cf" stop-opacity=".9"/></linearGradient>
+    <radialGradient id="eye"><stop stop-color="#fff8c7"/><stop offset=".24" stop-color="#f5c660"/><stop offset=".28" stop-color="#14243b"/><stop offset=".82" stop-color="#06111f"/><stop offset="1" stop-color="#54f1df"/></radialGradient>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="22"/></filter>
+    <clipPath id="fishClip"><path d="M250 465 C322 378 432 337 558 357 C665 374 761 414 819 477 Q841 500 819 526 C754 597 654 634 548 642 C419 652 321 605 250 541 C225 520 225 490 250 465Z"/></clipPath>
+    <pattern id="scales" width="48" height="42" patternUnits="userSpaceOnUse">
+      <path d="M-24 1 Q0 41 24 1 M24 1 Q48 41 72 1" fill="none" stroke="#fff8d8" stroke-opacity=".31" stroke-width="2"/>
+      <path d="M0 4 Q11 15 21 4" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Midnight water and a pool of living light -->
+  <rect width="1024" height="1024" fill="url(#ocean)"/>
+  <circle cx="522" cy="476" r="410" fill="url(#halo)"/>
+  <ellipse cx="525" cy="525" rx="390" ry="250" fill="#22d9c9" opacity=".08" filter="url(#soft)"/>
+  <g opacity=".16" fill="#75e9df">
+    <path d="M90 0h65l245 402-30 7z"/><path d="M250 0h34l196 376-22 6z"/><path d="M770 0h28L628 380l-23-5z"/><path d="M925 0h48L665 410l-25-9z"/>
+  </g>
+  <g fill="#c5fff0" opacity=".65">
+    <circle cx="186" cy="213" r="2"/><circle cx="277" cy="164" r="3"/><circle cx="828" cy="238" r="2"/><circle cx="719" cy="147" r="2"/><circle cx="904" cy="380" r="3"/><circle cx="119" cy="415" r="2"/><circle cx="337" cy="286" r="2"/><circle cx="683" cy="275" r="3"/>
+  </g>
+
+  <!-- Floating bubbles -->
+  <g fill="none" stroke="#b5fff1" stroke-width="3" opacity=".56">
+    <circle cx="190" cy="319" r="21"/><circle cx="192" cy="318" r="11" stroke-width="2" opacity=".55"/><circle cx="808" cy="310" r="13"/><circle cx="839" cy="352" r="7"/><circle cx="271" cy="689" r="12"/><circle cx="296" cy="721" r="6"/><circle cx="759" cy="700" r="19"/><circle cx="756" cy="698" r="9" stroke-width="2" opacity=".5"/>
+  </g>
+  <g fill="#efffd0" opacity=".8"><circle cx="184" cy="311" r="4"/><circle cx="804" cy="306" r="3"/><circle cx="754" cy="693" r="4"/></g>
+
+  <!-- Flowing fins and forked tail -->
+  <g stroke="#ffe8ae" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M289 482 C229 424 171 363 112 346 C135 401 143 448 174 496 C139 548 124 601 105 666 C178 631 244 586 302 535Z" fill="url(#tail)"/>
+    <path d="M284 471 C252 429 202 390 153 370 M276 485 C233 465 197 455 163 451 M273 501 C228 519 186 559 143 616 M285 519 C245 552 219 575 187 600" fill="none" stroke-opacity=".7" stroke-width="3"/>
+    <path d="M389 388 C407 334 435 276 468 239 C480 293 505 323 540 354 C574 315 617 290 662 282 C649 327 650 363 669 388 C590 358 489 357 389 388Z" fill="url(#fin)"/>
+    <path d="M424 367 Q439 308 464 266 M465 355 Q484 311 501 316 M514 352 Q554 316 611 301 M581 360 Q620 337 647 307" fill="none" stroke-opacity=".65" stroke-width="3"/>
+    <path d="M491 625 C505 685 526 733 573 780 C581 723 610 677 664 624 C606 645 548 648 491 625Z" fill="url(#fin)"/>
+    <path d="M523 649 Q535 704 560 748 M551 651 Q567 699 578 722 M590 647 Q610 678 627 685" fill="none" stroke-opacity=".65" stroke-width="3"/>
+    <path d="M564 526 C592 566 606 602 603 645 C556 625 523 595 506 552Z" fill="url(#fin)"/>
+    <path d="M544 547 Q562 583 587 615 M561 542 Q585 566 594 586" fill="none" stroke-opacity=".65" stroke-width="3"/>
+  </g>
+
+  <!-- Body -->
+  <path d="M250 465 C322 378 432 337 558 357 C665 374 761 414 819 477 Q841 500 819 526 C754 597 654 634 548 642 C419 652 321 605 250 541 C225 520 225 490 250 465Z" fill="url(#body)" stroke="#fff0c5" stroke-width="7"/>
+  <g clip-path="url(#fishClip)">
+    <path d="M218 547 C367 582 503 607 666 557 C734 536 790 507 847 467 L860 677 214 693Z" fill="url(#belly)"/>
+    <path d="M315 391 C359 350 413 350 451 382 C480 409 454 440 418 446 C380 452 344 435 315 391Z" fill="#f27b71" opacity=".95"/>
+    <path d="M492 363 C536 348 583 361 599 393 C615 427 581 443 546 433 C513 424 489 400 492 363Z" fill="#f6a168"/>
+    <path d="M654 405 C695 394 744 419 749 451 C755 481 714 490 683 475 C653 461 639 431 654 405Z" fill="#f8df9c"/>
+    <path d="M380 520 C404 487 446 485 467 510 C489 537 463 563 431 565 C400 567 377 550 380 520Z" fill="#fff0ba" opacity=".84"/>
+    <path d="M585 548 C613 513 655 514 676 538 C695 561 672 584 641 590 C611 595 584 578 585 548Z" fill="#e96879" opacity=".75"/>
+    <path d="M717 508 C740 490 768 496 779 515 C788 534 769 549 750 547 C731 545 716 530 717 508Z" fill="#ffe6a2" opacity=".8"/>
+    <rect x="220" y="350" width="640" height="330" fill="url(#scales)" opacity=".84"/>
+    <path d="M281 531 C422 614 634 626 799 515" fill="none" stroke="#fff9df" stroke-width="5" stroke-opacity=".4"/>
+  </g>
+  <path d="M250 465 C322 378 432 337 558 357 C665 374 761 414 819 477 Q841 500 819 526 C754 597 654 634 548 642 C419 652 321 605 250 541 C225 520 225 490 250 465Z" fill="none" stroke="#fff2c9" stroke-width="7"/>
+
+  <!-- Face, gill and luminous markings -->
+  <path d="M713 436 C683 464 681 524 716 554" fill="none" stroke="#a84573" stroke-width="7" stroke-linecap="round" opacity=".7"/>
+  <path d="M737 448 C719 478 719 513 739 538" fill="none" stroke="#fff2bd" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+  <ellipse cx="779" cy="465" rx="24" ry="30" fill="url(#eye)" stroke="#fff2c4" stroke-width="5"/>
+  <ellipse cx="786" cy="455" rx="6" ry="8" fill="#fffde0"/>
+  <path d="M815 506 Q830 513 840 504" fill="none" stroke="#a74471" stroke-width="5" stroke-linecap="round"/>
+  <path d="M766 417 Q783 404 799 414" fill="none" stroke="#fff5d3" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+  <g fill="#fff3be" filter="url(#glow)"><circle cx="350" cy="463" r="5"/><circle cx="456" cy="420" r="4"/><circle cx="622" cy="467" r="5"/><circle cx="688" cy="568" r="4"/></g>
+
+  <!-- Sea garden at the bottom edge -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M31 1024 C48 922 27 874 67 820 C90 891 75 944 95 1024 M77 1024 C118 923 151 910 155 846 C190 908 158 968 179 1024 M205 1024 C222 935 197 883 233 835 C256 911 245 960 269 1024" stroke="#1da995" stroke-width="17" opacity=".8"/>
+    <path d="M830 1024 C855 939 832 879 871 824 C894 894 887 960 909 1024 M903 1024 C927 940 962 916 961 861 C1002 927 975 983 995 1024 M758 1024 C776 950 759 917 789 878 C810 934 800 979 820 1024" stroke="#188e91" stroke-width="16" opacity=".78"/>
+    <path d="M0 1008 Q200 975 365 1005 T700 1001 T1024 990" stroke="#54d9bd" stroke-width="5" opacity=".48"/>
+  </g>
+  <g fill="#58dbc0" opacity=".78">
+    <circle cx="75" cy="822" r="8"/><circle cx="154" cy="847" r="7"/><circle cx="232" cy="836" r="8"/><circle cx="871" cy="825" r="8"/><circle cx="961" cy="862" r="7"/><circle cx="789" cy="877" r="8"/>
+  </g>
+  <path d="M0 0H1024V1024H0Z" fill="none" stroke="#80e8d4" stroke-opacity=".22" stroke-width="3"/>
+</svg>

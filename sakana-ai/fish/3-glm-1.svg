@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <!-- 水中のグラデーション -->
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a9fd6"/>
+      <stop offset="0.45" stop-color="#155a9e"/>
+      <stop offset="1" stop-color="#071f4d"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.35" r="0.6">
+      <stop offset="0" stop-color="#bfeaff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#bfeaff" stop-opacity="0"/>
+    </radialGradient>
+    <!-- 魚の体 -->
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd36b"/>
+      <stop offset="0.5" stop-color="#ff8c3a"/>
+      <stop offset="1" stop-color="#e0452a"/>
+    </linearGradient>
+    <linearGradient id="fin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff7ad9" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#7b3fe4" stop-opacity="0.75"/>
+    </linearGradient>
+    <linearGradient id="tail" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffb3f0"/>
+      <stop offset="1" stop-color="#6a2bd9" stop-opacity="0.7"/>
+    </linearGradient>
+    <radialGradient id="bubble" cx="0.35" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="0.4" stop-color="#ffffff" stop-opacity="0.15"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.05"/>
+    </radialGradient>
+    <!-- 鱗のパターン -->
+    <pattern id="scales" width="36" height="30" patternUnits="userSpaceOnUse">
+      <path d="M0 15 A18 18 0 0 1 36 15" fill="none" stroke="#fff" stroke-opacity="0.35" stroke-width="2"/>
+      <path d="M-18 30 A18 18 0 0 1 18 30" fill="none" stroke="#fff" stroke-opacity="0.25" stroke-width="2"/>
+      <path d="M18 30 A18 18 0 0 1 54 30" fill="none" stroke="#fff" stroke-opacity="0.25" stroke-width="2"/>
+    </pattern>
+    <radialGradient id="viz" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.3" stop-color="#fff8c9"/>
+      <stop offset="0.31" stop-color="#0b1d3a"/>
+      <stop offset="0.8" stop-color="#0b1d3a"/>
+      <stop offset="1" stop-color="#233c66"/>
+    </radialGradient>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="1024" height="1024" fill="url(#sea)"/>
+  <rect width="1024" height="1024" fill="url(#glow)"/>
+
+  <!-- 光の筋 -->
+  <g fill="#dff6ff" opacity="0.18">
+    <polygon points="180,0 330,0 520,1024 360,1024"/>
+    <polygon points="430,0 520,0 720,1024 620,1024"/>
+    <polygon points="760,0 900,0 1024,760 1024,1024 930,1024"/>
+  </g>
+
+  <!-- 海底の海藻 -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M120 1024 C 100 900, 170 840, 140 720" stroke="#0f5c4a" stroke-width="18" opacity="0.8"/>
+    <path d="M170 1024 C 200 920, 130 860, 180 760" stroke="#147a5c" stroke-width="14" opacity="0.8"/>
+    <path d="M900 1024 C 880 920, 960 860, 920 740" stroke="#0f5c4a" stroke-width="18" opacity="0.8"/>
+    <path d="M950 1024 C 980 930, 910 880, 970 790" stroke="#147a5c" stroke-width="14" opacity="0.8"/>
+  </g>
+
+  <!-- 泡 -->
+  <g>
+    <circle cx="300" cy="330" r="14" fill="url(#bubble)" stroke="#fff" stroke-opacity="0.5" stroke-width="2"/>
+    <circle cx="255" cy="250" r="9" fill="url(#bubble)" stroke="#fff" stroke-opacity="0.5" stroke-width="2"/>
+    <circle cx="335" cy="200" r="6" fill="url(#bubble)" stroke="#fff" stroke-opacity="0.5" stroke-width="1.5"/>
+    <circle cx="760" cy="300" r="10" fill="url(#bubble)" stroke="#fff" stroke-opacity="0.5" stroke-width="2"/>
+    <circle cx="800" cy="220" r="6" fill="url(#bubble)" stroke="#fff" stroke-opacity="0.5" stroke-width="1.5"/>
+    <circle cx="820" cy="380" r="16" fill="url(#bubble)" stroke="#fff" stroke-opacity="0.5" stroke-width="2"/>
+    <circle cx="640" cy="250" r="5" fill="url(#bubble)" stroke="#fff" stroke-opacity="0.5" stroke-width="1.5"/>
+  </g>
+
+  <!-- 尾びれ(流れるような) -->
+  <path d="M340 470 C 260 400, 170 340, 90 320 C 150 410, 140 460, 110 500 C 140 540, 150 590, 90 680 C 170 660, 260 600, 340 530 Z"
+        fill="url(#tail)" opacity="0.9"/>
+  <g stroke="#ffffff" stroke-opacity="0.25" stroke-width="2" fill="none">
+    <path d="M335 480 C 260 430, 200 390, 130 350"/>
+    <path d="M330 500 C 250 480, 190 470, 125 480"/>
+    <path d="M335 520 C 260 570, 200 610, 130 650"/>
+    <path d="M330 505 C 250 520, 190 540, 125 580"/>
+  </g>
+
+  <!-- 背びれ -->
+  <path d="M470 395 C 500 290, 600 230, 720 250 C 670 300, 660 360, 650 400 C 590 385, 520 380, 470 395 Z"
+        fill="url(#fin)" opacity="0.9"/>
+  <g stroke="#fff" stroke-opacity="0.25" stroke-width="2" fill="none">
+    <path d="M500 390 C 540 330, 600 280, 690 260"/>
+    <path d="M560 385 C 600 330, 640 300, 700 275"/>
+  </g>
+
+  <!-- 腹びれ -->
+  <path d="M520 585 C 540 660, 600 720, 680 740 C 650 680, 650 630, 640 600 Z"
+        fill="url(#fin)" opacity="0.85"/>
+
+  <!-- 尻びれ -->
+  <path d="M380 540 C 330 600, 300 650, 300 700 C 360 670, 400 620, 420 570 Z"
+        fill="url(#fin)" opacity="0.85"/>
+
+  <!-- 体 -->
+  <path d="M770 500 C 735 400, 580 355, 450 415 C 395 442, 350 478, 325 500 C 350 522, 395 558, 450 585 C 580 645, 735 600, 770 500 Z"
+        fill="url(#body)"/>
+  <!-- 鱗 -->
+  <path d="M770 500 C 735 400, 580 355, 450 415 C 395 442, 350 478, 325 500 C 350 522, 395 558, 450 585 C 580 645, 735 600, 770 500 Z"
+        fill="url(#scales)"/>
+  <!-- 腹のハイライト -->
+  <path d="M740 530 C 690 600, 560 630, 460 590 C 560 610, 680 585, 740 530 Z" fill="#fff" opacity="0.25"/>
+
+  <!-- 胸びれ(半透明) -->
+  <path d="M640 520 C 600 590, 560 640, 520 660 C 560 600, 580 550, 600 515 Z"
+        fill="#ffd6f5" opacity="0.6"/>
+
+  <!-- 鳃 -->
+  <path d="M690 430 C 665 470, 665 540, 690 580" fill="none" stroke="#b8321a" stroke-width="6" stroke-linecap="round" opacity="0.7"/>
+  <path d="M660 425 C 635 470, 635 545, 660 585" fill="none" stroke="#b8321a" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+
+  <!-- 目 -->
+  <circle cx="715" cy="470" r="22" fill="url(#viz)"/>
+  <circle cx="708" cy="462" r="6" fill="#fff"/>
+
+  <!-- 唇 -->
+  <path d="M770 500 C 760 492, 750 495, 745 500 C 750 505, 760 508, 770 500 Z" fill="#ffb3a0" opacity="0.9"/>
+
+  <!-- 体のハイライト -->
+  <path d="M480 420 C 580 375, 690 400, 740 460 C 680 420, 580 405, 480 435 Z" fill="#fff" opacity="0.35"/>
+
+  <!-- 小魚のシルエット -->
+  <g fill="#9fd8ff" opacity="0.35">
+    <path d="M150 780 l 30 -12 l 0 8 l 20 -6 l -6 10 l 6 10 l -20 -6 l 0 8 z"/>
+    <path d="M200 830 l 24 -10 l 0 7 l 16 -5 l -5 8 l 5 8 l -16 -5 l 0 7 z"/>
+    <path d="M820 860 l 28 -11 l 0 8 l 18 -6 l -5 9 l 5 9 l -18 -6 l 0 8 z"/>
+  </g>
+</svg>

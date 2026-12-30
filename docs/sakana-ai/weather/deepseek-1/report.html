@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2025年 東京・那覇・札幌 気象レポート</title>
+<style>
+  :root {
+    --tokyo: #e63946;
+    --naha: #f4a261;
+    --sapporo: #457b9d;
+    --ink: #1d3557;
+    --muted: #6b7280;
+    --bg: #f6f8fb;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Helvetica Neue", "Hiragino Sans", "Yu Gothic UI", Arial, sans-serif;
+    background: var(--bg);
+    color: #222;
+    line-height: 1.65;
+    padding: 24px 16px 64px;
+  }
+  .wrap { max-width: 900px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #1d3557 0%, #2a6f97 100%);
+    color: #fff;
+    border-radius: 16px;
+    padding: 30px 28px;
+    margin-bottom: 24px;
+  }
+  header h1 { font-size: 26px; margin-bottom: 6px; }
+  header p { opacity: .9; font-size: 14px; }
+  .badges { margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .badge { padding: 4px 12px; border-radius: 20px; font-size: 13px; color: #fff; }
+  .b-tokyo { background: var(--tokyo); }
+  .b-naha { background: var(--naha); }
+  .b-sapporo { background: var(--sapporo); }
+  .card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 22px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.05);
+  }
+  h2 { color: var(--ink); font-size: 19px; margin-bottom: 4px; }
+  .sub { color: var(--muted); font-size: 13px; margin-bottom: 16px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  @media (max-width: 640px) { .grid3 { grid-template-columns: 1fr; } }
+  .stat { border-radius: 12px; padding: 16px; color: #fff; }
+  .stat h3 { font-size: 14px; font-weight: 600; opacity: .95; }
+  .stat .big { font-size: 30px; font-weight: 700; margin: 2px 0; }
+  .stat .unit { font-size: 13px; opacity: .9; }
+  .stat .row { font-size: 12.5px; opacity: .95; border-top: 1px solid rgba(255,255,255,.3); padding-top: 6px; margin-top: 6px; }
+  canvas { width: 100%; height: auto; display: block; }
+  .svg-wrap { text-align: center; }
+  .svg-wrap img, .svg-wrap svg { max-width: 100%; height: auto; }
+  /* animation */
+  .bar-anim rect.bar { transform: scaleX(0); transform-origin: left center; }
+  .svg-wrap.animate rect.bar { animation: grow 1s ease-out forwards; }
+  @keyframes grow { to { transform: scaleX(1); } }
+  .svg-wrap.animate text.barval { opacity: 0; animation: pop .5s ease-out forwards; animation-delay: .9s; }
+  @keyframes pop { to { opacity: 1; } }
+  ul.notes { list-style: none; }
+  ul.notes li { margin-bottom: 14px; padding-left: 28px; position: relative; }
+  ul.notes li::before {
+    content: attr(data-n); position: absolute; left: 0; top: 1px;
+    width: 20px; height: 20px; border-radius: 50%; background: var(--ink);
+    color: #fff; font-size: 12px; text-align: center; line-height: 20px;
+  }
+  .num { font-weight: 700; color: var(--ink); }
+  footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>2025年 東京・那覇・札幌 気象レポート</h1>
+    <p>気象庁公開データ（weather2025.csv）より、3都市の1年の気温・降水量・日照時間を比較しました。</p>
+    <div class="badges">
+      <span class="badge b-tokyo">東京</span>
+      <span class="badge b-naha">那覇</span>
+      <span class="badge b-sapporo">札幌</span>
+    </div>
+  </header>
+
+  <!-- 数値サマリー -->
+  <section class="card">
+    <h2>街ごとの年間まとめ</h2>
+    <p class="sub">12か月の集計（平均気温は月平均気温の12か月平均）</p>
+    <div class="grid3">
+      <div class="stat" style="background:var(--tokyo);">
+        <h3>東京</h3>
+        <div class="big">1152.5<span class="unit"> mm</span></div>
+        <div class="row">年間降水量</div>
+        <div class="big">2133.6<span class="unit"> h</span></div>
+        <div class="row">年間日照時間</div>
+        <div class="big">17.3<span class="unit"> ℃</span></div>
+        <div class="row">平均気温（12か月平均）</div>
+      </div>
+      <div class="stat" style="background:var(--naha);">
+        <h3>那覇</h3>
+        <div class="big">2165.0<span class="unit"> mm</span></div>
+        <div class="row">年間降水量</div>
+        <div class="big">1854.4<span class="unit"> h</span></div>
+        <div class="row">年間日照時間</div>
+        <div class="big">23.8<span class="unit"> ℃</span></div>
+        <div class="row">平均気温（12か月平均）</div>
+      </div>
+      <div class="stat" style="background:var(--sapporo);">
+        <h3>札幌</h3>
+        <div class="big">1135.5<span class="unit"> mm</span></div>
+        <div class="row">年間降水量</div>
+        <div class="big">1826.3<span class="unit"> h</span></div>
+        <div class="row">年間日照時間</div>
+        <div class="big">11.0<span class="unit"> ℃</span></div>
+        <div class="row">平均気温（12か月平均）</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 月別グラフ1：平均気温 -->
+  <section class="card">
+    <h2>月ごとの平均気温（℃）</h2>
+    <p class="sub">3都市を重ねた折れ線グラフ</p>
+    <canvas id="tempChart" width="860" height="360"></canvas>
+  </section>
+
+  <!-- 月別グラフ2：降水量 -->
+  <section class="card">
+    <h2>月ごとの降水量（mm）</h2>
+    <p class="sub">3都市を並べた棒グラフ</p>
+    <canvas id="rainChart" width="860" height="360"></canvas>
+  </section>
+
+  <!-- 自作SVG画像 + アニメーション -->
+  <section class="card">
+    <h2>3都市の1年の違い（自作SVG）</h2>
+    <p class="sub">棒の長さは各項目内の最大値を100%とした相対値。ページを開くとバーが伸びるアニメーションで表示されます。</p>
+    <div class="svg-wrap" id="svgWrap">
+      <svg xmlns="http://www.w3.org/2000/svg" width="700" height="500" viewBox="0 0 700 500" font-family="'Helvetica Neue', Arial, sans-serif" role="img" aria-label="3都市の年間比較グラフ">
+        <rect x="0" y="0" width="700" height="500" rx="14" fill="#ffffff"/>
+        <text x="350" y="40" text-anchor="middle" font-size="23" font-weight="700" fill="#1d3557">3都市の1年を比べる（2025年）</text>
+        <text x="350" y="62" text-anchor="middle" font-size="12.5" fill="#6b7280">棒の長さは各項目内の最大値を100%とした相対値</text>
+        <rect x="436" y="76" width="14" height="14" rx="3" fill="#e63946"/><text x="456" y="88" font-size="14" fill="#333333">東京</text>
+        <rect x="510" y="76" width="14" height="14" rx="3" fill="#f4a261"/><text x="530" y="88" font-size="14" fill="#333333">那覇</text>
+        <rect x="584" y="76" width="14" height="14" rx="3" fill="#457b9d"/><text x="604" y="88" font-size="14" fill="#333333">札幌</text>
+        <text x="165" y="147" text-anchor="end" font-size="13" font-weight="600" fill="#1d3557">年間降水量 (mm)</text>
+        <rect x="180" y="100" width="380" height="26" rx="4" fill="#eef2f7"/>
+        <rect class="bar" x="180" y="100" width="202.3" height="26" rx="4" fill="#e63946"/>
+        <text class="barval" x="391" y="118" font-size="13" font-weight="600" fill="#c1121f">1152.5</text>
+        <rect x="180" y="134" width="380" height="26" rx="4" fill="#eef2f7"/>
+        <rect class="bar" x="180" y="134" width="380.0" height="26" rx="4" fill="#f4a261"/>
+        <text class="barval" x="568" y="152" font-size="13" font-weight="600" fill="#b45309">2165.0</text>
+        <rect x="180" y="168" width="380" height="26" rx="4" fill="#eef2f7"/>
+        <rect class="bar" x="180" y="168" width="199.3" height="26" rx="4" fill="#457b9d"/>
+        <text class="barval" x="388" y="186" font-size="13" font-weight="600" fill="#1d4e89">1135.5</text>
+        <text x="165" y="283" text-anchor="end" font-size="13" font-weight="600" fill="#1d3557">年間日照時間 (h)</text>
+        <rect x="180" y="236" width="380" height="26" rx="4" fill="#eef2f7"/>
+        <rect class="bar" x="180" y="236" width="380.0" height="26" rx="4" fill="#e63946"/>
+        <text class="barval" x="568" y="254" font-size="13" font-weight="600" fill="#c1121f">2133.6</text>
+        <rect x="180" y="270" width="380" height="26" rx="4" fill="#eef2f7"/>
+        <rect class="bar" x="180" y="270" width="330.3" height="26" rx="4" fill="#f4a261"/>
+        <text class="barval" x="518" y="288" font-size="13" font-weight="600" fill="#b45309">1854.4</text>
+        <rect x="180" y="304" width="380" height="26" rx="4" fill="#eef2f7"/>
+        <rect class="bar" x="180" y="304" width="325.3" height="26" rx="4" fill="#457b9d"/>
+        <text class="barval" x="513" y="322" font-size="13" font-weight="600" fill="#1d4e89">1826.3</text>
+        <text x="165" y="419" text-anchor="end" font-size="13" font-weight="600" fill="#1d3557">年平均気温 (℃)</text>
+        <rect x="180" y="372" width="380" height="26" rx="4" fill="#eef2f7"/>
+        <rect class="bar" x="180" y="372" width="276.2" height="26" rx="4" fill="#e63946"/>
+        <text class="barval" x="464" y="390" font-size="13" font-weight="600" fill="#c1121f">17.3</text>
+        <rect x="180" y="406" width="380" height="26" rx="4" fill="#eef2f7"/>
+        <rect class="bar" x="180" y="406" width="380.0" height="26" rx="4" fill="#f4a261"/>
+        <text class="barval" x="568" y="424" font-size="13" font-weight="600" fill="#b45309">23.8</text>
+        <rect x="180" y="440" width="380" height="26" rx="4" fill="#eef2f7"/>
+        <rect class="bar" x="180" y="440" width="175.6" height="26" rx="4" fill="#457b9d"/>
+        <text class="barval" x="364" y="458" font-size="13" font-weight="600" fill="#1d4e89">11.0</text>
+        <text x="350" y="492" text-anchor="middle" font-size="11" fill="#9ca3af">出典：気象庁 weather2025.csv より集計</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- 気づき -->
+  <section class="card">
+    <h2>読んで気づいたこと</h2>
+    <ul class="notes">
+      <li data-n="1">那覇は1年を通して最も暖かく、<span class="num">12か月すべて月平均気温が16℃以上</span>。年平均気温は <span class="num">23.8℃</span> で、東京（17.3℃）より <span class="num">6.5℃</span>、札幌（11.0℃）より <span class="num">12.8℃</span> 高い。</li>
+      <li data-n="2">札幌は夏と冬の気温差が非常に大きく、月平均気温は <span class="num">1月 −1.2℃ → 7月 25.8℃</span> で、年間の較差は <span class="num">27.0℃</span>。一方、那覇は <span class="num">2月 16.0℃ → 9月 29.7℃</span> で較差は <span class="num">13.7℃</span> と小さい。</li>
+      <li data-n="3">那覇の降水量は梅雨・台風の時期に集中し、<span class="num">7月 460.0mm</span> は3都市で最大。年間降水量は <span class="num">2165.0mm</span> で、東京（1152.5mm）の <span class="num">約1.9倍</span>、札幌（1135.5mm）の <span class="num">約1.9倍</span> に達する。</li>
+    </ul>
+  </section>
+
+  <footer>出典：気象庁 weather2025.csv（東京・那覇・札幌）／外部部品・通信なしで表示できます</footer>
+</div>
+
+<script>
+// ---- データ ----
+const MONTHS = ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+const CITIES = {
+  '東京':   { color: '#e63946', temp: [6.6,6.5,10.7,15.6,19.2,24.7,28.4,29.6,26.5,18.5,12.8,8.4],
+             rain: [26.0,6.5,153.0,154.5,206.0,100.0,74.5,68.5,203.5,106.5,17.0,36.5] },
+  '那覇':   { color: '#f4a261', temp: [16.8,16.0,19.4,20.5,24.4,28.6,29.0,29.5,29.7,28.0,23.4,20.1],
+             rain: [95.5,76.0,87.5,172.0,325.0,177.5,460.0,223.5,92.0,209.0,165.0,82.0] },
+  '札幌':   { color: '#457b9d', temp: [-1.2,-0.9,2.0,8.5,14.9,20.6,25.8,24.7,20.7,11.9,5.4,-0.1],
+             rain: [68.5,118.0,94.5,110.0,45.0,27.5,63.0,118.5,161.0,55.0,164.0,110.5] }
+};
+
+function drawTempChart() {
+  const c = document.getElementById('tempChart');
+  const ctx = c.getContext('2d');
+  const W = c.width, H = c.height;
+  const padL = 46, padR = 20, padT = 20, padB = 46;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const yMin = -5, yMax = 32;
+
+  ctx.clearRect(0, 0, W, H);
+  ctx.font = '12px sans-serif';
+
+  // grid + y labels
+  const yTicks = [-5, 0, 5, 10, 15, 20, 25, 30];
+  for (const t of yTicks) {
+    const y = padT + plotH - (t - yMin) / (yMax - yMin) * plotH;
+    ctx.strokeStyle = '#e5e7eb';
+    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+    ctx.fillStyle = '#6b7280';
+    ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+    ctx.fillText(t + '℃', padL - 8, y);
+  }
+
+  // x labels
+  ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  ctx.fillStyle = '#6b7280';
+  const xStep = plotW / (MONTHS.length - 1);
+  MONTHS.forEach((m, i) => {
+    const x = padL + i * xStep;
+    ctx.fillText(m, x, padT + plotH + 8);
+  });
+
+  // lines
+  const names = Object.keys(CITIES);
+  names.forEach(city => {
+    const d = CITIES[city];
+    ctx.strokeStyle = d.color;
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    d.temp.forEach((v, i) => {
+      const x = padL + i * xStep;
+      const y = padT + plotH - (v - yMin) / (yMax - yMin) * plotH;
+      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+    // dots
+    d.temp.forEach((v, i) => {
+      const x = padL + i * xStep;
+      const y = padT + plotH - (v - yMin) / (yMax - yMin) * plotH;
+      ctx.fillStyle = d.color;
+      ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff';
+      ctx.beginPath(); ctx.arc(x, y, 1.6, 0, Math.PI * 2); ctx.fill();
+    });
+    // legend label at last point
+    const lx = padL + 11 * xStep, ly = padT + plotH - (d.temp[11] - yMin) / (yMax - yMin) * plotH;
+    ctx.fillStyle = d.color; ctx.font = 'bold 13px sans-serif';
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillText(city, lx + 10, ly);
+  });
+}
+
+function drawRainChart() {
+  const c = document.getElementById('rainChart');
+  const ctx = c.getContext('2d');
+  const W = c.width, H = c.height;
+  const padL = 46, padR = 20, padT = 20, padB = 40;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const yMax = 480;
+
+  ctx.clearRect(0, 0, W, H);
+  ctx.font = '12px sans-serif';
+
+  const yTicks = [0, 100, 200, 300, 400];
+  for (const t of yTicks) {
+    const y = padT + plotH - t / yMax * plotH;
+    ctx.strokeStyle = '#e5e7eb';
+    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+    ctx.fillStyle = '#6b7280';
+    ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+    ctx.fillText(t, padL - 8, y);
+  }
+
+  const names = Object.keys(CITIES);
+  const groupStep = plotW / MONTHS.length;         // 1月分の幅
+  const barW = groupStep * 0.22;
+
+  MONTHS.forEach((m, i) => {
+    const gx = padL + i * groupStep + groupStep * 0.14;
+    names.forEach((city, ci) => {
+      const v = CITIES[city].rain[i];
+      const h = v / yMax * plotH;
+      const x = gx + ci * barW;
+      const y = padT + plotH - h;
+      ctx.fillStyle = CITIES[city].color;
+      ctx.fillRect(x, y, barW, h);
+    });
+    ctx.fillStyle = '#6b7280';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    ctx.fillText(m, gx + barW, padT + plotH + 8);
+  });
+
+  // legend
+  let lx = padL;
+  ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+  names.forEach(city => {
+    ctx.fillStyle = CITIES[city].color;
+    ctx.fillRect(lx, 12, 12, 12);
+    ctx.fillStyle = '#333'; ctx.font = 'bold 13px sans-serif';
+    ctx.fillText(city, lx + 18, 18);
+    lx += 70;
+  });
+}
+
+// ---- SVGバーのアニメーション（外部通信なし） ----
+(function() {
+  const wrap = document.getElementById('svgWrap');
+  const rects = wrap.querySelectorAll('rect.bar');
+  const textEls = wrap.querySelectorAll('text.barval');
+  rects.forEach((r, i) => { r.style.animationDelay = (i * 0.12) + 's'; });
+  textEls.forEach((t, i) => { t.style.animationDelay = (0.6 + i * 0.12) + 's'; });
+  requestAnimationFrame(() => wrap.classList.add('animate'));
+})();
+
+drawTempChart();
+drawRainChart();
+</script>
+</body>
+</html>
