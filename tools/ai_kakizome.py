@@ -5,7 +5,7 @@ from voice import table, a
 TITLE = 'AIに筆を渡したら、書き初めできた。文字しか返せないAIが物を動かすしくみ【MCP】'
 LEAD = '会話をするAIが返すのは文字だけなのに、筆を動かして書き初めができました。そのしくみと MCP の歴史、渡す情報を変えて試した18回の結果、頼んだ文と道具の説明の全文を置いています。'
 VIDEO = '7SFIovgjh-8'
-PUBLIC = False   # 動画の公開を確かめてから True にする
+PUBLIC = True
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'ai-kakizome')
 GH = 'https://github.com/migiwa-ya/besuko/blob/main/ai-kakizome/'
 TREE = 'https://github.com/migiwa-ya/besuko/tree/main/ai-kakizome'
