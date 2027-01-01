@@ -19,6 +19,9 @@ def card(inner, b, s): return f'<figure class="card" style="margin:0">{inner}<fi
 def grid(*c): return '<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px">' + ''.join(c) + '</div>'
 def pic(f, alt, w, h): return f'<img src="img/{f}" alt="{alt}" loading="lazy" width="{w}" height="{h}" style="display:block;width:100%;height:auto">'
 
+def mov(n, t): return f'<video controls muted loop playsinline preload="none" poster="img/{n}-move.webp" src="img/{n}.mp4" width="720" height="900" style="display:block;width:100%;height:auto" aria-label="{t}"></video>'
+MUSE = 'Muse'   # バージョンが分かったら、ここに書き足す
+
 sec('summary', '分かったこと',
  ul('<b>AIが返すのは、頼み方を書いた文字です。</b>筆を動かしたのは、その文字を読んだプログラムです。',
     '<b>結果をAIに返すと、次の頼み方が変わります。</b>「未」を書いたAIは、墨の残りを読んで、縦の線をかすれさせるために墨を減らしました。',
@@ -57,7 +60,15 @@ sec('work', 'AIが書いた字',
  grid(card('<video controls muted loop playsinline preload="none" poster="img/mi-move.webp" src="img/mi.mp4" width="550" height="670" style="display:block;width:100%;height:auto;background:#fff" aria-label="「未」を書く動きの動画"></video>', '「未」を書く動き', '記録した値から描き直した物。名前を書く所は入っていない'),
       card(pic('mi.webp', 'Claude Opus 5.6 が書いた「未」', 640, 880), '「未」　Claude Opus 5.6', '言葉もAIが選んだ'),
       card(pic('hikari.webp', 'GPT-6.3 Astra が書いた「光」', 640, 719), '「光」　GPT-6.3 Astra', '同じアプリで書いた')),
- '<p>Claude Opus 5.6 が書いた、「未」を選んだ理由です。</p>', f'<blockquote><p>{m["reason"]}</p></blockquote>',
+ '<h3>ベス子の性格を設定した Muse が書いた物</h3>',
+ '<p>Meta のAI、Muse のチャットに、ベス子の性格と絵を渡してから、2027年1月1日に頼みました。ベス子という名前も、AIが小筆で書いています。</p>',
+ grid(card(pic('uke.webp', 'Muse が書いた「受」', 640, 901), '「受」　' + MUSE, 'テーマは「新年のひとこと」'),
+      card(mov('uke', '「受」を書く様子の動画'), '「受」を書く様子', 'アプリで保存した動画'),
+      card(pic('matsu.webp', 'Muse が描いた松の水墨画', 640, 901), '「松」　' + MUSE, 'テーマは「新年の景色」。水墨画'),
+      card(mov('matsu', '松を描く様子の動画'), '「松」を描く様子', 'アプリで保存した動画')),
+ '<p>「受」を選んだ理由です。</p>', '<blockquote><p>窓口の仕事は、受けることから始まります。来たものを断らず、まず受け付ける。今年もその順序で、一件ずつ処理します。</p></blockquote>',
+ '<p>「松」を選んだ理由です。</p>', '<blockquote><p>年末に竹を描いたので、年始は松にしました。曲がりながらも緑を保つ木です。形の整わないものも、そのまま受け付ける一年にします。</p></blockquote>',
+ '<h3>「未」の理由と感想</h3>', '<p>Claude Opus 5.6 が書いた、「未」を選んだ理由です。</p>', f'<blockquote><p>{m["reason"]}</p></blockquote>',
  '<p>書いた後の感想です。</p>', f'<blockquote><p>{m["comment"]}</p></blockquote>',
  '<p>筆の動きの全部：' + a(GH + 'mi.json', 'mi.json') + '</p>')
 
