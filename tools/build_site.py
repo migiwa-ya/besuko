@@ -10,6 +10,7 @@ import character_motion as CM
 import lean_proof as LP
 import brainrot as BR
 import sakana_ai as SA
+import ai_kakizome as AK
 import versions as VR
 HERE = os.path.dirname(os.path.abspath(__file__)); DOCS = os.path.join(HERE, '..', 'docs')
 MV = 'https://unpkg.com/@google/model-viewer@4.0.0/dist/model-viewer.min.js'
@@ -135,6 +136,8 @@ def explainer_page():
                    video('pU99numyI24', title), secs, ('AIに直しを頼む前に、何の話かを2文で書かせて確かめる方法。頼み方の文、会議の資料で試した全文、解説動画の作り方のスキルの写し。', 'AIに直しを頼む前に、何の話かを2文で書かせて確かめる方法と、試した例の全文'), '<script>' + script.strip())
 # 一覧。(公開日時, 更新日, リンク先, 画像, 題名, 説明)。並びは公開の新しい順
 LIST = [
+    ('2027-01-01T09:50', '2027-01-01', 'ai-kakizome/', 'ai-kakizome/thumb.jpg', AK.TITLE,
+     '会話をするAIに筆の道具を渡して、書き初めをさせました。AIが物を動かすしくみと MCP の歴史、渡す情報を変えて試した18回の結果、頼んだ文と道具の説明の全文を置いています。'),
     ('2026-12-30T12:21', '2026-12-30', 'sakana-ai/', 'sakana-ai/thumb.jpg', SA.TITLE,
      'サカナAIの Fugu Max v2 と、同じ価格帯のAI 3つに、同じ4つの仕事を頼みました。32本の結果と費用、プロンプトの全文、AIが作ったページと魚の絵を置いています。'),
     ('2026-12-30T02:21', '2026-12-30', 'brainrot/', 'brainrot/thumb.jpg', BR.TITLE,
@@ -234,6 +237,10 @@ os.makedirs(os.path.join(DOCS, 'sakana-ai'), exist_ok=True)
 open(os.path.join(DOCS, 'sakana-ai', 'index.html'), 'w', encoding='utf-8').write(article('sakana-ai', '', '2026-12-30', '2026-12-30', SA.TITLE, SA.LEAD,
     video(SA.VIDEO, SA.TITLE) if SA.PUBLIC else '<img class="video" src="thumb.jpg" alt=""><p class="note">動画は公開後に、ここに置きます。</p>', SA.S,
     ('サカナAIの Fugu Max v2 を、Kimi K3.1 Pro・GLM-5.4・DeepSeek V4 Pro と比べた記録。attrs と Chart.js の修正、気象庁のデータのまとめ、SVG の魚の絵の4つの仕事を2回ずつ、Pi で動かした結果・時間・費用・プロンプト・採点のしかた・Pi に Fugu を載せる設定を載せている。', 'サカナAIの Fugu Max v2 と、同じ価格帯のAI 3つを、4つの仕事で比べた結果・費用・プロンプト')))
+os.makedirs(os.path.join(DOCS, 'ai-kakizome'), exist_ok=True)
+open(os.path.join(DOCS, 'ai-kakizome', 'index.html'), 'w', encoding='utf-8').write(article('ai-kakizome', '', '2027-01-01', '2027-01-01', AK.TITLE, AK.LEAD,
+    video(AK.VIDEO, AK.TITLE) if AK.PUBLIC else '<img class="video" src="thumb.jpg" alt=""><p class="note">動画は公開後に、ここに置きます。</p>', AK.S,
+    ('会話をするAIに筆の道具を渡して書き初めをさせた記録。function calling と MCP のしくみと歴史、AIが返した JSON の実物、墨の残りを20%にする試し18回（使い方だけ・結果の数字・式）の結果、頼んだ文と道具の説明の全文、自分のAIに書き初めを頼む方法を載せている。', 'AIに筆の道具を渡して書き初めをさせた記録。MCP のしくみと歴史、渡す情報を変えた18回の結果、頼んだ文の全文')))
 open(os.path.join(DOCS, 'explainer-video', 'index.html'), 'w', encoding='utf-8').write(explainer_page())
 open(os.path.join(DOCS, 'index.html'), 'w', encoding='utf-8').write(index())
 open(os.path.join(DOCS, '.nojekyll'), 'w').write('')

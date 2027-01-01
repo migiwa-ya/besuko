@@ -1,0 +1,82 @@
+[
+ {
+  "name": "dip",
+  "title": "筆を墨に浸す",
+  "description": "筆を硯の墨に浸し、ふちでしごいて余分な墨を落とす。筆は、最初は乾いている。もう一度浸すと、残っている墨に足される。深く長く浸すほど墨が増え、しごくほど減る。",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "depth": {
+     "type": "number",
+     "description": "どこまで浸すか。1 で穂の根元まで",
+     "minimum": 0.05,
+     "maximum": 1
+    },
+    "seconds": {
+     "type": "number",
+     "description": "浸している秒数",
+     "minimum": 0.1,
+     "maximum": 5
+    },
+    "wipe": {
+     "type": "number",
+     "description": "ふちでしごく強さ。0 でしごかない",
+     "minimum": 0,
+     "maximum": 1
+    }
+   },
+   "required": [
+    "depth",
+    "seconds",
+    "wipe"
+   ]
+  }
+ },
+ {
+  "name": "stroke",
+  "title": "一画書く",
+  "description": "一画だけ書く。筆を下ろし、点を順に通り、筆を上げる。座標は mm で、左上が 0,0、x は右（0〜243）、y は下（0〜334）。書くと墨が減る。長く、強く、ゆっくり書くほど、よく減る。",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "points": {
+     "type": "array",
+     "minItems": 2,
+     "maxItems": 40,
+     "items": {
+      "type": "object",
+      "properties": {
+       "x": {
+        "type": "number"
+       },
+       "y": {
+        "type": "number"
+       },
+       "pressure": {
+        "type": "number",
+        "description": "筆の押し込み",
+        "minimum": 0,
+        "maximum": 1
+       }
+      },
+      "required": [
+       "x",
+       "y",
+       "pressure"
+      ]
+     }
+    },
+    "speed": {
+     "type": "number",
+     "description": "速さ mm/秒",
+     "minimum": 10,
+     "maximum": 800
+    }
+   },
+   "required": [
+    "points",
+    "speed"
+   ]
+  }
+ }
+]
